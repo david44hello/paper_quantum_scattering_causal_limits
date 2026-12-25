@@ -1,0 +1,25 @@
+# Causality and Passivity Enforce Universal Rate Limits on Thermal 3D Quantum Scattering and Chemical Reactions
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-25)  
+**Permanent record:** https://mathpreprints.org/LJDRH.SRNSF  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25639508  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25639507
+
+## Abstract
+
+For an arbitrary three-dimensional quantum scatterer or reactive collision complex, partial-wave unitarity caps each angular-momentum channel individually, yet summing over all partial waves diverges because arbitrarily narrow shape or Feshbach resonances can occur at arbitrarily high angular momentum. Here we establish material- and potential-independent universal upper bounds on energy-averaged and thermally averaged elastic, inelastic, and reactive three-dimensional quantum scattering rates from causality and passivity alone, valid for arbitrary non-spherical, coupled-channel, and many-body short-range interactions with any number of bound states, and asymptotically sharp at both low and high temperatures. Inverting the sum of the interior and exterior Dirichlet-to-Neumann maps into an operator-valued Herglotz-Nevanlinna function for finite-range scatterers of radius R, and constructing a shifted Cayley-Schur Carathéodory function for attractive power-law tails −C_s/r^s (s > 2), yields sharp nonlinear partial-wave causal sum rules whose concave water-filling duals converge super-exponentially across all ℓ ≥ 0. For finite-range scatterers, the thermal reaction ceiling interpolates with prefactor unity from s-wave unitarity (T → 0) to the classical black-sphere rate π R² ⟨v⟩_T (T → ∞), while the total cross-section ceiling approaches the sharp limit 4π R²; for p-wave collisions (ℓ = 1), causality enforces the finite, temperature-independent ceiling lim_{T→0⁺} sup K_{p-wave}(T) = 24 π^{3/2} (3/(2e))^{3/2} ħ R / μ ≈ 54.781 ħ R / μ (109.562 ħ R / μ for identical fermions), approached to ratio 1.000 by a T-dependent family of Wigner-limit resonances. For van der Waals (−C₆/r⁶) and ion-neutral Langevin (−C₄/r⁴) tails in the Weyl limit-circle regime (R₀ → 0⁺, taken before T → ∞), we obtain parameter-free ceilings depending solely on (C_s, μ, T) across all short-range loss parameters 0 ≤ y ≤ 1 and arbitrary Feshbach resonances, generalizing the Idziaszek-Julienne universal rate, yielding the unimprovable van der Waals p-wave ceiling 63.671 ħ R_vdW / μ (127.342 ħ R_vdW / μ for identical fermions), and recovering classical Gorin-Langevin capture at high temperature. An operator-Löwner inequality extends the inelastic ceilings (and, for finite-range scatterers, the total and elastic ceilings) with zero constant loss to orientation-averaged rates of arbitrary non-spherical complexes, while proving a strictly larger coherent Cauchy-Schwarz ceiling for fixed-direction beams saturated monochromatically by parity-breaking quantum Huygens super-absorbers. Direct physical syntheses saturate 100% of the scatterer-specific monochromatic Huygens bound and 86–93% of the asymptotic T → 0⁺ p-wave ceilings at τ = 10⁻⁶–10⁻⁵ with zero violations across 2,500 randomized passive systems and 10,000 algebraic checks; across 17 published experimental benchmarks spanning fifteen decades in energy, all 6 three-dimensional leading-tail "limit" measurements on ultracold KRb, NaRb, RbCs, and NaK lie cleanly inside the universal envelopes (0.46–42.2%), while among 11 illustrative "scale" benchmarks spanning 1D-lattice resonant NaLi + NaLi and Na + NaLi, ion-neutral collisions, and neutron capture, 9 lie cleanly inside and two — the derived 4.2 μK 1D-lattice NaLi + NaLi peak (98 ± 29%) and ¹⁷⁴Yb⁺(²D_{3/2}) + ⁸⁷Rb (100 ± 20%) — are consistent with saturation of the 3D free-space envelopes within experimental uncertainty.
+
+## Contents
+
+- `paper/quantum_scattering_causal_limits_v1.pdf`: the paper (v1, 34 pages).
+- `paper/quantum_scattering_causal_limits_v1.tex`: its LaTeX source.
+- `paper/figures/fig1_finite_range_universal.pdf, paper/figures/fig2_vdw_ultracold_chemistry.pdf, paper/figures/fig3_langevin_and_convergence.pdf, paper/figures/fig4_huygens_superabsorber.pdf`: the figures.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->

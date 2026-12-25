@@ -1,0 +1,930 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{graphicx,array}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Causality and Passivity Enforce Universal Rate Limits on Thermal 3D Quantum Scattering and Chemical Reactions},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openquestion}{Open Question}[section]
+\numberwithin{equation}{section}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Rvdw}{R_{\mathrm{vdW}}}
+\newcommand{\Evdw}{E_{\mathrm{vdW}}}
+\newcommand{\kth}{k_{\mathrm{th}}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\Lambdath}{\Lambda_{\mathrm{th}}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\inel}{\mathrm{inel}}
+\newcommand{\el}{\mathrm{el}}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\iin}{\mathrm{in}}
+\newcommand{\univ}{\mathrm{univ}}
+\providecommand{\IJ}{}
+\renewcommand{\IJ}{\mathrm{IJ}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Cplus}{\mathbb{C}_+}
+
+\title[Causal Rate Limits on Thermal 3D Quantum Scattering]{Causality and Passivity Enforce Universal Rate Limits on Thermal 3D Quantum Scattering and Chemical Reactions}
+\author{Dave Goel}
+\subjclass[2020]{Primary 81U05; Secondary 81U30, 81V55, 34B20}
+\keywords{quantum scattering theory, causal bounds, Herglotz--Nevanlinna functions, ultracold chemical reactions, van der Waals interactions, Weyl limit-circle theory}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25639508}{December 25, 2026, 20:10 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/LJDRH.SRNSF}{mathpreprints.org/LJDRH.SRNSF}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+For an arbitrary three-dimensional quantum scatterer or reactive collision complex, partial-wave unitarity caps each angular-momentum channel individually, yet summing over all partial waves diverges because arbitrarily narrow shape or Feshbach resonances can occur at arbitrarily high angular momentum. Here we establish material- and potential-independent universal upper bounds on energy-averaged and thermally averaged elastic, inelastic, and reactive three-dimensional quantum scattering rates from causality and passivity alone, valid for arbitrary non-spherical, coupled-channel, and many-body short-range interactions with any number of bound states, and asymptotically sharp at both low and high temperatures. Inverting the sum of the interior and exterior Dirichlet-to-Neumann maps into an operator-valued Herglotz--Nevanlinna function for finite-range scatterers of radius $R$, and constructing a shifted Cayley--Schur Carath\'eodory function for attractive power-law tails $-C_s/r^s$ ($s>2$), yields sharp nonlinear partial-wave causal sum rules whose concave water-filling duals converge super-exponentially across all $\ell\ge 0$. For finite-range scatterers, the thermal reaction ceiling interpolates with prefactor unity from $s$-wave unitarity ($T\to 0$) to the classical black-sphere rate $\pi R^2\langle v\rangle_T$ ($T\to\infty$), while the total cross-section ceiling approaches the sharp limit $4\pi R^2$; for $p$-wave collisions ($\ell=1$), causality enforces the finite, temperature-independent ceiling $\lim_{T\to 0^+}\sup K_{p\text{-wave}}(T)=24\pi^{3/2}(3/2\ee)^{3/2}\hbar R/\mu\approx 54.781\,\hbar R/\mu$ ($109.562\,\hbar R/\mu$ for identical fermions), approached to ratio $1.000$ by a $T$-dependent family of Wigner-limit resonances. For van der Waals ($-C_6/r^6$) and ion--neutral Langevin ($-C_4/r^4$) tails in the Weyl limit-circle regime ($R_0\to 0^+$, taken before $T\to\infty$), we obtain parameter-free ceilings depending solely on $(C_s,\mu,T)$ across all short-range loss parameters $0\le y\le 1$ and arbitrary Feshbach resonances, generalizing the Idziaszek--Julienne universal rate, yielding the unimprovable van der Waals $p$-wave ceiling $63.671\,\hbar\Rvdw/\mu$ ($127.342\,\hbar\Rvdw/\mu$ for identical fermions), and recovering classical Gorin--Langevin capture at high temperature. An operator-L\"owner inequality extends the inelastic ceilings (and, for finite-range scatterers, the total and elastic ceilings) with zero constant loss to orientation-averaged rates of arbitrary non-spherical complexes, while proving a strictly larger coherent Cauchy--Schwarz ceiling for fixed-direction beams saturated monochromatically by parity-breaking quantum Huygens super-absorbers. Direct physical syntheses saturate $100\%$ of the scatterer-specific monochromatic Huygens bound and $86$--$93\%$ of the asymptotic $T\to 0^+$ $p$-wave ceilings at $\tau=10^{-6}$--$10^{-5}$ with zero violations across $2{,}500$ randomized passive systems and $10{,}000$ algebraic checks; across $17$ published experimental benchmarks spanning fifteen decades in energy, all $6$ three-dimensional leading-tail \texttt{limit} measurements on ultracold KRb, NaRb, RbCs, and NaK lie cleanly inside the universal envelopes ($0.46$--$42.2\%$), while among $11$ illustrative \texttt{scale} benchmarks spanning 1D-lattice resonant $\mathrm{NaLi}+\mathrm{NaLi}$ and $\mathrm{Na}+\mathrm{NaLi}$, ion--neutral collisions, and neutron capture, $9$ lie cleanly inside and two---the derived $4.2\,\mu\mathrm{K}$ 1D-lattice $\mathrm{NaLi}+\mathrm{NaLi}$ peak ($98\pm 29\%$) and $^{174}\mathrm{Yb}^+(^2D_{3/2})+{}^{87}\mathrm{Rb}$ ($100\pm 20\%$)---are consistent with saturation of the 3D free-space envelopes within experimental uncertainty.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/LJDRH.SRNSF}{mathpreprints.org/LJDRH.SRNSF} and \href{https://github.com/david44hello/paper_quantum_scattering_causal_limits/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-25, 20:10 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25639508}{doi:10.5281/zenodo.25639508} (latest \href{https://doi.org/10.5281/zenodo.25639507}{25639507}) \textperiodcentered{} \href{https://github.com/david44hello/paper_quantum_scattering_causal_limits/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+How strongly can a three-dimensional quantum scatterer deflect, absorb, or chemically react with an incoming wave or thermal gas? In non-relativistic quantum scattering theory, probability conservation caps every angular-momentum channel $\ell \in \{0,1,2,\dots\}$ individually through the partial-wave unitarity limits
+\begin{equation}\label{eq:pw_unitarity}
+\sigma_\ell^{\el}(k) \le (2\ell+1)\frac{4\pi}{k^2},
+\qquad
+\sigma_\ell^{\inel}(k) \le (2\ell+1)\frac{\pi}{k^2},
+\qquad
+\sigma_\ell^{\tot}(k) \le (2\ell+1)\frac{4\pi}{k^2},
+\end{equation}
+where $k = \sqrt{2\mu E}/\hbar$ is the collision wavenumber, $\mu$ is the reduced mass, and $E>0$ is the relative kinetic energy. Summing~\eqref{eq:pw_unitarity} over all $\ell \ge 0$, however, diverges to $+\infty$. At any \emph{single} monochromatic energy $E$, this divergence is not merely a technical artifact: a sufficiently deep attractive potential supported inside a ball $B_R$ of radius $R$ can place a narrow shape or Feshbach resonance in an arbitrarily high partial wave $\ell \gg kR$, pushing the monochromatic cross section $\sigma_{\tot}(k)$ above any preassigned finite multiple of $\pi R^2$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_finite_range_universal.pdf}
+\caption{\textbf{Universal finite-range causal ceilings (Theorem~\ref{thm:finite_range_thermal}).}
+\emph{(a)}~All-partial-wave normalized inelastic thermal ceiling $\Psi_{\inel}^{(1),M}(\kth R) = K_{\inel}^{\max,M}/(\pi R^2\langle v\rangle_T)$ (solid blue) interpolating from $s$-wave unitarity $(\kth R)^{-2}$ (dotted blue) to the classical black-sphere rate $1.000$ (dashed navy), alongside the total cross-section ceiling $K_{\tot}^{\max,M}/(\pi R^2\langle v\rangle_T)$ (solid red) approaching the sharp causal ceiling $4.000$ (dashed dark red) above the hard-sphere rate $K_{\HS}$ (dash-dotted black).
+\emph{(b)}~Finite-range $p$-wave ($\ell=1$, distinguishable $g=1$) causal ceiling versus $\kth R$, saturating to the exact $T\to 0^+$ constant $54.781\,\hbar R/\mu$ (dashed line) and matched to $93.1\%$ at $\tau = (\kth R)^2 = 10^{-6}$ by an explicit passive Robin resonance (crimson marker).}
+\label{fig:finite_range}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_vdw_ultracold_chemistry.pdf}
+\caption{\textbf{Zero-free-parameter van der Waals ($-C_6/r^6$) universal chemistry law and experimental benchmarks (Theorem~\ref{thm:vdw_langevin}).}
+\emph{(a)}~Normalized distinguishable causal ceiling $\Phi_6^{\mathrm{dist},M}(\tau)$ ($g=1$, solid blue) and normalized identical-boson ceiling $\Phi_6^{\mathrm{bos},M}(\tau)/2$ (even $\ell$ only, dash-dotted teal) versus Idziaszek--Julienne ($y=1$) universal capture (dashed green) and classical Gorin--Langevin capture (dotted black), overlaid with published ultracold molecular and atom--molecule benchmarks (circles: 3D leading-tail \texttt{limit} benchmarks; squares: 1D-lattice illustrative \texttt{scale} benchmark).
+\emph{(b)}~Identical spin-polarized fermions ($p$-wave leading): the causal ceiling $\Phi_6^{\mathrm{ferm},M}(\tau)$ (solid blue) plateaus at the exact $T\to 0^+$ constant $127.342\,\hbar\Rvdw/\mu$ (dotted navy) rather than vanishing linearly like the $y=1$ universal curve (dashed green). Published measurements on $\mathrm{KRb}$~\cite{Ospelkaus2010} and $\mathrm{NaK}$ ($2.0\times$ above IJ)~\cite{Bause2021} (\texttt{limit} circles) lie cleanly beneath the universal envelope, while the derived 1D-lattice Feshbach-resonant $\mathrm{NaLi}+\mathrm{NaLi}$ peak rates (\texttt{scale} diamonds with $\pm 29\%$ slope uncertainty)~\cite{Park2023} reach $26\pm 8\%$ at $1.8\,\mu\mathrm{K}$ and $98\pm 29\%$ (consistent with saturation of the 3D free-space ceiling within uncertainty) at $4.2\,\mu\mathrm{K}$; direct resonance synthesis at $\tau=10^{-5}$ reaches $86.1\%$ of the $T\to 0^+$ asymptote (purple star).}
+\label{fig:vdw_chem}
+\end{figure}
+
+Over seven decades, two distinct lines of work have sought quantitative ceilings beyond~\eqref{eq:pw_unitarity}, leaving a fundamental gap between them:
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Finite-range causality and potential-norm bounds.} Wigner~\cite{Wigner1955} used the Herglotz--Nevanlinna analyticity of the Wigner--Eisenbud $R$-matrix~\cite{WignerEisenbud1947,LaneThomas1958} to prove a universal \emph{lower} bound on the energy derivative of the $s$-wave phase shift, $\dd\delta_0/\dd k \ge -R + \frac{1}{2k}\sin(2\delta_0+2kR)$ (with analogous higher-$\ell$ lower bounds following from the Riccati--Bessel Wronskian), later sharpened into effective-range upper bounds for finite-range and van der Waals single-channel interactions~\cite{PhillipsCohen1997,HammerLee2009,HammerLee2010,Elhatisari2013}. Wigner's inequality prevents unphysical time advance, but places no upper limit on how rapidly $\delta_\ell(k)$ can increase across narrow resonances. Meanwhile, rigorous all-partial-wave cross-section upper bounds such as those of Amrein and Pearson~\cite{AmreinPearson1979} and Yafaev~\cite{Yafaev2010} depend explicitly on $L^p$ norms of the potential $V$, diverging when arbitrarily deep wells or coupled internal channels are permitted; and optical-model energy averages~\cite{FeshbachPorterWeisskopf1954} express mean cross sections in terms of interior strength functions rather than potential-independent limits. In classical electromagnetism, finite wave speed $c$ yields broadband extinction sum rules governed by static polarizability~\cite{Gustafsson2007,Sohl2007,Bernland2011} and material-susceptibility passivity bounds~\cite{KuangMiller2020,Molesky2020}, whereas the non-relativistic Schr\"odinger equation has parabolic dispersion $E=\hbar^2k^2/(2\mu)$, admits arbitrarily many negative-energy bound states, and possesses no static-polarizability volume ceiling for arbitrary potentials~\cite{Nussenzveig1972}.
+\item \textbf{Ultracold universal reaction rates and resonant enhancement.} For neutral atoms and polar molecules interacting at long range through an attractive van der Waals tail $-C_6/r^6$ (or ion--neutral collisions with $-C_4/r^4$~\cite{VogtWannier1954}), multichannel quantum-defect theory (MQDT)~\cite{Gao1998,Gao2008,Gao2010,IdziaszekJulienne2010,JulienneHannaIdziaszek2011,Jachymski2013,Jachymski2014,FryeJulienneHutson2015} yields celebrated universal rate constants $K_\ell^{\IJ}(T)$ in the limit of complete short-range absorption ($y=1$). Real ultracold molecular gases~\cite{Bohn2017}---from reactive $^{40}\mathrm{K}^{87}\mathrm{Rb}$~\cite{Ospelkaus2010,Hu2019} to non-reactive sticky-complex species such as $^{23}\mathrm{Na}^{87}\mathrm{Rb}$~\cite{Ye2018}, $^{87}\mathrm{Rb}^{133}\mathrm{Cs}$~\cite{Gregory2019}, $^{23}\mathrm{Na}^{40}\mathrm{K}$~\cite{Bause2021}, and chaotic or photo-excited complexes~\cite{Croft2017,Christianen2019}---often exhibit incomplete short-range loss ($0<y<1$). In that non-universal regime, quantum reflection off the long-range tail creates a short-range Fabry--P\'erot resonator whose shape or Feshbach resonances can drive measured loss rates more than two orders of magnitude \emph{above} the $y=1$ universal curve in $\mathrm{NaLi}+\mathrm{NaLi}$~\cite{Park2023} and by a factor of $4$--$5$ above the universal rate (with $>100$-fold total resonant-to-off-resonant contrast) in $\mathrm{Na}+\mathrm{NaLi}$~\cite{Son2022,Park2023PRX}. Previous theoretical models of thermally averaged resonant $p$-wave loss---for example, Waseem \emph{et~al.}~\cite{Waseem2017} for $^6\mathrm{Li}$---insert an empirical effective-range parameter and complex inverse scattering volume into a single-resonance $S$-matrix formula; such models fit measured data once $r_1$ is supplied, but do not establish a potential-independent ceiling across arbitrary coupled-channel scatterers. Summing single-channel unitarity~\eqref{eq:pw_unitarity} over all partial waves again diverges, and even for a single $p$-wave channel ($\ell=1$) of spin-polarized identical fermions, monochromatic unitarity $\sigma_1^{\inel}\le 6\pi/k^2$ (carrying the identical-fermion symmetrization factor $g_1=2$) implies a thermally averaged ceiling scaling as $T^{-1/2}\to\infty$ as $T\to 0$.
+\end{enumerate}
+
+\subsection{Core Idea and Summary of Main Results}
+
+The central insight of this paper is that although an arbitrary passive scatterer inside a core region $B_R$ (or $B_{R_0}$) can pack arbitrarily narrow or dense resonances into high partial waves $\ell$, \emph{causality and passivity forbid those resonances from sustaining large integrated weight across any finite energy bandwidth or Maxwell--Boltzmann thermal distribution}. Rather than bounding the unbounded interior Dirichlet-to-Neumann (DtN) operator $F(E)$ itself, we invert the sum of the interior and exterior outgoing DtN operators into
+\begin{equation}\label{eq:intro_H}
+H(E) \equiv -\bigl(F(E) + L(E)\bigr)^{-1}, \qquad \Ima E > 0,
+\end{equation}
+for finite-range scatterers, and construct the shifted Cayley--Schur Carath\'eodory function
+\begin{equation}\label{eq:intro_G}
+G_\ell(E) \equiv \frac{1 + \rho_{\iin}(E)\,\rho_{\ext,\ell}(E)}{1 - \rho_{\iin}(E)\,\rho_{\ext,\ell}(E)}, \qquad \Ima E > 0,
+\end{equation}
+for attractive power-law exteriors $V_{\ext}(r) = -C_s/r^s$ ($s>2$). Both~\eqref{eq:intro_H} and~\eqref{eq:intro_G} are analytic Herglotz--Nevanlinna / positive-real functions~\cite{GesztesyTsekanovskii2000} in the entire upper half-plane $\Cplus = \{E\in\mathbb{C}:\Ima E > 0\}$ with \emph{zero} linear growth at infinity, \emph{zero} singular measure on $(0,\infty)$, and a purely \emph{nonnegative} Borel measure on $(-\infty,0]$ (encompassing any bound-state point masses, negative-energy continua, and threshold singularities) that drops with the favorable sign when restricting to scattering energies $E>0$. Crucially, for $V_{\ext}(r) = -C_s/r^s$ ($s>2$), Weyl's limit-circle criterion~\cite{Weyl1910} guarantees that the exterior outgoing solution is square-integrable all the way to $r=0$, so for each fixed partial wave $\ell$ the modulus $|\rho_{\ext,\ell}(E_0+\ii\gamma;R_0)|$ converges as $R_0\to 0^+$ at rate $O_\ell((R_0/\beta_s)^{\min(s-2,\,s/2+1)})$ (and $O_\ell((R_0/\beta_s)^{s-2})$ on $(0,\infty)$ and for $2<s\le 6$) to a \emph{strictly less than unity, parameter-free} universal function of $(C_s,\mu,E_0,\gamma)$ alone.
+
+Combining these analytic representations with an exact nonlinear absorption inequality (proved via a one-line reverse-triangle identity in the power-law case), concave water-filling duality, and an exact three-line operator-L\"owner inequality on $L^2(S^2)$ yields five interlocking universal theorems:
+
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Exact Finite-Range Operator-Herglotz Law (Theorem~\ref{thm:finite_range_herglotz}):} For any passive or unitary 3D scatterer inside $B_R$---including arbitrary non-spherical potentials, arbitrarily deep wells with any number of bound states, and arbitrary coupled-channel or many-body Feshbach internal spaces---the scattering operator obeys the exact operator identity~\eqref{eq:S_Tres_id} (reducing for spherical scatterers to $\frac{1}{4}|S_\ell - S_\ell^{\HS}|^2 + \frac{1}{4}(1-|S_\ell|^2) = P_\ell(kR)\,\Ima H_\ell(E+\ii 0^+)$) and every angular mode obeys the sharp nonlinear absorption bound $\frac{1}{2}(1-\sqrt{1-a_{\ell m}(E)}) \le P_\ell(kR)\,\Ima H_{\ell m,\ell m}(E+\ii 0^+)$, yielding finite-bandwidth causal upper bounds approached to $100\%$ in the narrow-resonance limit.
+\item \textbf{All-Partial-Wave Finite-Range Thermal \& Total Scattering Ceilings (Theorem~\ref{thm:finite_range_thermal}):} Summing over all $\ell\ge 0$ via concave water-filling duality gives a super-exponentially convergent universal thermal reaction ceiling $K_{\inel}(T) \le \pi R^2\langle v\rangle_T\,\Psi_{\inel}^{(g)}(\kth R)$ that interpolates with sharp prefactor $1.000$ from $s$-wave unitarity ($T\to 0$) to the classical black-sphere rate $\pi R^2\langle v\rangle_T$ ($T\to\infty$) (Figure~\ref{fig:finite_range}). For the total cross section, the sharp high-$\kth R$ ceiling is $4\pi R^2$ (not the $2\pi R^2$ extinction-paradox value), approached explicitly by the passive Herglotz boundary condition $f_0^*(E) = kR\tan(kR)$ ($\ell=0$) and the convergent positive-zero Mittag-Leffler Herglotz series $f_\ell^*(E)$ ($\ell\ge 1$). For $p$-wave collisions ($\ell=1$), causality enforces a strictly finite, temperature-independent universal ceiling even as $T\to 0$:
+\begin{equation}\label{eq:intro_pwave_fr}
+\begin{aligned}
+\lim_{T\to 0^+}\sup_{\text{passive in } B_R} K_{p\text{-wave}}(T)
+&= 24\pi^{3/2}\left(\frac{3}{2\ee}\right)^{3/2}\frac{\hbar R}{\mu} \approx 54.781\,\frac{\hbar R}{\mu} \\
+&\quad \Bigl(109.562\,\frac{\hbar R}{\mu}\text{ for identical fermions}\Bigr),
+\end{aligned}
+\end{equation}
+approached to ratio $1.000000$ by a $T$-dependent family of Wigner-limit $p$-wave resonances centered at $E_r = \frac{3}{2}\kB T$.
+\item \textbf{Exact Finite-$R_0$ Shifted Cayley--Schur \& Weyl Limit-Circle Carath\'eodory Law (Theorem~\ref{thm:power_law_caratheodory}):} For any attractive exterior $-C_s/r^s$ ($s>2$) outside any finite physical core radius $R_0>0$, the shifted reflections satisfy $|\rho_{\iin}|\le 1$ and $|\rho_{\ext,\ell}|<1$ throughout $\Cplus$, converging rapidly as $R_0\to 0^+$ to a parameter-free limit-circle ceiling. A one-line reverse-triangle identity sharpens the Fabry--P\'erot bound by a factor of $2$ at unitarity while achieving exact equality at Idziaszek--Julienne ($y=1$) universal capture.
+\item \textbf{Parameter-Free Van der Waals ($-C_6/r^6$) and Langevin ($-C_4/r^4$) Chemistry Laws (Theorem~\ref{thm:vdw_langevin}):} In the Weyl limit-circle regime ($R_0\to 0^+$, taken prior to $T\to\infty$), valid across all short-range loss parameters $0\le y\le 1$ and arbitrary Feshbach resonances, the all-partial-wave thermal rate obeys a universal upper bound $K_{\inel}^{(s)}(T) \le (\hbar R_s/\mu)\,\Phi_s^{(g)}(\kB T/E_s)$, recovering the classical Gorin--Langevin capture law~\cite{VogtWannier1954,Gao2010} with prefactor $1.000$ as $T\to\infty$ (Figure~\ref{fig:vdw_chem}). Using the zero-energy Bessel solution~\cite{Gao1998} and Weber--Schafheitlin integrals~\cite{Watson1944}, we derive closed-form exterior causal slopes $\alpha_\ell^{(6)} = \frac{8}{(2\ell-1)(2\ell+3)}$ for $s=6$ and $\alpha_\ell^{(4)} = \frac{2\pi}{(2\ell-1)(2\ell+1)(2\ell+3)}$ for $s=4$, yielding the unimprovable, parameter-free van der Waals $p$-wave ceiling
+\begin{equation}\label{eq:intro_pwave_vdw}
+\begin{aligned}
+\lim_{T\to 0^+}\sup_{\text{passive}} K_{p\text{-wave}}^{\mathrm{vdW}}(T) &= \frac{15\pi^{5/2}}{2\,\Gamma(7/4)^2}\left(\frac{3}{2\ee}\right)^{3/2}\frac{\hbar\Rvdw}{\mu} \approx 63.671\,\frac{\hbar\Rvdw}{\mu} \\
+&\quad \Bigl(127.342\,\frac{\hbar\Rvdw}{\mu}\text{ for identical fermions}\Bigr),
+\end{aligned}
+\end{equation}
+corresponding to an exact $p$-wave effective causal radius $R_{\mathrm{eff},1}^{\mathrm{vdW}} = \frac{5\pi}{16\,\Gamma(7/4)^2}\Rvdw \approx 1.162277\,\Rvdw$.
+\item \textbf{Exact 3D Non-Spherical Operator-L\"owner Law and Coherent Super-Absorption (Theorem~\ref{thm:nonspherical}):} An exact three-line operator identity proves that orientation-averaged inelastic cross sections and thermal gas rates of arbitrary non-spherical, anisotropic, coupled-channel, sticky many-body complexes (as well as orientation-averaged total and elastic rates of arbitrary non-spherical finite-range scatterers) obey the \emph{identical} universal ceiling with zero constant loss, whereas a single fixed incident beam direction obeys the strictly larger coherent Cauchy--Schwarz ceiling $K_0^{\mathrm{unit}}(T)\bigl(\sum_\ell\sqrt{2\ell+1}\sqrt{I_\ell^{\max}(\beta)}\bigr)^2$, whose monochromatic counterpart is saturated to $100\%$ by parity-breaking quantum Huygens super-absorbers.
+\end{enumerate}
+
+\subsection{Notation, Units, and Identical-Particle Conventions}\label{sec:notation}
+
+Throughout the paper, two colliding bodies of reduced mass $\mu$ interact via a non-relativistic three-dimensional Hamiltonian $H = -\frac{\hbar^2}{2\mu}\Delta + V_{\mathrm{int}}$, where $V_{\mathrm{int}}$ may be an arbitrary non-spherical, nonlocal, energy-independent passive optical potential ($\Ima V_{\mathrm{int}} \le 0$) and/or coupled to an arbitrary passive closed-channel / many-body internal Hilbert space $\mathcal{H}_Q$ inside the core ball $B_R$ (or $B_{R_0}$). Outside the core ($r>R$ or $r>R_0$), the interaction is isotropic and real: either $V_{\ext}(r)\equiv 0$ (finite-range case) or $V_{\ext}(r) = -C_s/r^s$ with $s>2$ and $C_s>0$.
+
+For any power-law tail $-C_s/r^s$ ($s>2$), we adopt the standard characteristic length and energy scales: for van der Waals interactions ($s=6$),
+\begin{equation}\label{eq:vdw_scales}
+\Rvdw \equiv \frac{1}{2}\left(\frac{2\mu C_6}{\hbar^2}\right)^{1/4},
+\qquad
+\Evdw \equiv \frac{\hbar^2}{2\mu\Rvdw^2},
+\qquad
+\bar{a} = \frac{4\pi}{\Gamma(1/4)^2}\,\Rvdw \approx 0.955978\,\Rvdw,
+\end{equation}
+where $\bar{a}$ is the Gribakin--Flambaum mean scattering length~\cite{GribakinFlambaum1993}; for ion--neutral polarization interactions ($s=4$),
+\begin{equation}\label{eq:c4_scales}
+R_4 \equiv \left(\frac{2\mu C_4}{\hbar^2}\right)^{1/2},
+\qquad
+E_4 \equiv \frac{\hbar^2}{2\mu R_4^2}.
+\end{equation}
+At temperature $T>0$ with $\beta = (\kB T)^{-1}$, we define the thermal wavenumber $\kth \equiv \sqrt{2\mu\kB T}/\hbar$, the mean relative speed $\langle v\rangle_T = \sqrt{8\kB T/(\pi\mu)}$, and the thermal de~Broglie wavelength $\Lambdath = \sqrt{2\pi\hbar^2/(\mu\kB T)}$. The thermally averaged rate constant for any orientation-averaged cross section $\sigma(E)$ is
+\begin{equation}\label{eq:thermal_avg}
+K(T) \equiv \langle \sigma v\rangle_T = \int_0^\infty \rho_T(E)\,\sigma(E)\,\sqrt{\frac{2E}{\mu}}\,\dd E,
+\qquad
+\rho_T(E) = \frac{2}{\sqrt{\pi}}\,\beta^{3/2}\sqrt{E}\,\ee^{-\beta E}.
+\end{equation}
+For \textbf{distinguishable} particles, all partial waves $\ell = 0,1,2,\dots$ contribute with symmetry factor $g_\ell = 1$. For \textbf{identical bosons} in the same internal state, only even $\ell$ contribute with $g_\ell = 2$ ($\ell$ even) and $g_\ell = 0$ ($\ell$ odd); for \textbf{identical spin-polarized fermions}, only odd $\ell$ contribute with $g_\ell = 2$ ($\ell$ odd) and $g_\ell = 0$ ($\ell$ even). When comparing with two-body density-loss experiments, we follow the standard ultracold-gas rate-equation convention: for distinguishable species ($A+B$), $\dd n_A/\dd t = -K_{AB}n_A n_B$ with $K_{AB} = K_{\inel}^{(g=1)}(T)$; for identical particles ($A+A$) in the same internal state, each collision removes two particles ($\Delta N = -2$) while the distinct-pair density is $\frac{1}{2}n^2$, so the two factors cancel and $\dd n/\dd t = -\beta_{\mathrm{loss}}n^2$ has $\beta_{\mathrm{loss}} = K_{\inel}^{(g=2)}(T)$ directly (carrying only the single Bose/Fermi symmetrization factor $g=2$ on allowed partial waves, matching standard ultracold conventions~\cite{IdziaszekJulienne2010,Gregory2019}).
+
+\section{Finite-Range Three-Dimensional Quantum Scattering}\label{sec:finite_range}
+
+In this section we derive the exact operator-Herglotz causal law and its all-partial-wave thermal and total cross-section ceilings for an arbitrary passive three-dimensional quantum scatterer supported inside a ball $B_R = \{\mathbf{r}\in\mathbb{R}^3 : |\mathbf{r}| < R\}$ of radius $R > 0$. For algebraic clarity in intermediate PDE derivations we temporarily set $\hbar = 1$ and $2\mu = 1$ so that $E = k^2$ (with principal square-root branch $\Ima k > 0$ on $\Cplus := \{E\in\mathbb{C} : \Ima E > 0\}$), restoring physical units $(\hbar,\mu)$ explicitly in every theorem statement and physical formula.
+
+\subsection{Operator-Herglotz Representation and Sharp Nonlinear Absorption Identity}
+
+Let the scatterer inside $B_R$ be governed by a maximal dissipative (passive) Hamiltonian $H_{\iin}$ acting on $L^2(B_R)\oplus\mathcal{H}_Q$ (for multi-spin entrance projections, see Appendix~\ref{app:edge_cases} item~6):
+\begin{itemize}[leftmargin=1.8em]
+\item an entrance-channel operator $H_{PP} = -\Delta + V(\mathbf{r}) - \ii W(\mathbf{r})$ on $B_R$, where $V = V^\dagger$ is symmetric and $W \ge 0$ is a passive absorption operator, with $V$, $W$, and the Schur-complement coupling $H_{PQ}(H_{QQ}-E)^{-1}H_{QP}$ relative form-bounded with respect to $-\Delta$ on $H^1(B_R)$ (total relative form bound $<1$, or possessing an arbitrary hard-core boundary inside $B_R$);
+\item an arbitrary internal, closed-channel, or many-body Hilbert space $\mathcal{H}_Q$ with passive Hamiltonian $H_{QQ}$ ($\Ima H_{QQ} \equiv \frac{1}{2\ii}(H_{QQ} - H_{QQ}^\dagger) \le 0$) coupled to the entrance channel inside $B_R$ via $H_{PQ} = H_{QP}^\dagger$;
+\item free Schr\"odinger propagation ($-\Delta\psi = E\psi$) in the entrance channel outside $B_R$ ($r > R$).
+\end{itemize}
+Let $S(E)$ denote the on-shell entrance-channel scattering matrix on $L^2(S^2)$ in the spherical-harmonic basis $\{Y_{\ell m}\}_{\ell\ge 0,\, |m|\le\ell}$, and let $S^{\HS}(E) = \operatorname{diag}(S_\ell^{\HS}(E))$ be the hard-sphere scattering matrix with
+\begin{equation}\label{eq:hs_def}
+S_\ell^{\HS}(E) = -\frac{\hat{h}_\ell^{(2)}(kR)}{\hat{h}_\ell^{(1)}(kR)} = \ee^{2\ii\delta_\ell^{\HS}(kR)},
+\qquad
+P_\ell(z) := \frac{z}{\hat{j}_\ell(z)^2 + \hat{y}_\ell(z)^2} = \frac{1}{z\bigl(j_\ell(z)^2 + y_\ell(z)^2\bigr)} > 0,
+\end{equation}
+where $\hat{h}_\ell^{(1,2)}(z) = \hat{j}_\ell(z) \pm \ii\hat{y}_\ell(z) = z\bigl(j_\ell(z) \pm \ii y_\ell(z)\bigr)$ are the Riccati--Hankel functions. In the radial variable $u = r\psi$, define the interior and exterior outgoing Dirichlet-to-Neumann (DtN) operators on $L^2(S^2)$ at $r = R$:
+\begin{equation}\label{eq:dtn_def}
+F(E): u|_{\partial B_R} \mapsto -R\,\partial_r u_{\iin}|_{\partial B_R},
+\qquad
+L(E) = \operatorname{diag}\bigl(L_\ell(E)\bigr),
+\qquad
+L_\ell(E) := kR\,\frac{\hat{h}_\ell^{(1)\prime}(kR)}{\hat{h}_\ell^{(1)}(kR)}.
+\end{equation}
+
+\begin{theorem}[Finite-range operator-Herglotz law and exact nonlinear absorption identity]\label{thm:finite_range_herglotz}
+Under the passive finite-range hypotheses above:
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{(Operator-Herglotz property and L\"owner bound.)} For every $E = E_0 + \ii\gamma \in \Cplus$ ($\gamma > 0$), $\Ima F(E) \ge 0$ and
+\begin{equation}\label{eq:ImL_exact}
+\Ima L_\ell(E) = \frac{2\mu\gamma R}{\hbar^2\,|\hat{h}_\ell^{(1)}(kR)|^2}\int_R^\infty |\hat{h}_\ell^{(1)}(kr)|^2\,\dd r > 0, \qquad k = \frac{\sqrt{2\mu E}}{\hbar}.
+\end{equation}
+Consequently $H(E) := -\bigl(F(E) + L(E)\bigr)^{-1}$ is holomorphic and operator-Herglotz in $\Cplus$ and satisfies the quadratic-form L\"owner bound on every finite spherical-harmonic subspace $\mathcal{H}_N = \operatorname{span}\{Y_{\ell m}:\ell\le N\}$ (and in particular on every diagonal element $(\ell,m)$):
+\begin{equation}\label{eq:H_loewner}
+0 < \Ima H(E) \le \bigl(\Ima F(E) + \Ima L(E)\bigr)^{-1} \le \bigl(\Ima L(E)\bigr)^{-1}.
+\end{equation}
+\item \emph{(Exact $S$-matrix and pointwise energy identity.)} For almost every $E = k^2 + \ii 0^+$ on the positive real axis ($k > 0$), $L_\ell(k^2+\ii 0^+) = \Delta_\ell(kR) + \ii P_\ell(kR)$, and with $U_\phi := \operatorname{diag}\bigl(\ee^{\ii\arg\hat{h}_\ell^{(1)}(kR)}\bigr)$ and $T_{\mathrm{res}}(E) := U_\phi^\dagger P(kR)^{1/2} H(E+\ii 0^+) P(kR)^{1/2} U_\phi$,
+\begin{equation}\label{eq:S_Tres_id}
+\begin{gathered}
+S(E)\bigl(S^{\HS}(E)\bigr)^\dagger = I + 2\ii\,T_{\mathrm{res}}(E), \\
+\frac{1}{4}\bigl(I - S(E)S(E)^\dagger\bigr) + \frac{1}{4}\bigl(S(E)-S^{\HS}(E)\bigr)\bigl(S(E)-S^{\HS}(E)\bigr)^\dagger = \Ima T_{\mathrm{res}}(E).
+\end{gathered}
+\end{equation}
+For every $(\ell,m)$, writing $a_{\ell m}(E) := \langle Y_{\ell m},(I - S(E)S(E)^\dagger)Y_{\ell m}\rangle \in [0,1]$ and $x_{\ell m}(E) := P_\ell(kR)\,\Ima H_{\ell m,\ell m}(E+\ii 0^+) \ge 0$,
+\begin{equation}\label{eq:nonlin_abs_fr}
+a_{\ell m}(E) \le 4 x_{\ell m}(E)\bigl(1 - x_{\ell m}(E)\bigr) \le \psi\bigl(x_{\ell m}(E)\bigr),
+\qquad
+\frac{1}{2}\Bigl(1 - \sqrt{1 - a_{\ell m}(E)}\Bigr) \le x_{\ell m}(E),
+\end{equation}
+where $\psi(x) := 4x(1-x)$ for $0\le x\le 1/2$ and $\psi(x) := 1$ for $x\ge 1/2$ is concave and non-decreasing on $[0,\infty)$. Writing $s_{\ell m}(E) := \langle Y_{\ell m}, S(E) Y_{\ell m}\rangle$ ($|s_{\ell m}|\le 1$), the $(\ell,m)$ diagonal of~\eqref{eq:S_Tres_id} satisfies $\frac{1}{2}\bigl(1 - \Rea(\ee^{-2\ii\delta_\ell^{\HS}}s_{\ell m}(E))\bigr) = x_{\ell m}(E)$ identically for arbitrary non-spherical scatterers (reducing to $\frac{1}{4}(1-|S_\ell|^2)+\frac{1}{4}|S_\ell-S_\ell^{\HS}|^2 = x_\ell$ for spherical scatterers), and hence every angular mode obeys the sharp concave chord bound
+\begin{equation}\label{eq:chord_tot}
+\frac{1}{2}\bigl(1 - \Rea s_{\ell m}(E)\bigr) \le \Bigl(\sqrt{1-\min(x_{\ell m},1)}\,|\sin\delta_\ell^{\HS}| + \sqrt{\min(x_{\ell m},1)}\,|\cos\delta_\ell^{\HS}|\Bigr)^2.
+\end{equation}
+\item \emph{(Bound-state-independent causal Poisson sum rule.)} For every $(\ell,m)$, the diagonal element $h_{\ell m}(E) := \langle Y_{\ell m}, H(E) Y_{\ell m}\rangle$ has zero linear growth ($a_{\mathrm{lin}} = 0$) and purely absolutely continuous Herglotz measure on $(0,\infty)$. Setting $k(E) := \sqrt{2\mu E}/\hbar$ and dropping the nonnegative bound-state and threshold measures on $(-\infty,0]$ gives, for every $E_0\in\mathbb{R}$ and every $\gamma > 0$,
+\begin{equation}\label{eq:poisson_fr}
+\begin{aligned}
+\frac{1}{\pi}\int_0^\infty \frac{\gamma}{(E-E_0)^2+\gamma^2}\,\frac{1-\sqrt{1-a_{\ell m}(E)}}{2 P_\ell(k(E)R)}\,\dd E
+&\le \frac{1}{\pi}\int_0^\infty \frac{\gamma}{(E-E_0)^2+\gamma^2}\,\Ima h_{\ell m}(E+\ii 0^+)\,\dd E \\
+&\le \Ima h_{\ell m}(E_0+\ii\gamma) \le \frac{1}{\Ima L_\ell(E_0+\ii\gamma)}.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We give the proof in eight self-contained steps.
+
+\textbf{Step 1 (Schur complement passivity of $\mathcal{H}_Q$).} Fix $E = E_0 + \ii\gamma \in \Cplus$ ($\gamma>0$). Because $\Ima H_{QQ}\le 0$, we have $\Ima(H_{QQ}-E) = \Ima H_{QQ} - \gamma I_Q \le -\gamma I_Q < 0$, so $H_{QQ}-E$ is boundedly invertible on $\mathcal{H}_Q$. For any $\phi_Q\in\mathcal{H}_Q$, setting $\chi_Q = (H_{QQ}-E)^{-1}\phi_Q$ yields
+\[
+\Ima\langle\phi_Q,(H_{QQ}-E)^{-1}\phi_Q\rangle = -\langle\chi_Q,\Ima(H_{QQ}-E)\chi_Q\rangle \ge \gamma\|\chi_Q\|^2 \ge 0.
+\]
+Eliminating $\psi_Q = -(H_{QQ}-E)^{-1}H_{QP}\psi_P$ gives the effective entrance-channel operator $H_{\mathrm{eff}}(E) = H_{PP} - H_{PQ}(H_{QQ}-E)^{-1}H_{QP}$ on $B_R$, which satisfies $\Ima H_{\mathrm{eff}}(E) = -W - H_{PQ}\,\Ima\bigl((H_{QQ}-E)^{-1}\bigr)H_{QP} \le 0$.
+
+\textbf{Step 2 (Interior Green's identity: $\Ima F(E)\ge 0$).} For prescribed Dirichlet trace $\psi|_{\partial B_R}\in H^{1/2}(\partial B_R)$, the interior problem $(H_{\mathrm{eff}}(E)-E)\psi=0$ in $B_R$ is uniquely solvable because $\Ima(H_{\mathrm{eff}}^D(E)-E)\le -\gamma I < 0$ on $H_0^1(B_R)$. Multiplying by $\bar{\psi}$, integrating by parts over $B_R$, and taking the imaginary part gives
+\[
+-\Ima\int_{\partial B_R}\bar{\psi}\,\partial_r\psi\,\dd S = \gamma\|\psi\|_{L^2(B_R)}^2 - \langle\psi,\Ima H_{\mathrm{eff}}(E)\psi\rangle_{B_R} \ge 0.
+\]
+Changing to $u=r\psi$ ($R\,\partial_r\psi = \partial_r u - u/R$, $\dd S = R^2\dd\Omega$) removes only the real term $-\int_{S^2}|u|^2\dd\Omega$, yielding $\Ima\langle u|_{\partial B_R}, F(E)u|_{\partial B_R}\rangle_{L^2(S^2)} = -R\,\Ima\int_{\partial B_R}\bar{\psi}\,\partial_r\psi\,\dd S \ge 0$. Analyticity of the Dirichlet resolvent makes $F(E)$ holomorphic in $\Cplus$.
+
+\textbf{Step 3 (Exterior Green's identity: $\Ima L_\ell(E)>0$).} For $E=k^2\in\Cplus$ ($\Ima k > 0$), $u_\ell(r) = \hat{h}_\ell^{(1)}(kr)$ solves $-u_\ell'' + \frac{\ell(\ell+1)}{r^2}u_\ell = E u_\ell$ on $(R,\infty)$ and decays exponentially as $r\to\infty$, so $u_\ell\in H^1(R,\infty)$ is nonzero. Moreover $u_\ell(R)\neq 0$ (otherwise $E\in\Cplus$ would be a Dirichlet eigenvalue of the self-adjoint exterior operator on $L^2(R,\infty)$). Multiplying by $\overline{u_\ell}$ and integrating by parts on $(R,\infty)$ gives
+\[
+\overline{u_\ell(R)}\,u_\ell'(R) = E\int_R^\infty |u_\ell(r)|^2\,\dd r - \int_R^\infty\!\left(|u_\ell'(r)|^2 + \frac{\ell(\ell+1)}{r^2}|u_\ell(r)|^2\right)\dd r.
+\]
+Dividing by $|u_\ell(R)|^2>0$, multiplying by $R$, and taking the imaginary part proves~\eqref{eq:ImL_exact}. On the real axis $E\to k^2+\ii 0^+$ ($k>0$), the exact Riccati--Bessel Wronskian $\hat{j}_\ell\hat{y}_\ell' - \hat{j}_\ell'\hat{y}_\ell = 1$ gives $\Ima L_\ell(k^2+\ii 0^+) = P_\ell(kR) > 0$.
+
+\textbf{Step 4 (Operator-Herglotz property and finite-subspace L\"owner bound).} Under the relative $-\Delta$-form-bound $<1$ hypothesis on $B_R$, $-A(E) := -(F(E) + L(E))$ is a closed sectorial (G\r{a}rding-coercive) form on $H^{1/2}(\partial B_R)$ (with compact embedding $H^{1/2}(S^2)\hookrightarrow L^2(S^2)$ and strict injectivity $\Ima A(E)\ge\Ima L(E)>0$), with $A_N(E) := P_N A(E) P_N = X_N + \ii Y_N$ on every finite spherical-harmonic subspace $\mathcal{H}_N = \operatorname{span}\{Y_{\ell m}:\ell\le N\}$, where $X_N = X_N^\dagger$ and $Y_N = \Ima F_N(E) + \Ima L_N(E) \ge \Ima L_N(E) > 0$. Setting $M_N := Y_N^{-1/2} X_N Y_N^{-1/2} = M_N^\dagger$ gives $A_N = Y_N^{1/2}(M_N+\ii I_N)Y_N^{1/2}$, so $H_N(E) := -A_N(E)^{-1}$ satisfies
+\[
+\Ima H_N(E) = A_N^{-1} Y_N (A_N^\dagger)^{-1} = Y_N^{-1/2}(M_N^2+I_N)^{-1} Y_N^{-1/2} \le Y_N^{-1} \le \bigl(\Ima L_N(E)\bigr)^{-1},
+\]
+by operator monotonicity of inversion ($0 < B \le Y \implies Y^{-1}\le B^{-1}$). By Fredholm--G\r{a}rding strong Galerkin convergence of sectorial resolvents as $N\to\infty$, $H(E) = -A(E)^{-1}$ is holomorphic in $\Cplus$ and satisfies~\eqref{eq:H_loewner} as a quadratic-form bound on every $\mathcal{H}_N$ (in particular $0 < \Ima h_{\ell m}(E) \le (\Ima L_\ell(E))^{-1}$ for every $(\ell,m)$).
+
+\textbf{Step 5 (Exact $S$-matrix identity on $E=k^2+\ii 0^+$).} Outside $B_R$, expanding $u(r) = \hat{H}^{(2)}(kr) + \hat{H}^{(1)}(kr)S(E)$ with $\hat{H}^{(1,2)} = \operatorname{diag}(\hat{h}_\ell^{(1,2)})$ normalizes all partial waves to identical unit flux $k$. Matching $-R\,\partial_r u(R) = F(E)u(R)$ gives $(F+L)\hat{H}^{(1)}S = -(F+\overline{L})\hat{H}^{(2)}$. Substituting $\hat{H}^{(2)} = -\hat{H}^{(1)}S^{\HS}$ and $\overline{L} = L - 2\ii P$ yields $S(S^{\HS})^\dagger = I + 2\ii(\hat{H}^{(1)})^{-1} H(E+\ii 0^+) P\hat{H}^{(1)}$. Writing $\hat{H}^{(1)}(kR) = \sqrt{kR}\,P^{-1/2} U_\phi$ cancels $\sqrt{kR}$ identically and establishes the first identity of~\eqref{eq:S_Tres_id}.
+
+\textbf{Step 6 (Pointwise identity and sharp nonlinear absorption bound).} Using unitarity of $S^{\HS}$,
+\[
+I - SS^\dagger = 4\Ima T_{\mathrm{res}} - 4 T_{\mathrm{res}}T_{\mathrm{res}}^\dagger,
+\qquad
+(S - S^{\HS})(S - S^{\HS})^\dagger = 4 T_{\mathrm{res}}T_{\mathrm{res}}^\dagger.
+\]
+Adding gives the second identity of~\eqref{eq:S_Tres_id}. Taking the $(\ell,m)$ diagonal element yields $a_{\ell m} = 4 x_{\ell m} - 4\|T_{\mathrm{res}}^\dagger Y_{\ell m}\|^2$. By Cauchy--Schwarz, $\|T_{\mathrm{res}}^\dagger Y_{\ell m}\|^2 \ge |\langle Y_{\ell m}, T_{\mathrm{res}}^\dagger Y_{\ell m}\rangle|^2 \ge x_{\ell m}^2$, so $a_{\ell m}\le 4x_{\ell m}(1-x_{\ell m})$ and $a_{\ell m}\le 1$, proving~\eqref{eq:nonlin_abs_fr}.
+
+\textbf{Step 7 (Sharp concave chord bound for arbitrary non-spherical total cross sections).} Taking the $(\ell,m)$ diagonal element of the second identity of~\eqref{eq:S_Tres_id} and writing $s_{\ell m} := \langle Y_{\ell m}, S Y_{\ell m}\rangle$ ($|s_{\ell m}|\le \|S\|_{\mathrm{op}}\le 1$) gives
+\[
+x_{\ell m} = \frac{1}{4}\bigl(1 - \|S^\dagger Y_{\ell m}\|^2\bigr) + \frac{1}{4}\bigl(\|S^\dagger Y_{\ell m}\|^2 + 1 - 2\Rea(\ee^{-2\ii\delta_\ell^{\HS}} s_{\ell m})\bigr) = \frac{1}{2}\bigl(1 - \Rea(\ee^{-2\ii\delta_\ell^{\HS}} s_{\ell m})\bigr),
+\]
+where $\|S^\dagger Y_{\ell m}\|^2$ cancels identically. Thus $\Rea(\ee^{-2\ii\delta_\ell^{\HS}}s_{\ell m}) = 1-2x_{\ell m}$ (and $0\le x_{\ell m}\le 1$). Writing $\ee^{-2\ii\delta_\ell^{\HS}}s_{\ell m} = (1-2x_{\ell m})+\ii y$ with $|s_{\ell m}|\le 1$ gives $|y|\le 2\sqrt{x_{\ell m}(1-x_{\ell m})}$. Consequently $\Rea s_{\ell m} \ge (1-2x_{\ell m})\cos(2\delta_\ell^{\HS}) - 2\sqrt{x_{\ell m}(1-x_{\ell m})}|\sin(2\delta_\ell^{\HS})|$, which rearranges algebraically to~\eqref{eq:chord_tot} for every mode $(\ell,m)$ of any 3D non-spherical passive scatterer.
+
+\textbf{Step 8 (Herglotz representation, $a_{\mathrm{lin}}=0$, and bound-state dropping).} By the Herglotz--Nevanlinna representation theorem~\cite{GesztesyTsekanovskii2000}, for each $(\ell,m)$ there exist $a_{\mathrm{lin}}\ge 0$ and a nonnegative Borel measure $\mu_{\ell m}$ on $\mathbb{R}$ with $\int_{\mathbb{R}}(1+t^2)^{-1}\dd\mu_{\ell m}(t)<\infty$ such that
+\[
+\Ima h_{\ell m}(E_0+\ii\gamma) = a_{\mathrm{lin}}\gamma + \int_{-\infty}^\infty \frac{\gamma}{(t-E_0)^2+\gamma^2}\,\dd\mu_{\ell m}(t).
+\]
+As $E=\ii\gamma$ with $\gamma\to+\infty$, $k=\sqrt{\gamma/2}(1+\ii)$ implies $L_\ell(\ii\gamma) = \ii k R + O(1) = R\sqrt{\gamma/2}(-1+\ii)+O(1)$, so $\Ima L_\ell(\ii\gamma)\sim R\sqrt{\gamma/2}\to\infty$, giving $0\le a_{\mathrm{lin}} = \lim_{\gamma\to\infty}\Ima h_{\ell m}(\ii\gamma)/\gamma \le \lim_{\gamma\to\infty}(\gamma\Ima L_\ell(\ii\gamma))^{-1} = 0$. On any compact interval $[E_1,E_2]\subset(0,\infty)$, $\Ima L_\ell(E+\ii 0^+) = P_\ell(\sqrt{E}R)\ge P_\ell(\sqrt{E_1}R)>0$ uniformly, so $\Ima h_{\ell m}$ is uniformly bounded above on $[E_1,E_2]\times(0,1]$; by Stieltjes inversion~\cite{GesztesyTsekanovskii2000}, $\mu_{\ell m}|_{(0,\infty)}$ has zero singular part and equals $\frac{1}{\pi}\Ima h_{\ell m}(E+\ii 0^+)\,\dd E$. Because $\mu_{\ell m}((-\infty,0])\ge 0$ (encompassing all bound states at $E_n<0$ and any zero-energy threshold mass at $E=0$), restricting the integral to $(0,\infty)$ and combining Steps~4 and~6 proves~\eqref{eq:poisson_fr}.
+\end{proof}
+
+\subsection{All-Partial-Wave Finite-Range Thermal Law, \texorpdfstring{$4\pi R^2$}{4pi R^2} Total Ceiling, and \texorpdfstring{$p$}{p}-Wave \texorpdfstring{$T^0$}{T^0} Limit}
+
+Restoring physical units $(\hbar,\mu)$, the Maxwell--Boltzmann thermal average~\eqref{eq:thermal_avg} of any orientation-averaged partial-wave cross section $\sigma(E) = \frac{\pi g}{k^2}\sum_\ell (2\ell+1)p_\ell(E)$ cancels $k^2$ identically:
+\begin{equation}\label{eq:K_thermal_unit}
+K(T) = g\,K_0^{\mathrm{unit}}(T)\sum_{\ell}(2\ell+1)\int_0^\infty \beta\ee^{-\beta E}\,p_\ell(E)\,\dd E,
+\qquad
+K_0^{\mathrm{unit}}(T) := \frac{\hbar^2}{\mu}\sqrt{\frac{2\pi}{\mu\kB T}} = \frac{2\sqrt{\pi}}{\kth R}\,\frac{\hbar R}{\mu},
+\end{equation}
+where $p_\ell^{\inel} = a_\ell$, $p_\ell^{\el} = |S_\ell-1|^2$, and $p_\ell^{\tot} = 2(1-\Rea S_\ell)$ (or their normalized angular traces in the non-spherical case).
+
+\begin{theorem}[All-partial-wave finite-range thermal law, sharp asymptotics, and $p$-wave $T^0$ ceiling]\label{thm:finite_range_thermal}
+Under the hypotheses of Theorem~\ref{thm:finite_range_herglotz}, for any temperature $T>0$ ($\beta = (\kB T)^{-1}$, $\kth = \sqrt{2\mu\kB T}/\hbar$):
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{(Closed-form water-filling dual and super-exponential convergence.)} For each partial wave $\ell\ge 0$, any positive finite Borel measure $\nu_\ell$ on $\Cplus$ (in particular a single point mass at $(E_0,\gamma)$ or a finite combination $\sum_{j=1}^M c_j\delta_{(E_j,\gamma_j)}$) defines the positive weight $w_\ell(E) := \int_{\Cplus}\frac{\gamma/\pi}{(E-E_0)^2+\gamma^2}\,\dd\nu_\ell(E_0,\gamma)$ and causal budget $B_\ell[\nu_\ell] := \int_{\Cplus}\bigl(\Ima L_\ell(E_0+\ii\gamma)\bigr)^{-1}\dd\nu_\ell(E_0,\gamma)$, yielding the exact water-filling upper bound on $I_\ell(\beta) := \int_0^\infty \beta\ee^{-\beta E}a_\ell(E)\,\dd E$:
+\begin{equation}\label{eq:wf_fr}
+\begin{aligned}
+I_\ell(\beta) \le I_\ell^{\mathrm{WF}}(\beta;\nu_\ell) &:= \inf_{\lambda\ge 0}\Biggl\{\lambda B_\ell[\nu_\ell] \\
+&\quad + \int_0^\infty\!\Bigl[\beta\ee^{-\beta E}\bigl(1-s_\ell^*(E)^2\bigr) - \frac{\lambda w_\ell(E)}{2 P_\ell(k(E)R)}\bigl(1-s_\ell^*(E)\bigr)\Bigr]\dd E\Biggr\},
+\end{aligned}
+\end{equation}
+where $k(E) := \sqrt{2\mu E}/\hbar$ and $s_\ell^*(E) := \min\!\bigl(1,\,\frac{\lambda w_\ell(E)}{4\beta\ee^{-\beta E}P_\ell(k(E)R)}\bigr)$. Moreover, for a suitable choice of $\nu_\ell$ (hence for $\inf_{\nu_\ell} I_\ell^{\mathrm{WF}}(\beta;\nu_\ell)$), at any fixed $T>0$ the bound decays factorially as $O_T\bigl(\ell^2(\ee\kth^2 R^2/(4\ell))^\ell\bigr)$ (with prefactor depending on $\kth R$; for $\kth R\le\frac{1}{4}$ and all $\ell\ge 1$, the explicit uniform bound $O\bigl(\ell^{7/2}(\kth R)^{2\ell-1}(\ee/(4\ell))^\ell\bigr)$ holds), so the orientation-averaged thermal reaction rate obeys a finite universal ceiling across all infinitely many partial waves:
+\begin{equation}\label{eq:K_inel_fr_univ}
+K_{\inel}(T) \le K_{\inel}^{\max}(T) := g\,K_0^{\mathrm{unit}}(T)\sum_{\ell}(2\ell+1)\inf_{\nu_\ell} I_\ell^{\mathrm{WF}}(\beta;\nu_\ell) \equiv \pi R^2\langle v\rangle_T\,\Psi_{\inel}^{(g)}(\kth R) < \infty.
+\end{equation}
+\item \emph{(Exact prefactor-unity quantum-to-classical interpolation.)} As $\kth R \to 0^+$ (for $g=1$ distinguishable particles or $g=2$ identical bosons, where $\ell=0$ is allowed), both $K_{\inel}^{\max}(T)/\bigl(g\,K_0^{\mathrm{unit}}(T)\bigr) \to 1$ and $\sup_{\text{passive in } B_R} K_{\inel}(T)/\bigl(g\,K_0^{\mathrm{unit}}(T)\bigr) \to 1$. As $\kth R\to+\infty$ ($g=1$), $\Psi_{\inel}^{(1)}(\kth R)\to 1$ and $\sup_{\text{passive in } B_R} K_{\inel}(T)/(\pi R^2\langle v\rangle_T)\to 1$, recovering the classical black-sphere rate $\pi R^2\langle v\rangle_T$ with prefactor unity.
+\item \emph{(Sharp high-$\kth R$ total cross-section ceiling $4\pi R^2$.)} For the normalized partial-wave total cross-section integral $J_\ell(\beta) := \int_0^\infty \beta\ee^{-\beta E}\,\frac{1}{2(2\ell+1)}\sum_{m=-\ell}^\ell(1-\Rea s_{\ell m}(E))\,\dd E$, the all-$\ell$ water-filling causal ceiling $K_{\tot}^{\max}(T) := 4g\,K_0^{\mathrm{unit}}(T)\sum_\ell(2\ell+1)\inf_{\nu_\ell} J_\ell^{\mathrm{WF}}(\beta;\nu_\ell)$ (where $J_\ell^{\mathrm{WF}}(\beta;\nu_\ell)$ is the water-filling dual upper bound obtained from the concave chord bound~\eqref{eq:chord_tot}, explicit in Appendix~\ref{app:wf_details}) converges factorially for every $T>0$ and satisfies
+\begin{equation}\label{eq:tot_4piR2}
+\lim_{\kth R\to\infty}\frac{K_{\tot}^{\max}(T)}{\pi R^2\langle v\rangle_T} = \lim_{\kth R\to\infty}\sup_{\text{passive in } B_R}\frac{K_{\tot}(T)}{\pi R^2\langle v\rangle_T} = 4,
+\end{equation}
+which is sharp (not $2$): it is approached across all open partial waves $\ell\le(1-\delta)kR$ by the spherical interior DtN passive Herglotz boundary conditions $f_0^*(E) = kR\tan(kR)$ ($\ell=0$) and the convergent positive-zero Mittag-Leffler Herglotz series $f_\ell^*(E) = -\ell - \sum_{n=1}^\infty\bigl(\frac{2E_n}{E-E_n}+2\bigr)$ ($\ell\ge 1$, where $z_n = R\sqrt{2\mu E_n}/\hbar > \ell+\frac{1}{2}$ are the positive zeros of $\hat{y}_\ell(z)$, with finite-pole truncations realized by passive thin-shell/Feshbach interiors).
+\item \emph{(Exact unimprovable $T\to 0^+$ $p$-wave $T^0$ law.)} For every $\ell\ge 1$ as $\kth R\to 0^+$, the supremum over passive scatterers in $B_R$ of the $\ell$-th partial-wave thermal total, elastic, and inelastic rates shares the sharp causal ceiling
+\begin{equation}\label{eq:high_l_fr_asymp}
+\limsup_{\kth R\to 0^+}\sup_{\text{passive in } B_R}\frac{K_\ell^{\tot}(T)}{\frac{\hbar R}{\mu}(\kth R)^{2\ell-2}} \le g(2\ell+1)\frac{8\pi^{3/2}(2\ell-1)}{\bigl[(2\ell-1)!!\bigr]^2}\left(\frac{\ell+\frac{1}{2}}{\ee}\right)^{\ell+1/2},
+\end{equation}
+which scales as $T^{\ell-1}$ (compared with $T^\ell$ for non-resonant Wigner threshold scattering; for any \emph{fixed} $T$-independent passive scatterer, dominated convergence implies $\lim_{T\to 0^+}(\kth R)^{2-2\ell}\allowbreak K_\ell^{\tot}(T) = 0$). In particular, for $p$-wave scattering ($\ell=1$),
+\begin{equation}\label{eq:pwave_fr_exact}
+\begin{aligned}
+\lim_{T\to 0^+}\sup_{\text{passive in } B_R} K_{p\text{-wave}}^{\inel}(T)
+&= \lim_{T\to 0^+}\sup_{\text{passive in } B_R} K_{p\text{-wave}}^{\tot}(T) \\
+&= g\cdot 24\pi^{3/2}\left(\frac{3}{2\ee}\right)^{3/2}\frac{\hbar R}{\mu} \approx \begin{cases} 54.781\,\frac{\hbar R}{\mu} & (g=1), \\ 109.562\,\frac{\hbar R}{\mu} & (g=2,\text{ identical fermions}), \end{cases}
+\end{aligned}
+\end{equation}
+approached to ratio $1.000000$ by a $T$-dependent family of passive Robin / surface-$\delta$-shell $p$-wave resonances centered at $E_r = \frac{3}{2}\kB T$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Water-filling dual, including non-spherical and non-reciprocal interiors).} For a general non-spherical scatterer, write $a_{\ell m}(E) := \langle Y_{\ell m},(I - S(E)^\dagger S(E))Y_{\ell m}\rangle \in [0,1]$ and its mode average $a_\ell(E) := \frac{1}{2\ell+1}\sum_{m=-\ell}^\ell a_{\ell m}(E)$ (for non-reciprocal interiors with $S^{\mathsf{T}}\neq S$, applying Theorem~\ref{thm:finite_range_herglotz} to the transposed passive interior $H_{\iin}^{\mathsf{T}}$ as in Theorem~\ref{thm:nonspherical} Step~2 and Appendix~\ref{app:edge_cases} item~5 transfers~\eqref{eq:poisson_fr} verbatim from $I-SS^\dagger$ to $I-S^\dagger S$). Integrating~\eqref{eq:poisson_fr} against any positive Borel measure $\dd\nu_\ell(E_0,\gamma)$ on $\Cplus$ (justified by Tonelli's theorem), averaging over $|m|\le\ell$, and applying Jensen's inequality to the strictly convex function $a\mapsto 1-\sqrt{1-a}$ on $[0,1]$ yields $\int_0^\infty \phi_\ell(E)(1-s_\ell(E))\,\dd E \le B_\ell[\nu_\ell]$, where $s_\ell(E) := \sqrt{1-a_\ell(E)}\in[0,1]$ and $\phi_\ell(E) := w_\ell(E)/(2P_\ell(\sqrt{E}R)) > 0$. For every $\lambda\ge 0$,
+\[
+\int_0^\infty\beta\ee^{-\beta E}\bigl(1-s_\ell(E)^2\bigr)\,\dd E \le \lambda B_\ell[\nu_\ell] + \int_0^\infty\Bigl[\beta\ee^{-\beta E}\bigl(1-s_\ell(E)^2\bigr) - \lambda\phi_\ell(E)\bigl(1-s_\ell(E)\bigr)\Bigr]\dd E.
+\]
+The integrand is a strictly concave quadratic in $s\in[0,1]$, uniquely maximized pointwise at $s_\ell^*(E) = \min\bigl(1,\frac{\lambda\phi_\ell(E)}{2\beta\ee^{-\beta E}}\bigr)$, establishing~\eqref{eq:wf_fr}.
+
+\textbf{Step 2 (Factorial convergence and $\kth R\to 0^+$ limit).} By Nicholson's positive-coefficient finite sum for half-integer Bessel functions~\cite{Watson1944},
+\begin{equation}\label{eq:nicholson_poly}
+\hat{j}_\ell(z)^2 + \hat{y}_\ell(z)^2 = \sum_{m=0}^\ell \frac{(\ell+m)!}{m!(\ell-m)!}\frac{(2m)!}{m!(2z)^{2m}},
+\end{equation}
+keeping only the $m=\ell$ term gives $P_\ell(z) \le z^{2\ell+1}/[(2\ell-1)!!]^2$ for all $z>0$. Taking a single Lorentzian at $(E_0,\gamma) = (\ell/\beta,\sqrt{\ell}/\beta)$ for $\ell\gg (\kth R)^2$ gives $\Ima L_\ell(E_0+\ii\gamma) \ge \frac{1}{2}\gamma R^2/(2\ell-1)$, while setting $u=\beta E$ and applying Stirling's formula bounds the Lorentzian majorant by $I_\ell(\beta) \le C_1(T)\ell^2\bigl(\ee(\kth R)^2/(4\ell)\bigr)^\ell$, proving super-exponential convergence of~\eqref{eq:K_inel_fr_univ} for every $T>0$. To establish the $\kth R\to 0^+$ limit in Part~2 with explicit $\kth R$-tracking, take $(E_0,\gamma) = (0, 1/\beta)$ (so $\gamma R^2 = (\kth R)^2$ and $|k|R = \kth R \le \frac{1}{4}$ for all $\kth R \in (0,\frac{1}{4}]$ and all $\ell\ge 1$). Writing $\hat{h}_\ell^{(1)}(z) = (-\ii)^{\ell+1}\ee^{\ii z}(2\ell-1)!!(-2\ii z)^{-\ell} Q_\ell(z)$ with $Q_\ell(z) := \sum_{j=0}^\ell \frac{(2\ell-j)!\,\ell!}{(2\ell)!\,j!(\ell-j)!}(-2\ii z)^j$, the elementary bound $|Q_\ell(z)-1|\le \ee^{|z|}-1$ yields $|Q_\ell(kr)/Q_\ell(kR)|^2 \ge \bigl((2-\ee^{5/16})/\ee^{1/4}\bigr)^2 > 0.23$ on $r\in[R,\frac{5}{4}R]$, so restricting~\eqref{eq:ImL_exact} to $[R,\frac{5}{4}R]$ gives $\Ima L_\ell(\ii/\beta) \ge c_0(\kth R)^2/(2\ell-1)$ for an absolute constant $c_0>0$. Combining this with $P_\ell(\sqrt{E}R)\le (R\sqrt{E})^{2\ell+1}/[(2\ell-1)!!]^2$ yields $I_\ell^{\mathrm{WF}}(\beta;\delta_{(0,1/\beta)}) \le C_2\,\ell^{7/2}(\kth R)^{2\ell-1}\bigl(\ee/(4\ell)\bigr)^\ell$ for all $\ell\ge 1$ and $\kth R\in(0,\frac{1}{4}]$ (with $C_2$ independent of $\ell$ and $\kth R$), whence $\sum_{\ell=1}^\infty(2\ell+1)\inf_{\nu_\ell}I_\ell^{\mathrm{WF}}(\beta;\nu_\ell) = O(\kth R)\to 0$ and $K_{\inel}^{\max}(T)/(gK_0^{\mathrm{unit}}(T)) \le 1 + O(\kth R)$. Conversely, for $\ell=0$ ($L_0(E) = \ii R\sqrt{E}$), the ideal absorbing boundary $f_0^{\mathrm{ideal}}(E) = \ii R\sqrt{E}$ ($S_0\equiv 0$, $I_0(\beta)=1$) is approximated uniformly on every compact $[E_1,E_2]\subset(0,\infty)$ within Theorem~\ref{thm:finite_range_herglotz}'s Hamiltonian class by coupling the thin-shell well of Step~4 ($B_R\setminus\overline{B_{R-\varepsilon}}$, constant shift $c = -\frac{2R}{\pi}\sqrt{\Lambda}$) to $M$ damped Feshbach states $H_{QQ} = \operatorname{diag}(E_n-\ii\eta)$ in $\mathcal{H}_Q=\mathbb{C}^M$ ($E_n = (n-\frac{1}{2})\Delta E$, $\Lambda = M\Delta E$, coupling $|g_n(\varepsilon)|^2 = \frac{2}{\pi\varepsilon}\sqrt{E_n}\,\Delta E$): as $\varepsilon\to 0^+$, $\Delta E/\eta\to 0^+$, $\Lambda\to\infty$, and then $\eta\to 0^+$, $f_0^{(M)}(E) \to \frac{R}{\pi}\int_0^\Lambda\frac{\sqrt{t}\,\dd t}{t-E-\ii\eta}-\frac{2R}{\pi}\sqrt{\Lambda} = \ii R\sqrt{E+\ii\eta}+O(R|E+\ii\eta|/\sqrt{\Lambda})\to \ii R\sqrt{E}$, giving $I_0(\beta)\to 1$ and hence $\sup_{\text{passive in } B_R} K_{\inel}(T)/(gK_0^{\mathrm{unit}}(T))\to 1$.
+
+\textbf{Step 3 (High-$\kth R$ classical black-sphere recovery).} Fix $\delta\in(0,1/4)$ and set $E_*(\ell) := (1-\delta)(\ell+\frac{1}{2})^2/R^2$ below the classical centrifugal turning point. Splitting $I_\ell(\beta) = \int_0^{E_*} + \int_{E_*}^\infty$: on $[E_*,\infty)$, unitarity $a_\ell\le 1$ gives $\int_{E_*}^\infty\beta\ee^{-\beta E}a_\ell\,\dd E \le \ee^{-(1-\delta)(\ell+1/2)^2/(\kth R)^2}$. On $[0,E_*]$, every term of~\eqref{eq:nicholson_poly} decreases with $z$, so $P_\ell(z)$ increases strictly with $z$; Olver's uniform large-order turning-point asymptotic gives $P_\ell(\sqrt{E_*}R) \le C(\delta)\,(\ell+\frac{1}{2})\,\ee^{-2\eta(\delta)(\ell+1/2)}$ with $\eta(\delta) = \operatorname{arccosh}((1-\delta)^{-1/2}) - \sqrt{\delta} > 0$. Choosing $(E_0,\gamma) = (E_*/2, E_*/2)$ yields $\Ima L_\ell(E_0+\ii\gamma) \ge c_1(\delta) E_* R^2/\ell$, so the sub-barrier sum over $\ell\ge 1$ is $O_\delta(\sum_{\ell\ge 1}\ell^2\ee^{-2\eta(\delta)\ell}) = O_\delta(1)$ independent of $\kth R$. Summing over $\ell\ge 0$ gives $\sum_{\ell=0}^\infty(2\ell+1)I_\ell(\beta) \le \frac{(\kth R)^2}{1-\delta} + O_\delta(\kth R)$. Since $\pi R^2\langle v\rangle_T = K_0^{\mathrm{unit}}(T)(\kth R)^2$, dividing by $(\kth R)^2$ and letting $\delta\to 0^+$ yields $\limsup_{\kth R\to\infty}\Psi_{\inel}^{(1)}(\kth R)\le 1$. Conversely, while naive impedance matching $f_\ell = \ii kR$ reaches only $(12-16\ln 2)\pi R^2 \approx 0.910\,\pi R^2$ at large $kR$, the passive Herglotz WKB witness $f_\ell^{\mathrm{WKB}}(E) := \ii\sqrt{R^2 E - (\ell+\frac{1}{2})^2}$ (branch with $\Rea\sqrt{\cdot} > 0$ on $\Cplus$, so $\Ima f_\ell^{\mathrm{WKB}}(E) > 0$ throughout $\Cplus$, approximated uniformly on every compact subset of $(E_\ell,\infty)$ for each $\ell \le L_{\max}$ within Theorem~\ref{thm:finite_range_herglotz}'s Hamiltonian class by the same finite-dimensional damped-pole thin-shell construction on $[E_\ell,\Lambda]$ as for $\ell=0$ in Step~2, with $E_\ell := (\ell+\frac{1}{2})^2/R^2$) matches Olver's exterior asymptotic $L_\ell(k^2+\ii 0^+) = \ii\sqrt{(kR)^2-(\ell+\frac{1}{2})^2} + O_\delta(1)$ uniformly across all open partial waves $\ell\le (1-\delta)kR$, giving $a_\ell(E) = 1 - O_\delta((kR)^{-2})$ (yielding $\sigma_{\inel}/(\pi R^2) = 0.995$ at $kR=100$ and $0.9987$ at $kR=1000$) and hence $\liminf_{\kth R\to\infty}\sup_{\text{passive in } B_R} K_{\inel}(T)/(\pi R^2\langle v\rangle_T) \ge (1-\delta)^2 \to 1$.
+
+\textbf{Step 4 (Sharpness of $4\pi R^2$ for total cross section).} On $[E_*,\infty)$, $p_\ell^{\tot}(E)\le 4$, while on $[0,E_*]$ the chord bound~\eqref{eq:chord_tot} together with $|\sin\delta_\ell^{\HS}(\sqrt{E_*}R)|\le C'(\delta)\ee^{-2\eta(\delta)(\ell+1/2)}$ gives a summable sub-barrier tail $O_\delta(1)$, proving $\limsup_{\kth R\to\infty}K_{\tot}^{\max}(T)/(\pi R^2\langle v\rangle_T)\le 4$. Conversely, $S_\ell(E)=-1$ outside $B_R$ corresponds to $u_\ell(r) = -2\ii\hat{y}_\ell(kr)$, whose logarithmic derivative $-kR\,\hat{y}_\ell'(kR)/\hat{y}_\ell(kR)$ has simple poles at the positive zeros $z_n = R\sqrt{E_n} > \ell+\frac{1}{2}$ of $\hat{y}_\ell(z)$ with strictly negative residues $-2E_n<0$. For $\ell=0$, $f_0^*(E) = kR\tan(kR)$ is directly Herglotz. For $\ell\ge 1$, write $\nu := \ell+\frac{1}{2}$ and $g_\ell(w) := (R\sqrt{w})^\ell\hat{y}_\ell(R\sqrt{w}) = \sqrt{\frac{\pi}{2}}(R\sqrt{w})^\nu Y_\nu(R\sqrt{w})$. By Watson~\cite[\S15.3, \S15.27]{Watson1944} and Olver's uniform asymptotic theory~\cite{Olver1954}, all positive real $E$-zeros $E_n = z_n^2/R^2$ of $g_\ell$ satisfy $z_n > \nu$, whereas its $\ell$ $E$-zeros in $\mathbb{C}\setminus(0,\infty)$, $\{E_j^* = (z_j^*)^2/R^2\}_{j=1}^\ell$ (which form complex-conjugate pairs for $\ell\ge 2$), lie strictly inside Olver's eye-shaped curve $|z_j^*| < \nu$ (with $Y_\nu(\nu)\neq 0$). Adding $\Delta_\ell(E) := \sum_{j=1}^\ell \frac{2E_j^*}{E-E_j^*}$ to $-kR\,\hat{y}_\ell'(kR)/\hat{y}_\ell(kR)$ (which removes the $\ell$ poles in $\mathbb{C}\setminus(0,\infty)$, $-\sum_{j=1}^\ell \frac{2E}{E-E_j^*}$, together with the constant $+2\ell$) leaves the convergent positive-zero Mittag-Leffler series with exact constant $c_\ell = -\ell$:
+\[
+f_\ell^*(E) := -\ell - \sum_{n=1}^\infty\!\left(\frac{2E_n}{E-E_n}+2\right) = -\ell - \sum_{n=1}^\infty\frac{2E}{E-E_n},
+\]
+which satisfies $\Ima f_\ell^*(E_0+\ii\gamma) = \sum_{n=1}^\infty\frac{2E_n\gamma}{(E_0-E_n)^2+\gamma^2} > 0$ throughout $\Cplus$ (a valid passive Herglotz boundary condition: any $M$-pole truncation $f_\ell^{*(M)}(E) = (-\ell-2M) - \sum_{n=1}^M \frac{2E_n}{E-E_n}$ is realized within Theorem~\ref{thm:finite_range_herglotz}'s Hamiltonian class on $B_R\setminus\overline{B_{R-\varepsilon}}\oplus\mathcal{H}_Q$ as $\varepsilon\to 0^+$ by a hard core at $r=R-\varepsilon$ plus a quarter-wave attractive shell well of wavenumber $\kappa(\varepsilon) = \frac{\pi}{2\varepsilon} + \frac{2(-\ell-2M)}{\pi R}$ coupled via the unit-$L^2$-normalized quarter-wave radial profile $\chi_\varepsilon(r) = \sqrt{2/\varepsilon}\sin\bigl(\frac{\pi}{2}\frac{r-(R-\varepsilon)}{\varepsilon}\bigr)$ in $u=r\psi$ with strengths $|g_n(\varepsilon)|^2 = \frac{4E_n}{R\varepsilon}$ to $M$ discrete Feshbach states at energies $E_n$ in $\mathcal{H}_Q$). Substituting $f_\ell^*(E) = -kR\,\hat{y}_\ell'/\hat{y}_\ell + \Delta_\ell(E)$ into $S_\ell = S_\ell^{\HS}\frac{f_\ell^*+\overline{L_\ell}}{f_\ell^*+L_\ell}$ and using the Wronskian $\hat{y}_\ell\hat{h}_\ell^{(1,2)\prime}-\hat{y}_\ell'\hat{h}_\ell^{(1,2)} = -1$ yields the exact expression
+\[
+S_\ell(E) = -\,\frac{1 - \frac{\Delta_\ell(E)}{kR}\,\hat{y}_\ell(kR)\hat{h}_\ell^{(2)}(kR)}{1 - \frac{\Delta_\ell(E)}{kR}\,\hat{y}_\ell(kR)\hat{h}_\ell^{(1)}(kR)}.
+\]
+To prove the uniform $O_\delta(1)$ bound on $\Delta_\ell(E)$ across all $\ell\le(1-\delta)kR$ (for $kR>1/\delta$, so $x := kR/\nu > (1-\delta/2)^{-1} > 1$), observe that $g_\ell(w)$ is zero-free on $|w|=\nu^2/R^2$ and encloses exactly $\{E_j^*\}_{j=1}^\ell$. Rescaling $u = w R^2/\nu^2$ ($z = \nu u^{1/2}$, principal branch $\Rea u^{1/2}\ge 0$) and using $2w g_\ell'(w)/g_\ell(w) = \nu + z Y_\nu'(z)/Y_\nu(z)$, Cauchy's residue theorem gives $\Delta_\ell(E) = \frac{1}{2\pi\ii}\oint_{|u|=1}\frac{\nu + z Y_\nu'(z)/Y_\nu(z)}{x^2-u}\,\dd u$. Because $\nu(1+\sqrt{1-u})/(x^2-u)$ is holomorphic on $|u|<1$ and continuous on $|u|\le 1$, its contour integral vanishes identically, cancelling the leading $O(\nu)$ contribution and yielding
+\[
+\Delta_\ell(E) = \frac{1}{2\pi\ii}\oint_{|u|=1}\frac{z Y_\nu'(z)/Y_\nu(z) - \nu\sqrt{1-u}}{x^2-u}\,\dd u = \frac{1}{\pi\ii}\oint_{|u|=1}\frac{u}{x^2-u}\,F_\nu'(u)\,\dd u,
+\]
+where $F_\nu(u) := \ln\bigl(\sqrt{\nu}\,\ee^{\nu\Phi(u^{1/2})}Y_\nu(\nu u^{1/2})\bigr)$ and $\Phi(\zeta) := \ln\frac{1+\sqrt{1-\zeta^2}}{\zeta}-\sqrt{1-\zeta^2}$ (satisfying $2u F_\nu'(u) = z Y_\nu'/Y_\nu - \nu\sqrt{1-u}$). On $u=\ee^{\ii\phi}$, $\phi\in(-\pi,\pi)$, the continuous branch obeying $F_\nu(\bar{u}) = \overline{F_\nu(u)} + 2\pi\ii$ has exact endpoint jump $F_\nu(\ee^{\ii\pi^-}) - F_\nu(\ee^{-\ii\pi^+}) = -\pi\ii$ (matching the net winding $2\pi\ii\ell - 2\pi\ii\nu$), so integration by parts gives
+\[
+\Delta_\ell(E) = \frac{1}{x^2+1} - \frac{1}{\pi}\int_{-\pi}^{\pi}\frac{x^2\ee^{\ii\phi}}{(x^2-\ee^{\ii\phi})^2}\,F_\nu(\ee^{\ii\phi})\,\dd\phi.
+\]
+Since $|u|=1$ lies outside Olver's eye curve ($\Rea\Phi(\ee^{\ii\phi/2})\le 0$, vanishing only at $\phi=0$), Olver's uniform Airy expansion of $Y_\nu(\nu\zeta)$~\cite{Olver1954} implies $c_1(|1-u|+\nu^{-2/3})^{-1/4} \le |\sqrt{\nu}\,\ee^{\nu\Phi}Y_\nu| \le c_2(|1-u|+\nu^{-2/3})^{-1/4}$ and bounded continuous argument uniformly in $\nu\ge\frac{3}{2}$, whence $|F_\nu(\ee^{\ii\phi})| \le C_0 + \frac{1}{4}|\ln|1-\ee^{\ii\phi}|| \in L^1(-\pi,\pi)$ uniformly in $\nu$. Therefore $|\Delta_\ell(E)| \le (x^2+1)^{-1} + C x^2(x^2-1)^{-2} = O_\delta\bigl(\nu^2/((kR)^2-\nu^2)\bigr) = O_\delta(1)$ (indeed $\Delta_\ell(E) \to -\nu^2/((kR)^2-\nu^2)$ as $\ell\to\infty$), while $|\hat{y}_\ell(kR)\hat{h}_\ell^{(1,2)}(kR)| = O_\delta(1)$, so $|\Delta_\ell||\hat{y}_\ell\hat{h}_\ell^{(1,2)}|/(kR) = O_\delta((kR)^{-1})\to 0$ uniformly on $\ell\le(1-\delta)kR$, giving $S_\ell(E)\to -1$ across all open partial waves and proving~\eqref{eq:tot_4piR2}.
+
+\textbf{Step 5 (Exact $T\to 0^+$ $p$-wave $T^0$ law and saturation).} Fix $\ell\ge 1$ and choose $E_0=0$, cutoff $E_{\mathrm{cut}} = (\kth R)^{-1/2}\kB T$, and width $\gamma = (\kth R)^{-1}\kB T$ so that $\kB T\ll E_{\mathrm{cut}}\ll\gamma\ll R^{-2}$ as $\kth R\to 0^+$. Above $E_{\mathrm{cut}}$, unitarity $p_{\ell m}^{\tot}(E)\le 4$ gives $\int_{E_{\mathrm{cut}}}^\infty \beta\ee^{-\beta E}p_\ell^{\tot}(E)\,\dd E \le 4\ee^{-(\kth R)^{-1/2}}$, which is super-polynomially negligible ($o((\kth R)^{2\ell-1})$). On $[0,E_{\mathrm{cut}}]$, we have uniformly $\frac{\gamma^2}{E^2+\gamma^2} = 1 + O(\kth R)$, $P_\ell(\sqrt{E}R) = \frac{(R\sqrt{E})^{2\ell+1}}{[(2\ell-1)!!]^2}(1+O((\kth R)^{3/2}))$, and $\Ima L_\ell(\ii\gamma) = \frac{\gamma R^2}{2\ell-1}(1+O((\kth R)^{1/2}))$. Multiplying~\eqref{eq:poisson_fr} (via the exact mode identity $4 x_{\ell m}(E) = (1-\|S^\dagger Y_{\ell m}\|^2) + \|(S^\dagger-(S^{\HS})^\dagger)Y_{\ell m}\|^2$ of Theorem~\ref{thm:finite_range_herglotz} Step~7, transferred to $I-S^\dagger S$ via $H_{\iin}^{\mathsf{T}}$ for non-reciprocal interiors) by $4\pi\gamma R^{2\ell+1}/[(2\ell-1)!!]^2$, averaging over $|m|\le\ell$, and restricting to $[0,E_{\mathrm{cut}}]$ yields the convergent finite-window sum rule
+\[
+\frac{1}{2\ell+1}\sum_{m=-\ell}^\ell\int_0^{E_{\mathrm{cut}}} \frac{\bigl(1-\|S(E)^\dagger Y_{\ell m}\|^2\bigr) + \bigl\|(S(E)-S^{\HS}(E))^\dagger Y_{\ell m}\bigr\|^2}{E^{\ell+1/2}}\,\dd E \le \frac{4\pi(2\ell-1)R^{2\ell-1}}{\bigl[(2\ell-1)!!\bigr]^2}\bigl(1+o(1)\bigr).
+\]
+Using $\max_{u>0}\bigl(u^{\ell+1/2}\ee^{-u}\bigr) = \bigl((\ell+\frac{1}{2})/\ee\bigr)^{\ell+1/2}$ (attained at $u_* = \ell+\frac{1}{2}$), we bound the thermal integral of $\frac{1}{2\ell+1}\sum_m\bigl[(1-\|S^\dagger Y_{\ell m}\|^2)+\|(S-S^{\HS})^\dagger Y_{\ell m}\|^2\bigr]$ on $[0,E_{\mathrm{cut}}]$ by $\frac{4\pi(2\ell-1)}{[(2\ell-1)!!]^2}\bigl((\ell+\frac{1}{2})/\ee\bigr)^{\ell+1/2}(\kth R)^{2\ell-1}(1+o(1))$. Finally, writing $p_{\ell m}^{\tot}(E) = 2(1-\Rea s_{\ell m}(E)) = (1-\|S^\dagger Y_{\ell m}\|^2) + \|(S-I)^\dagger Y_{\ell m}\|^2$, since $|S_\ell^{\HS}(E)-1|^2 = O((kR)^{4\ell+2})$ on $[0,E_{\mathrm{cut}}]$, vector Cauchy--Schwarz gives $\|(S-I)^\dagger Y_{\ell m}\|^2 \le (1+\varepsilon)\|(S-S^{\HS})^\dagger Y_{\ell m}\|^2 + (1+\varepsilon^{-1})|S_\ell^{\HS}-1|^2$ with $\varepsilon := (\kth R)^{\ell+1/2}\to 0$, where $\varepsilon^{-1}\int_0^{E_{\mathrm{cut}}}\beta\ee^{-\beta E}|S_\ell^{\HS}-1|^2\,\dd E = O((\kth R)^{3\ell+3/2}) = o((\kth R)^{2\ell-1})$. Multiplying by $g(2\ell+1)K_0^{\mathrm{unit}}(T)$ cancels one factor of $\kth R$ and proves~\eqref{eq:high_l_fr_asymp}--\eqref{eq:pwave_fr_exact}. Exact ratio-$1.000000$ saturation is achieved by a constant passive Robin boundary $f_\ell(E)\equiv -\Delta_\ell(E_r)+\ii\Gamma_{\iin}$ ($\Gamma_{\iin}\ge 0$, realized as the $\varepsilon\to 0^+$ thin-shell limit of a hard core at $R-\varepsilon$ plus an attractive shell well $\kappa(\varepsilon) = \frac{\pi}{2\varepsilon} - \frac{2\Delta_\ell(E_r)}{\pi R}$ and passive absorption $W_0(\varepsilon) = \frac{2\Gamma_{\iin}}{R\varepsilon}\ge 0$) tuned to $E_r = (\ell+\frac{1}{2})\kB T$: expanding $L_\ell(E) = \Delta_\ell(E_r) + \frac{R^2}{2\ell-1}(E-E_r) + \ii P_\ell(k_r R) + o(E-E_r)$ gives $\int p_\ell^{\tot}(E)\,\dd E = \frac{4\pi(2\ell-1)}{R^2}P_\ell(k_r R)$ independently of $\Gamma_{\iin}\ge 0$, saturating $K_\ell^{\el}$ at $\Gamma_{\iin}=0$ and saturating $K_\ell^{\inel}$ in the overdamped narrow-resonance regime $P_\ell(k_r R)\ll\Gamma_{\iin}\ll \kB T R^2/(2\ell-1)$.
+\end{proof}
+
+\begin{remark}[Physical origin of the $p$-wave $T^0$ ceiling vs.\ naive $T^{-1/2}$ unitarity]\label{rem:pwave_r1}
+In single-channel effective-range theory, $k^3\cot\delta_1(k) = -V_p^{-1} + \frac{1}{2}r_1 k^2 + O(k^4)$. If a scatterer could achieve $r_1 = 0$ at resonance ($V_p^{-1}=0$), then $k^3\cot\delta_1 \approx 0$ across the thermal window and $K_p(T)$ would diverge as $T^{-1/2}$ as $T\to 0$. Causality strictly forbids $r_1 = 0$: at resonance, the Wigner--Phillips--Cohen--Hammer--Lee bound~\cite{Wigner1955,PhillipsCohen1997,HammerLee2009,HammerLee2010} forces the $p$-wave effective range to be strictly negative, $r_1 \le -2/R$ (and analogously $r_1 \le -2/R_{\mathrm{eff},1}^{(s)}$ at resonance for $s>5$, including van der Waals $s=6$, whereas for the $-C_4/r^4$ polarization tail the anomalous $O(k^2)$ tail phase precludes a standard $p$-wave effective-range expansion and Theorem~\ref{thm:vdw_langevin} bounds the resonance width directly via the Carath\'eodory sum rule), so the $\frac{1}{2}|r_1|k^2 \ge k^2/R$ term always dominates the $k^3$ radiative width as $k\to 0$, narrowing any $p$-wave resonance to width $\Delta E \lesssim 2 k^3 R$ and capping the thermal average at the exact temperature-independent constant~\eqref{eq:pwave_fr_exact}. Theorem~\ref{thm:finite_range_thermal}(4) elevates this single-resonance intuition into a rigorous theorem valid for arbitrary overlapping, coupled-channel, and absorbing resonances.
+\end{remark}
+
+\section{Attractive Power-Law Tails \texorpdfstring{$-C_s/r^s$ ($s>2$)}{-Cs/r^s (s>2)}: Van der Waals and Langevin Universal Chemistry Laws}\label{sec:power_law}
+
+We now turn to atomic, molecular, and ion--neutral collisions governed outside an arbitrary finite physical core radius $R_0 > 0$ by an attractive isotropic power-law potential
+\begin{equation}\label{eq:power_law_pot}
+V_{\ext}(r) = -\frac{C_s}{r^s}, \qquad C_s > 0, \qquad s > 2 \qquad (r > R_0),
+\end{equation}
+encompassing neutral van der Waals interactions ($s=6$) and ion--neutral polarization interactions ($s=4$). Inside $B_{R_0}$, the short-range chemical complex is completely arbitrary: any non-spherical, coupled-channel, sticky many-body passive Hamiltonian $H_{\iin}$ as in Section~\ref{sec:finite_range}, with arbitrary short-range reflection/loss parameter $0\le y\le 1$ and arbitrary bound or quasi-bound states.
+
+\subsection{Shifted Cayley--Schur Reflection and Weyl Limit-Circle Carath\'eodory Law}
+
+In units $\hbar=1$, $2\mu=1$, set $\alpha := 2\mu C_s/\hbar^2$, $\beta_s := \alpha^{1/(s-2)}$, and $c_0 := \sqrt{\alpha}\,R_0^{1-s/2} = R_0 k_{\mathrm{loc}}(R_0) > 0$. Let $u_{\ell,\mathrm{out}}^{(s)}(r;E)$ denote the unique outgoing exterior solution of $-u'' + \bigl(\frac{\ell(\ell+1)}{r^2} - \frac{\alpha}{r^s} - E\bigr)u = 0$ on $(R_0,\infty)$ satisfying $u_{\ell,\mathrm{out}}^{(s)}(r;E)\sim (-\ii)^{\ell+1}\ee^{\ii kr}$ as $r\to\infty$ ($\Ima k > 0$), and define the WKB-shifted interior and exterior Cayley--Schur reflection operators at $r = R_0$:
+\begin{equation}\label{eq:shifted_cayley}
+\begin{gathered}
+R_{\iin}(E;R_0) := \Bigl(F(E)+\tfrac{s}{4}I - \ii c_0 I\Bigr)\Bigl(F(E)+\tfrac{s}{4}I + \ii c_0 I\Bigr)^{-1}, \\
+\rho_{\ext,\ell}(E;R_0) := \frac{\bigl(L_\ell^{(s)}(E;R_0)-\tfrac{s}{4}\bigr)-\ii c_0}{\bigl(L_\ell^{(s)}(E;R_0)-\tfrac{s}{4}\bigr)+\ii c_0},
+\end{gathered}
+\end{equation}
+where $L_\ell^{(s)}(E;R_0) := R_0\,u_{\ell,\mathrm{out}}^{(s)\prime}(R_0;E)/u_{\ell,\mathrm{out}}^{(s)}(R_0;E)$, $r_\ell(E;R_0) := |\rho_{\ext,\ell}(E;R_0)|$, and $T_\ell^{(s)}(E;R_0) := 1 - r_\ell(E+\ii 0^+;R_0)^2$.
+
+\begin{theorem}[Exact finite-$R_0$ shifted Cayley--Schur and Weyl limit-circle Carath\'eodory law]\label{thm:power_law_caratheodory}
+Let $V_{\ext}(r) = -C_s/r^s$ ($C_s>0$, $s>2$) hold for $r>R_0$ outside any finite core radius $R_0>0$, with an arbitrary passive interior $H_{\iin}$ inside $B_{R_0}$. Then:
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{(Exact finite-$R_0$ Schur contractivity and Carath\'eodory property.)} For every finite $R_0>0$ and every $E\in\Cplus$, $\|R_{\iin}(E;R_0)\|_{\mathrm{op}}\le 1$ and $r_\ell(E;R_0) < 1$ strictly for all $\ell\ge 0$. In the spherical case, $G_\ell(E;R_0) := \frac{1+\rho_{\iin,\ell}\rho_{\ext,\ell}}{1-\rho_{\iin,\ell}\rho_{\ext,\ell}}$ is holomorphic in $\Cplus$ with $\Rea G_\ell(E;R_0)>0$, zero linear growth ($a_{\mathrm{lin}}=0$), and purely absolutely continuous boundary measure on $(0,\infty)$.
+\item \emph{(Exact Fabry--P\'erot identity and sharp nonlinear absorption bound.)} In the spherical case (extended to arbitrary non-spherical 3D scatterers in Theorem~\ref{thm:nonspherical}), on $E>0$, letting $S_\ell^{\univ}(E;R_0)$ denote the complete-absorption ($\rho_{\iin,\ell}\equiv 0$) $S$-matrix satisfying $1-|S_\ell^{\univ}|^2 = T_\ell^{(s)}(E;R_0)$, every passive scatterer satisfies
+\begin{equation}\label{eq:fp_exact_id}
+\bigl(1-|S_\ell(E)|^2\bigr) + \bigl|S_\ell(E) - S_\ell^{\univ}(E;R_0)\bigr|^2 = T_\ell^{(s)}(E;R_0)\,\Rea G_\ell(E+\ii 0^+;R_0),
+\end{equation}
+and the sharp nonlinear Carath\'eodory bound (attained with equality if and only if $w = \rho_{\iin,\ell}\rho_{\ext,\ell}\in\mathbb{R}$ and $w \le r_\ell^2$, i.e., $S_\ell$ and $S_\ell^{\univ}$ are in phase):
+\begin{equation}\label{eq:lagrange_nonlin}
+\Rea G_\ell(E+\ii 0^+;R_0) \ge \frac{1+r_\ell^2 - 2 r_\ell\sqrt{1-a_\ell(E)}}{1-r_\ell^2} = \frac{1-r_\ell}{1+r_\ell} + \frac{2 r_\ell}{T_\ell^{(s)}(E;R_0)}\Bigl(1 - \sqrt{1-a_\ell(E)}\Bigr).
+\end{equation}
+\item \emph{(Exact finite-$R_0$ causal sum rule.)} In the spherical case (and mode-by-mode for arbitrary non-spherical scatterers via Theorem~\ref{thm:nonspherical}), for every $E_0\in\mathbb{R}$, $\gamma>0$, and every finite $R_0>0$,
+\begin{equation}\label{eq:poisson_powerlaw}
+\begin{aligned}
+&\frac{1}{\pi}\int_0^\infty \frac{\gamma}{(E-E_0)^2+\gamma^2}\left[\frac{1-r_\ell(E;R_0)}{1+r_\ell(E;R_0)} + \frac{2r_\ell(E;R_0)}{T_\ell^{(s)}(E;R_0)}\Bigl(1-\sqrt{1-a_\ell(E)}\Bigr)\right]\dd E \\
+&\qquad \le \frac{1+r_\ell(E_0+\ii\gamma;R_0)}{1-r_\ell(E_0+\ii\gamma;R_0)}.
+\end{aligned}
+\end{equation}
+\item \emph{(Weyl limit-circle $R_0\to 0^+$ convergence.)} Because $-C_s/r^s$ ($s>2$) is in the Weyl limit-circle case at $r=0$~\cite{Weyl1910}, for every $E = E_0+\ii\gamma\in\Cplus\cup(0,\infty)$ and $\ell\ge 0$ the phase-factored exterior reflection converges to a unique, parameter-free universal holomorphic function in $\Cplus$ (absorbing the real, $E$-independent WKB phase $\ee^{2\ii\Phi_s(R_0)}$ into $\widetilde{\rho}_{\iin}(E;R_0) := \ee^{2\ii\Phi_s(R_0)}\rho_{\iin}(E;R_0)$, which preserves $|\widetilde{\rho}_{\iin}|\le 1$ and holomorphy),
+\begin{equation}\label{eq:limit_circle_conv}
+\begin{gathered}
+\rho_{\ext,\ell}^{(s)}(E) := \lim_{R_0\to 0^+}\ee^{-2\ii\Phi_s(R_0)}\rho_{\ext,\ell}(E;R_0) = -\frac{c_+^{(s)}(E)}{c_-^{(s)}(E)},
+\qquad
+r_\ell^{(s)}(E) := \bigl|\rho_{\ext,\ell}^{(s)}(E)\bigr| < 1, \\
+\bigl|r_\ell(E;R_0) - r_\ell^{(s)}(E)\bigr| = O_\ell\!\left(\left(\frac{R_0}{\beta_s}\right)^{\min(s-2,\,s/2+1)}\right),
+\end{gathered}
+\end{equation}
+where $E_{\beta_s} := \hbar^2/(2\mu\beta_s^2)$, the estimate holds at fixed $(\ell,E)$ in the perturbative regime $\ell\ll(\beta_s/R_0)^{(s-2)/2}$, and the accelerated $O_\ell((R_0/\beta_s)^{s-2})$ rate holds on $(0,\infty)$ ($\gamma=0$) and on $\Cplus$ for all $2<s\le 6$ (including both van der Waals $s=6$ and Langevin $s=4$), while for $s>6$ on $\Cplus$ ($\gamma>0$) the non-oscillatory Green-identity term yields leading drift $+r_\ell^{(s)}(E)\frac{2}{s+2}\frac{\gamma}{E_{\beta_s}}(R_0/\beta_s)^{s/2+1}(1+o(1))$. Here $u_{\ell,\mathrm{out}}^{(s)}(r;E) = c_-^{(s)}(E)w_-(r) + c_+^{(s)}(E)w_+(r) + o(r^{s/4})$ in the energy-independent Liouville--Green basis $w_\pm(r) = k_{\mathrm{loc}}(r)^{-1/2}\ee^{\pm\ii\Phi_s(r)}$ ($\Phi_s(r) = \frac{2\sqrt{\alpha}}{(s-2)r^{(s-2)/2}}$), and $T_\ell^{(s)}(E) := 1 - r_\ell^{(s)}(E+\ii 0^+)^2$ is the exact Idziaszek--Julienne--Gao ($y=1$) universal transmission probability~\cite{Gao2010,IdziaszekJulienne2010}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Finite-$R_0$ Schur contractivity).} Since $\frac{s}{4}$ and $c_0>0$ are real and $E$-independent, $\Ima(F+\frac{s}{4}I) = \Ima F\ge 0$ in $\Cplus$ implies $\|(F+\frac{s}{4}+\ii c_0)\phi\|^2 - \|(F+\frac{s}{4}-\ii c_0)\phi\|^2 = 4c_0\Ima\langle\phi,F\phi\rangle\ge 0$, so $\|R_{\iin}(E;R_0)\|_{\mathrm{op}}\le 1$. Likewise, since $V_{\ext}(r) = -\alpha/r^s$ is real and bounded on $[R_0,\infty)$ with $O(r^{-s})$ decay, Green's identity on $(R_0,\infty)$ gives $\Ima L_\ell^{(s)}(E;R_0) = \frac{\gamma R_0}{|u_{\ell,\mathrm{out}}^{(s)}(R_0;E)|^2}\int_{R_0}^\infty |u_{\ell,\mathrm{out}}^{(s)}(r;E)|^2\,\dd r > 0$, whence $r_\ell(E;R_0) < 1$ strictly in $\Cplus$.
+
+\textbf{Step 2 (Carath\'eodory representation and $a_{\mathrm{lin}}=0$).} Setting $w_\ell = \rho_{\iin,\ell}\rho_{\ext,\ell}$ ($|w_\ell|\le r_\ell < 1$), we have $0 < \Rea G_\ell(E) = \frac{1-|w_\ell|^2}{|1-w_\ell|^2} \le \frac{1+r_\ell(E;R_0)}{1-r_\ell(E;R_0)}$. At fixed $R_0>0$ as $E=\ii\gamma$, $\gamma\to+\infty$, the bounded exterior potential $-\alpha/r^s$ is negligible relative to $\ii\gamma$, so $L_\ell^{(s)}(\ii\gamma;R_0) = R_0\sqrt{\gamma/2}(-1+\ii)+O(1)$, giving $1-r_\ell(\ii\gamma;R_0)\sim\sqrt{2}c_0/(R_0\sqrt{\gamma})$ and hence $\Rea G_\ell(\ii\gamma;R_0) = O(\sqrt{\gamma})$. Applying the Herglotz--Nevanlinna theorem to $\ii G_\ell(E)$ yields $a_{\mathrm{lin}} = \lim_{\gamma\to\infty}\Rea G_\ell(\ii\gamma;R_0)/\gamma = 0$. On every compact subset of $(0,\infty)$, $\Ima L_\ell^{(s)}(E+\ii 0^+;R_0) = kR_0/|u_{\ell,\mathrm{out}}^{(s)}(R_0;E)|^2 > 0$ uniformly, ensuring $r_\ell(E+\ii 0^+;R_0) < 1$ uniformly on compacta, zero singular measure on $(0,\infty)$, and nonnegative bound-state measure on $(-\infty,0]$.
+
+\textbf{Step 3 (Exact Fabry--P\'erot identity).} Inverting~\eqref{eq:shifted_cayley} gives $F+\frac{s}{4} = \ii c_0\frac{1+\rho_{\iin}}{1-\rho_{\iin}}$ and $L_\ell^{(s)}-\frac{s}{4} = \ii c_0\frac{1+\rho_{\ext}}{1-\rho_{\ext}}$. Letting $S_\ell^{\HS,(s)}(E;R_0)$ denote the exterior hard-sphere $S$-matrix at $r=R_0$ for $V_{\ext}(r)=-C_s/r^s$ (corresponding to the Dirichlet condition $u_\ell(R_0)=0$) and substituting into $S_\ell = S_\ell^{\HS,(s)}\frac{F+\overline{L_\ell^{(s)}}}{F+L_\ell^{(s)}}$ cancels $(1-\rho_{\iin})$ identically:
+\[
+S_\ell(E) = \ee^{\ii\theta_\ell(E)}\,\frac{\rho_{\iin,\ell}(E)-\overline{\rho_{\ext,\ell}(E)}}{1-\rho_{\iin,\ell}(E)\rho_{\ext,\ell}(E)},
+\qquad
+|\ee^{\ii\theta_\ell}| = 1.
+\]
+Setting $\rho_{\iin,\ell}=0$ gives $S_\ell^{\univ} = -\ee^{\ii\theta_\ell}\overline{\rho_{\ext,\ell}}$ with $1-|S_\ell^{\univ}|^2 = 1-r_\ell^2 = T_\ell^{(s)}$. Direct algebra then yields $S_\ell - S_\ell^{\univ} = \ee^{\ii\theta_\ell}\frac{\rho_{\iin,\ell}(1-r_\ell^2)}{1-w_\ell}$ and $1-|S_\ell|^2 = \frac{(1-r_\ell^2)(1-|\rho_{\iin,\ell}|^2)}{|1-w_\ell|^2}$, whose sum is $\frac{(1-r_\ell^2)(1-r_\ell^2|\rho_{\iin,\ell}|^2)}{|1-w_\ell|^2} = T_\ell^{(s)}\Rea G_\ell(E+\ii 0^+)$, proving~\eqref{eq:fp_exact_id}.
+
+\textbf{Step 4 (One-line reverse-triangle nonlinear sharpening).} Since $|S_\ell| = \sqrt{1-a_\ell}$ and $|S_\ell^{\univ}| = r_\ell$, the reverse triangle inequality gives $|S_\ell - S_\ell^{\univ}|^2 \ge (\sqrt{1-a_\ell}-r_\ell)^2 = 1-a_\ell+r_\ell^2-2r_\ell\sqrt{1-a_\ell}$, with equality if and only if $S_\ell$ and $S_\ell^{\univ}$ have the same phase, i.e., $S_\ell/S_\ell^{\univ} = (r_\ell^2 - w)/(r_\ell^2(1-w)) \ge 0$, which holds iff $w = \rho_{\iin,\ell}\rho_{\ext,\ell}\in\mathbb{R}$ and $w\le r_\ell^2$. Adding $a_\ell = 1-|S_\ell|^2$ and dividing by $T_\ell^{(s)} = 1-r_\ell^2$ yields~\eqref{eq:lagrange_nonlin} immediately. Integrating against the Poisson kernel proves~\eqref{eq:poisson_powerlaw}.
+
+\textbf{Step 5 (Weyl limit-circle $R_0\to 0^+$ convergence).} Setting $q(r) = \sqrt{\alpha}/r^{s/2}$, the Liouville--Green error-control variation $\int_0^{r_1} O(r^{s/2-2})\,\dd r = O(r_1^{s/2-1})<\infty$ converges for all $s>2$. Writing $u_{\ell,\mathrm{out}}^{(s)} = c_-(r)w_- + c_+(r)w_+$ with $c_-'w_- + c_+'w_+ = 0$ and $\tilde{\rho} := c_+/c_-$ (so $\rho_{\ext,\ell}(E;R_0) = -\tilde{\rho}(R_0)\ee^{2\ii\Phi_s(R_0)}$ and $r_\ell(E;R_0) = |\tilde{\rho}(R_0)|$), subtracting $\frac{s}{4}$ in~\eqref{eq:shifted_cayley} cancels the $O(R_0^{s/2-1})$ amplitude-derivative error identically and gives the exact nonsingular Riccati equation
+\[
+\tilde{\rho}' = \frac{\ii}{2}\!\left(\frac{\ell(\ell+1) - \frac{s(s-4)}{16}}{r^2} - E_0 - \ii\gamma\right)\alpha^{-1/2}r^{s/2}\!\left(\ee^{-2\ii\Phi_s} + 2\tilde{\rho} + \tilde{\rho}^2\ee^{2\ii\Phi_s}\right).
+\]
+Integrating the oscillatory $\ee^{\pm 2\ii\Phi_s}$ terms by parts divides by an extra factor $2q(R_0)$, giving $O((R_0/\beta_s)^{s-2})$, while the non-oscillatory middle term $2\tilde{\rho}$ contributes $+\gamma\alpha^{-1/2}r^{s/2}\tilde{\rho}$ (matching Green's identity $|c_-(R_0)|^2 - |c_+(R_0)|^2 = \gamma\int_{R_0}^\infty|u_{\ell,\mathrm{out}}^{(s)}|^2\,\dd r$), which integrates to $+r_\ell^{(s)}(E)\,\frac{2}{s+2}\,\allowbreak\frac{\gamma}{E_{\beta_s}}\,(R_0/\beta_s)^{s/2+1}\allowbreak(1+o(1))$. Combining both pieces proves~\eqref{eq:limit_circle_conv}. Because $|w_\pm(r)|^2 = \alpha^{-1/2}r^{s/2}\in L^1(0,r_1)$, passing $R_0\to 0^+$ in Green's identity gives $|c_-^{(s)}(E)|^2 - |c_+^{(s)}(E)|^2 = \gamma\int_0^\infty |u_{\ell,\mathrm{out}}^{(s)}(r;E)|^2\,\dd r > 0$, proving $r_\ell^{(s)}(E) < 1$ strictly in $\Cplus$.
+\end{proof}
+
+\subsection{Parameter-Free Van der Waals (\texorpdfstring{$-C_6/r^6$}{-C6/r^6}) and Langevin (\texorpdfstring{$-C_4/r^4$}{-C4/r^4}) Universal Ceilings}
+
+\begin{theorem}[Parameter-free universal ultracold chemistry ceilings for $-C_6/r^6$ and $-C_4/r^4$]\label{thm:vdw_langevin}
+In the $R_0\to 0^+$ limit-circle regime of Theorem~\ref{thm:power_law_caratheodory} (with the limit $R_0\to 0^+$ taken prior to temperature limits; see Remark~\ref{rem:finite_R0} for fixed physical core radii $R_0>0$), across all passive short-range interactions ($0\le y\le 1$, arbitrary Feshbach/shape resonances, bound states, and sticky complexes):
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{(Exact Weber--Schafheitlin exterior causal slopes and threshold coefficients.)} In units $(\beta_s, E_{\beta_s})$ with $p = (s-2)/2$ and $\nu = (2\ell+1)/(s-2) > 0$,
+\begin{align}
+\alpha_\ell^{(s,\beta)} &:= \lim_{\gamma\to 0^+}\frac{1-r_\ell^{(s)}(\ii\gamma)}{\gamma/E_{\beta_s}} = \frac{2\pi}{(2p)^{2+2/p}}\,\frac{\Gamma(1+2/p)\,\Gamma(\nu-1/p)}{\Gamma(1+1/p)^2\,\Gamma(\nu+1+1/p)} \qquad (\forall\ell\ge 1), \label{eq:alpha_general}\\
+c_\ell^{(s,\beta)} &:= \lim_{k\to 0^+}\frac{T_\ell^{(s)}(k)}{(k\beta_s)^{2\ell+1}} = \frac{4\pi}{(2\ell+1)!!(2\ell-1)!!}\,(s-2)^{-2\nu}\,\frac{1}{\Gamma(\nu)\Gamma(1+\nu)} \qquad (\forall\ell\ge 0). \label{eq:c_general}
+\end{align}
+In standard scales $(\Rvdw,\Evdw)$ ($s=6$) and $(R_4,E_4)$ ($s=4$), these simplify to exact closed forms:
+\begin{align}
+\text{Van der Waals }(s=6): &\quad \alpha_\ell^{(6)} = \frac{8}{(2\ell-1)(2\ell+3)}\;\Bigl(\alpha_1^{(6)}=\tfrac{8}{5},\;\alpha_2^{(6)}=\tfrac{8}{21}\Bigr), \notag\\
+&\quad c_1^{(6)} = \frac{\pi}{\Gamma(7/4)^2}\approx 3.719288, \label{eq:s6_consts}\\
+\text{Langevin }(s=4): &\quad \alpha_\ell^{(4)} = \frac{2\pi}{(2\ell-1)(2\ell+1)(2\ell+3)}\;\Bigl(\alpha_1^{(4)}=\tfrac{2\pi}{15}\Bigr), \notag\\
+&\quad c_0^{(4)} = 4,\quad c_1^{(4)} = \frac{4}{9}. \label{eq:s4_consts}
+\end{align}
+\item \emph{(Parameter-free all-$\ell$ thermal ceiling and exact $p$-wave $T^0$ laws.)} Optimizing the water-filling dual of~\eqref{eq:poisson_powerlaw} over positive measures $\nu_\ell$ on $\Cplus$ yields a finite, parameter-free universal curve $K_{\inel}^{(s)}(T) \le \frac{\hbar R_s}{\mu}\,\Phi_s^{(g)}(\tau)$ for every $\tau := \kB T / E_s > 0$ (where $(R_s, E_s)$ denotes $(\Rvdw,\Evdw)$ for $s=6$, $(R_4,E_4)$ for $s=4$, and $(\beta_s,E_{\beta_s})$ in general). For every $\ell\ge 1$, while non-resonant universal capture scales as $K_\ell^{\IJ}(T)\propto T^\ell$, the exact causal ceiling on the inelastic rate $K_\ell^{(s),\inel}(T)$ and on the resonant total excess $K_\ell^{(s),\inel}(T) + K_\ell^{(s),\mathrm{res}}(T)$ (with $p_\ell^{\mathrm{res}} := |S_\ell - S_\ell^{\univ}|^2$) scales as $T^{\ell-1}$:
+\begin{equation}\label{eq:high_l_powerlaw}
+\limsup_{\tau\to 0^+}\sup_{\text{passive}}\frac{K_\ell^{(s),\inel}(T) + K_\ell^{(s),\mathrm{res}}(T)}{\frac{\hbar R_s}{\mu}\,\tau^{\ell-1}} \le g(2\ell+1)\frac{4\pi^{3/2}\,c_\ell^{(s)}}{\alpha_\ell^{(s)}}\left(\frac{\ell+\frac{1}{2}}{\ee}\right)^{\ell+1/2},
+\end{equation}
+approached to ratio $1.000000$ by a $T$-dependent family of passive resonances for both $K_\ell^{(s),\inel}$ and $K_\ell^{(s),\mathrm{res}}$ (for any fixed $T$-independent scatterer, the limit as $\tau\to 0^+$ vanishes). Moreover, for all $1 \le \ell < s - \frac{3}{2}$ (specifically $\ell\in\{1,2,3,4\}$ for $s=6$ and $\ell\in\{1,2\}$ for $s=4$), the non-resonant Born elastic tail $O(\tau^{s-5/2})$ is strictly subleading to $\tau^{\ell-1}$, so~\eqref{eq:high_l_powerlaw} holds identically for the full total rate $K_\ell^{(s),\tot}(T)$ (whereas for $\ell > s-\frac{3}{2}$ the known long-range Born elastic background $O(\tau^{s-5/2})$ dominates $K_\ell^{(s),\el}(T)$). In particular, for $p$-wave scattering ($\ell=1$, which satisfies $1 < s-\frac{3}{2}$ for both $s=6$ and $s=4$), causality enforces strictly finite, temperature-independent universal ceilings $\lim_{T\to 0^+}\sup_{\text{passive}} K_{p\text{-wave}}^{(s),\inel}(T) = \lim_{T\to 0^+}\sup_{\text{passive}} K_{p\text{-wave}}^{(s),\tot}(T)$:
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Van der Waals ($-C_6/r^6$)} (exact effective causal radius $R_{\mathrm{eff},1}^{\mathrm{vdW}} = \frac{5\pi}{16\Gamma(7/4)^2}\Rvdw \approx 1.162277\,\Rvdw$):
+\begin{equation}\label{eq:pwave_vdw_exact}
+\begin{aligned}
+K_{p\text{-wave}}^{(6),\max}(T\to 0^+) &= g\,\frac{15\pi^{5/2}}{2\,\Gamma(7/4)^2}\left(\frac{3}{2\ee}\right)^{3/2}\frac{\hbar\Rvdw}{\mu} \\
+&\approx \begin{cases} 63.671\,\frac{\hbar\Rvdw}{\mu} & (g=1), \\ 127.342\,\frac{\hbar\Rvdw}{\mu} & (g=2,\text{ identical fermions}). \end{cases}
+\end{aligned}
+\end{equation}
+\item \textbf{Ion--neutral Langevin ($-C_4/r^4$)} (exact effective causal radius $R_{\mathrm{eff},1}^{(4)} = \frac{5}{3\pi}R_4 \approx 0.530516\,R_4$):
+\begin{equation}\label{eq:pwave_c4_exact}
+\begin{aligned}
+K_{p\text{-wave}}^{(4),\max}(T\to 0^+) &= g\,40\sqrt{\pi}\left(\frac{3}{2\ee}\right)^{3/2}\frac{\hbar R_4}{\mu} = g\,\frac{20}{\sqrt{\pi}}\left(\frac{3}{2\ee}\right)^{3/2} K_{\mathrm{Lang}} \\
+&\approx \begin{cases} 29.062\,\frac{\hbar R_4}{\mu} = 4.625\,K_{\mathrm{Lang}} & (g=1), \\ 58.125\,\frac{\hbar R_4}{\mu} = 9.251\,K_{\mathrm{Lang}} & (g=2). \end{cases}
+\end{aligned}
+\end{equation}
+\end{itemize}
+\item \emph{(Exact high-$T$ Gorin--Langevin capture recovery.)} As $\tau\to\infty$ ($g=1$),
+\begin{equation}\label{eq:gorin_langevin_recovery}
+\begin{aligned}
+\lim_{\tau\to\infty}\frac{K_{\inel}^{(6),\max}(T)}{K_{\mathrm{Gorin}}(T)} &= 1 \qquad \Bigl(K_{\mathrm{Gorin}} = 6\sqrt{\pi}\,2^{2/3}\Gamma(5/3)\frac{\hbar\Rvdw}{\mu}\tau^{1/6}\Bigr), \\
+\lim_{\tau\to\infty}\frac{K_{\inel}^{(4),\max}(T)}{K_{\mathrm{Lang}}} &= 1 \qquad \Bigl(K_{\mathrm{Lang}} = 2\pi\frac{\hbar R_4}{\mu}\Bigr).
+\end{aligned}
+\end{equation}
+\item \emph{(Finite all-$\ell$ elastic and total ceilings.)} For every $s>2$ and $T>0$, the background Born elastic sum $\sum_\ell(2\ell+1)|S_\ell^{\univ}-1|^2$ converges because $\delta_\ell^{\mathrm{Born}} = O(\ell^{1-s})$ ($3-2s < -1$), and the resonant excess converges factorially via~\eqref{eq:fp_exact_id}, giving finite parameter-free ceilings on $K_{\el}^{(s)}(T)$ and $K_{\tot}^{(s)}(T)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Zero-energy Bessel solution and Weber--Schafheitlin integral).} In dimensionless coordinates $\rho = r/\beta_s$, the zero-energy exterior equation $-u''+(\frac{\ell(\ell+1)}{\rho^2}-\frac{1}{\rho^s})u=0$ maps under $u(\rho)=\sqrt{\rho}\,f(z)$, $z=(p\rho^p)^{-1}$ ($p=(s-2)/2$) to Bessel's equation of order $\nu=(2\ell+1)/(s-2)$~\cite{Gao1998,Gao2008}. Its unique decaying solution as $\rho\to\infty$ is $u_\ell(\rho;0) = \sqrt{\rho}\,J_\nu(z)$, with short-range amplitude $|c_-(0)|^2 = |c_+(0)|^2 = \frac{p}{2\pi}$. For every $\ell\ge 1$, $u_\ell(\rho;0)$ decays as $O(\rho^{-\ell})\in L^2(1,\infty)$ and behaves as $O(\rho^{s/4})\in L^2(0,1)$, so $u_\ell(\cdot;0)\in L^2(0,\infty)$. By dominated convergence in Step~5 of Theorem~\ref{thm:power_law_caratheodory},
+\[
+\alpha_\ell^{(s,\beta)} = \frac{1}{2|c_-(0)|^2}\int_0^\infty |u_\ell(\rho;0)|^2\,\dd\rho = \frac{\pi}{p^{2+2/p}}\int_0^\infty \frac{J_\nu(z)^2}{z^q}\,\dd z, \qquad q = 1+\frac{2}{p} = \frac{s+2}{s-2}.
+\]
+Because $0 < q < 2\nu+1 \iff \ell\ge 1$, the Weber--Schafheitlin discontinuous integral~\cite{Watson1944} evaluates in closed form to~\eqref{eq:alpha_general}. Specializing to $s=6$ ($p=2$, $\alpha_\ell^{(6)} = 4\alpha_\ell^{(6,\beta)}$) and $s=4$ ($p=1$, $\alpha_\ell^{(4)} = \alpha_\ell^{(4,\beta)}$) produces~\eqref{eq:s6_consts}--\eqref{eq:s4_consts}.
+
+\textbf{Step 2 (Exact threshold coefficient $c_\ell^{(s,\beta)}$).} For complete short-range absorption ($y=1$), the incoming wave at $\rho\to 0^+$ is $u(\rho) = \sqrt{\rho}\,H_\nu^{(1)}(z)$. For non-integer $\nu\notin\mathbb{Z}$, matching $H_\nu^{(1)}(z) = \frac{\ii}{\sin(\nu\pi)}(\ee^{-\ii\nu\pi}J_\nu(z)-J_{-\nu}(z))$ in the overlap region $1\ll\rho\ll k^{-1}$ to $\hat{j}_\ell(k\rho) - K_\ell^{\univ}\hat{y}_\ell(k\rho)$ and applying Euler's reflection identity $\Gamma(1-\nu)\sin(\nu\pi) = \pi/\Gamma(\nu)$ yields $T_\ell^{(s)}(k) = 4|\Ima K_\ell^{\univ}(k)|(1+o(1)) = c_\ell^{(s,\beta)}(k\beta_s)^{2\ell+1}(1+o(1))$ with~\eqref{eq:c_general}. For integer $\nu = n\in\mathbb{Z}_{\ge 1}$, $H_n^{(1)}(z) = J_n(z) + \ii Y_n(z)$ has purely imaginary leading $\rho^{\ell+1}$ coefficient $-\ii\frac{\Gamma(n)}{\pi}(s-2)^n$ from $\ii Y_n(z)$ and leading $\rho^{-\ell}$ real part $\frac{1}{\Gamma(1+n)(s-2)^n}$ from $J_n(z)$, while the logarithmic term $\ii\frac{2}{\pi}\ln(z/2)J_n(z)$ enters purely into $\Rea K_\ell^{\univ}(k)\to 0$ (affecting $T_\ell^{(s)}(k) = 4|\Ima K_\ell^{\univ}|/|1-\ii K_\ell^{\univ}|^2$ only at subleading order), reproducing~\eqref{eq:c_general} identically for all $\nu > 0$.
+
+\textbf{Step 3 (Sharp $T\to 0^+$ $T^{\ell-1}$ ceiling and ratio-$1.000000$ saturation).} Fix $\ell\ge 1$ and choose $E_0=0$, cutoff $E_{\mathrm{cut}} = \tau^{-1/4}\kB T = \tau^{3/4}E_s$, and width $\gamma = \tau^{-1/2}\kB T = \tau^{1/2}E_s$ so that $\kB T\ll E_{\mathrm{cut}}\ll\gamma\ll E_s$ as $\tau\to 0^+$. Above $E_{\mathrm{cut}}$, unitarity $p_\ell^{\inel}+p_\ell^{\mathrm{res}}\le 5$ gives $\int_{E_{\mathrm{cut}}}^\infty\beta\ee^{-\beta E}(p_\ell^{\inel}+p_\ell^{\mathrm{res}})\,\dd E \le 5\ee^{-\tau^{-1/4}}$, which is super-polynomially negligible ($o(\tau^{\ell-1/2})$). On $[0,E_{\mathrm{cut}}]$, we have uniformly $\frac{\gamma^2}{E^2+\gamma^2} = 1 + O(\tau^{1/2})$, $T_\ell^{(s)}(E) = c_\ell^{(s)}(E/E_s)^{\ell+1/2}(1+o(1))$, and $\frac{1+r_\ell^{(s)}(\ii\gamma)}{1-r_\ell^{(s)}(\ii\gamma)} = \frac{2E_s}{\alpha_\ell^{(s)}\gamma}(1+o(1))$. Multiplying~\eqref{eq:poisson_powerlaw} (using the exact identity~\eqref{eq:fp_exact_id}) by $\pi\gamma$ and restricting to $[0,E_{\mathrm{cut}}]$ yields the convergent finite-window sum rule
+\[
+\int_0^{E_{\mathrm{cut}}} \frac{(1-|S_\ell(E)|^2) + |S_\ell(E)-S_\ell^{\univ}(E)|^2}{E^{\ell+1/2}}\,\dd E \le \frac{2\pi c_\ell^{(s)}}{\alpha_\ell^{(s)}}\,E_s^{1/2-\ell}\bigl(1+o(1)\bigr).
+\]
+Maximizing against $\beta\ee^{-\beta E}E^{\ell+1/2}$ at $E_r = (\ell+\frac{1}{2})\kB T$ and multiplying by $g(2\ell+1)K_0^{\mathrm{unit}}(T)$ proves~\eqref{eq:high_l_powerlaw} for $K_\ell^{(s),\inel} + K_\ell^{(s),\mathrm{res}}$ across all $\ell\ge 1$. For $K_\ell^{(s),\tot}$, writing $|S_\ell-1|^2 \le (1+\varepsilon)|S_\ell-S_\ell^{\univ}|^2 + (1+\varepsilon^{-1})|S_\ell^{\univ}-1|^2$ and using the Born threshold scaling $|S_\ell^{\univ}(E)-1|^2 = O((E/E_s)^{s-2}) + O((E/E_s)^{2\ell+1}\ln^2(E/E_s))$ on $[0,E_{\mathrm{cut}}]$ (where the logarithmic factor enters only when $\nu = (2\ell+1)/(s-2)\in\mathbb{Z}$, and is absent for all $\ell\ge 0$ at $s=6$ and $s=4$), the thermal integral of the background term is $O(\varepsilon^{-1}\tau^{s-2}) + O(\varepsilon^{-1}\tau^{2\ell+1}\ln^2\tau)$. Whenever $1\le\ell < s-\frac{3}{2}$, choosing $\varepsilon := \tau^{\frac{1}{2}\min(s-3/2-\ell,\,\ell+3/2)}\to 0$ makes both background terms $o(\tau^{\ell-1/2})$ for every $s>2$, so~\eqref{eq:high_l_powerlaw}--\eqref{eq:pwave_c4_exact} hold identically for $K_\ell^{(s),\tot}(T)$. Exact saturation to ratio $1.000000$ is achieved in the $R_0\to 0^+$ limit by a constant phase-shifted passive short-range reflection $\widetilde{\rho}_{\iin} \equiv y_0\ee^{\ii\phi_r}$ (corresponding at finite $R_0>0$ to a constant passive Robin boundary condition at $r=R_0$, realized as the thin-shell limit of a regular passive interior in $B_{R_0}$) tuned to $\arg(\widetilde{\rho}_{\iin}\rho_{\ext,\ell}^{(s)}(E_r)) = 0$: by the Cauchy--Riemann equations for $\ln\rho_{\ext,\ell}^{(s)}$ near $E=0$, $\frac{\dd}{\dd E}\arg\rho_{\ext,\ell}^{(s)}(0) = -\partial_\gamma\ln|\rho_{\ext,\ell}^{(s)}(0)| = +\alpha_\ell^{(s)}/E_s$. Expanding $|1 - y_0 r_\ell\ee^{\ii\phi(E)}|^2 \approx (1 - y_0 r_\ell)^2 + y_0 r_\ell[\frac{\alpha_\ell^{(s)}}{E_s}(E-E_r)]^2$ gives resonance half-width $\Delta E = \frac{1-y_0 r_\ell}{\sqrt{y_0 r_\ell}}\frac{E_s}{\alpha_\ell^{(s)}}$. Integrating $a_\ell = T_\ell^{(s)}(1-y_0^2)/|1-w|^2$ across $E\approx E_r$ yields $\frac{\pi E_s}{\alpha_\ell^{(s)}}T_\ell^{(s)}(E_r)\frac{1-y_0^2}{\sqrt{y_0 r_\ell}(1-y_0 r_\ell)} \to \frac{2\pi E_s}{\alpha_\ell^{(s)}}T_\ell^{(s)}(E_r)$ in the two-sided overdamped narrow-resonance regime $1-r_\ell(E_r)\ll 1-y_0\ll \alpha_\ell^{(s)}\tau$ (nonempty as $\tau\to 0^+$ because $1-r_\ell(E_r) = O(\tau^{\ell+1/2})\ll\tau$ for all $\ell\ge 1$), saturating $K_\ell^{(s),\inel}$. Separately, integrating $|S_\ell - S_\ell^{\univ}|^2 = y_0^2(T_\ell^{(s)})^2/|1-w|^2$ yields $\frac{\pi E_s}{\alpha_\ell^{(s)}}T_\ell^{(s)}(E_r)\frac{y_0^2(1-r_\ell^2)}{\sqrt{y_0 r_\ell}(1-y_0 r_\ell)}$, which at $y_0 = 1$ (where $\Delta E \ll \kB T$ automatically) evaluates to $\frac{1+r_\ell}{\sqrt{r_\ell}}\to 2$, saturating $K_\ell^{(s),\mathrm{res}}$ (and, for $1\le\ell < s-\frac{3}{2}$, $K_\ell^{(s),\el}$ and $K_\ell^{(s),\tot}$).
+
+\textbf{Step 4 (High-$T$ Gorin--Langevin recovery and factorial resonant convergence).} For $\ell\gg 1$, the centrifugal barrier of $V_{\mathrm{eff}}(r) = \frac{\ell(\ell+1)}{r^2}-\frac{\alpha}{r^s}$ has height $E_b^{(s)}(\ell) = \frac{s-2}{2}(2/s)^{s/(s-2)}\alpha^{-2/(s-2)}[\ell(\ell+1)]^{s/(s-2)}$ (specifically $E_b^{(6)}(\ell) = \frac{[\ell(\ell+1)]^{3/2}}{6\sqrt{3}}\Evdw$ and $E_b^{(4)}(\ell) = \frac{[\ell(\ell+1)]^2}{4}E_4$). Fixing $\delta\in(0,1/4)$ and splitting at $E_*(\ell) = (1-\delta)E_b^{(s)}(\ell)$: above $E_*$, unitarity yields $(1-\delta)^{-(s-2)/s}K_{\mathrm{cap}}^{(s)}(T)/K_0^{\mathrm{unit}}(T)+O(1)$; below $E_*$, uniform WKB barrier tunneling gives $T_\ell^{(s)}(E)\le C(\delta)\ee^{-2c_s(\delta)\ell}$ ($c_s(\delta)>0$), while Green's identity at $(E_0,\gamma)=(E_*/2,E_*/2)$ restricted to the inner classically allowed well gives $1-r_\ell^{(s)}(E_0+\ii\gamma)\ge c_1(\delta)>0$ uniformly in $\ell$. Hence the sub-barrier causal sum is $O_\delta(1)$ independent of $\tau$, vanishing upon dividing by $K_{\mathrm{cap}}^{(s)}(T)/K_0^{\mathrm{unit}}(T)\propto\tau^{(s-2)/s}\to\infty$. Sending $\delta\to 0^+$ establishes~\eqref{eq:gorin_langevin_recovery}. Finally, to prove factorial convergence of the resonant excess in Part~4 at any fixed $T>0$ and large $\ell$, split $[0,\infty)$ at $E_1(\ell) := 2\ell\ln\ell\,\kB T \ll E_b^{(s)}(\ell) \asymp \ell^{\frac{2s}{s-2}}E_s$ (since $\frac{2s}{s-2}>2$ for all $s>2$). Above $E_1$, unitarity yields $\int_{E_1}^\infty\beta\ee^{-\beta E}(p_\ell^{\inel}+p_\ell^{\mathrm{res}})\,\dd E \le 5\ell^{-2\ell}$. Below $E_1$, the barrier peak $r_b(\ell)\asymp \beta_s\ell^{-\frac{2}{s-2}}$ and outer turning point $r_2(E_1)\ge \sqrt{\ell/(2\kB T\ln\ell)}$ satisfy $V_{\mathrm{eff}}(r)-E\ge(1-2\eta)\ell^2/r^2$ on $[C_\eta r_b(\ell),\eta^{1/2}r_2(E_1)]$ for any small $\eta\in(0,1/4)$, giving WKB barrier exponent $2\int_{r_1}^{r_2}\sqrt{V_{\mathrm{eff}}-E}\,\dd r \ge \kappa_s\ell\ln\ell - O_{T,\eta}(\ell\ln\ln\ell)$ with $\kappa_s := \sqrt{1-2\eta}\,\frac{s+2}{s-2} > 1$ (choosing $\eta$ small enough). Pairing $T_\ell^{(s)}(E)\le C_{T,s}\,\ell^{-\kappa_s\ell+o(\ell\ln\ell)}$ on $[0,E_1]$ with the test point $(E_*/2,E_*/2)$ (whose causal budget is $O(1)$ and whose Poisson kernel on $[0,E_1]$ is $\ge (2\pi E_*)^{-1} = \Omega(\ell^{-\frac{2s}{s-2}})$) bounds the $[0,E_1]$ integral by $C'_{T,s}\,\ell^{\frac{2s}{s-2}-\kappa_s\ell+o(\ell\ln\ell)}$, proving decay strictly faster than $(\ell!)^{-1}$ for every $s>2$.
+\end{proof}
+
+\begin{remark}[Fixed physical core radius $R_0 > 0$]\label{rem:finite_R0}
+At any fixed physical core radius $R_0 > 0$, the exact finite-$R_0$ causal sum rule~\eqref{eq:poisson_powerlaw} holds for every individual partial wave $\ell\ge 0$ without approximation. By Theorem~\ref{thm:power_law_caratheodory}(4), each fixed partial wave $\ell$ converges to the limit-circle envelope as $R_0\to 0^+$ at rate $O_\ell\bigl((R_0/\beta_s)^{\min(s-2,\,s/2+1)}\bigr)$ in the perturbative regime $\ell \ll (\beta_s/R_0)^{(s-2)/2}$ (where the centrifugal perturbation $\ell(\ell+1)r^{s/2-2}$ in Step~5 of Theorem~\ref{thm:power_law_caratheodory} remains small compared to the local wavenumber). Physically, high-temperature capture recovery of the limit-circle curves applies while the classical capture impact parameter satisfies $b_c(T) \sim (C_s/\kB T)^{1/s} \gg R_0$; at still higher temperatures where $b_c(T) \lesssim R_0$, the short-range core geometry of radius $R_0$ dominates and the finite-range ceiling of Theorem~\ref{thm:finite_range_thermal} at radius $R_0$ governs the black-sphere asymptote $\pi R_0^2\langle v\rangle_T$.
+\end{remark}
+
+\section{Three-Dimensional Non-Spherical Scatterers and Coherent Super-Absorption}\label{sec:nonspherical}
+
+Real colliding molecules, anisotropic clusters, and coupled-channel reaction complexes are strongly non-spherical inside the core ball $B_R$ (or $B_{R_0}$), mixing distinct angular-momentum modes $(\ell,m)$ and $(\ell',m')$. We prove that the orientation-averaged thermal gas rate suffers \emph{zero} relaxation of the spherical ceilings of Theorems~\ref{thm:finite_range_thermal} and~\ref{thm:vdw_langevin}, whereas a collimated beam along a single fixed incident direction $\hat{\mathbf{k}}$ obeys a strictly larger coherent ceiling.
+
+\begin{theorem}[Exact 3D non-spherical operator-L\"owner law and coherent Huygens super-absorption]\label{thm:nonspherical}
+Let the interior Hamiltonian $H_{\iin}$ inside $B_R$ (finite-range) or $B_{R_0}$ (isotropic exterior $V_{\ext}(r)=-C_s/r^s$, $s>2$) be arbitrarily non-spherical, anisotropic, coupled-channel, and many-body, so $F(E)$ and $R_{\iin}(E;R_0)$ are general non-diagonal operators on $L^2(S^2)$.
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{(Exact three-line operator-L\"owner inequality.)} For $V_{\ext}(r)=-C_s/r^s$, set $\mathsf{R} := |R_{\ext}(E;R_0)| = \operatorname{diag}(r_\ell(E;R_0))$ ($0\le r_\ell < 1$ for every $\ell$), factor $R_{\ext} = U_{\ext} \mathsf{R}$ with $U_{\ext}$ unitary diagonal, and on every finite spherical-harmonic subspace $\mathcal{H}_N = \operatorname{span}\{Y_{\ell m}:\ell\le N\}$ (with orthogonal projection $P_N$, $F_N(E) := P_N F(E) P_N$, $L_N^{(s)} := P_N L^{(s)}(E;R_0) P_N$, $\mathsf{R}_N := P_N \mathsf{R} P_N < I_N$, $R_{\iin,N}(E;R_0) := (F_N + \frac{s}{4}I_N - \ii c_0 I_N)(F_N + \frac{s}{4}I_N + \ii c_0 I_N)^{-1}$, and $U_N := U_{\ext,N} R_{\iin,N}$ obeying $\|U_N\|_{\mathrm{op}}\le 1$) define the symmetrized strict contraction $W_N(E) := \mathsf{R}_N^{1/2}U_N(E)\mathsf{R}_N^{1/2}$. Then $G_{\mathrm{sym},N}(E) := (I_N+W_N(E))(I_N-W_N(E))^{-1}$ obeys
+\begin{equation}\label{eq:op_loewner_G}
+\Rea G_{\mathrm{sym},N}(E) \le (I_N+\mathsf{R}_N)(I_N-\mathsf{R}_N)^{-1} = \operatorname{diag}_{\ell\le N}\!\left(\frac{1+r_\ell(E;R_0)}{1-r_\ell(E;R_0)}\right) \qquad (\forall E\in\Cplus),
+\end{equation}
+which converges as $N\to\infty$ strongly as operators $H^{1/2}(S^2)\to H^{-1/2}(S^2)$ (and in particular entrywise on every basis vector $Y_{\ell m}$ and strongly on the dense finite span $\bigcup_N\mathcal{H}_N$) to the exact diagonal bound $\Rea\langle Y_{\ell m}, G_{\mathrm{sym}}(E)Y_{\ell m}\rangle \le \frac{1+r_\ell(E;R_0)}{1-r_\ell(E;R_0)}$ for every $(\ell,m)$.
+\item \emph{(Zero-loss orientation-averaged and thermal gas law.)} For both finite-range and $-C_s/r^s$ ($s>2$) exteriors, every mode $(\ell,m)$ obeys the exact nonlinear absorption bound~\eqref{eq:nonlin_abs_fr} (finite range) or~\eqref{eq:lagrange_nonlin} (power-law, with $a_{\ell m}(E) := 1 - \|S(E)Y_{\ell m}\|^2$), and for finite-range scatterers every mode $(\ell,m)$ also obeys the sharp total chord bound~\eqref{eq:chord_tot} for $\frac{1}{2}(1-\Rea s_{\ell m}(E))$. Consequently, the orientation-averaged inelastic cross section $\langle\sigma_{\inel}(E)\rangle_{\hat{\mathbf{k}}} = \frac{\pi}{k^2}\Tr_{L^2(S^2)}(I - S(E)^\dagger S(E))$ and thermal gas reaction rate $K_{\inel}(T)$ (as well as the orientation-averaged finite-range total cross section $\langle\sigma_{\tot}(E)\rangle_{\hat{\mathbf{k}}} = \frac{2\pi}{k^2}\Rea\Tr_{L^2(S^2)}(I - S(E))$ and thermal rates $K_{\tot}(T), K_{\el}(T)$) obey the \emph{identical} ceilings of Theorems~\ref{thm:finite_range_thermal} and~\ref{thm:vdw_langevin} with zero constant loss.
+\item \emph{(Coherent fixed-direction Cauchy--Schwarz ceiling and quantum Huygens super-absorbers.)} For a collimated beam incident along a single fixed direction $\hat{\mathbf{z}}$, writing $M(E) := I - S(E)^\dagger S(E) \ge 0$ and letting $v_{\hat{\mathbf{z}}}$ denote the incident plane-wave amplitude vector with components $(v_{\hat{\mathbf{z}}})_{\ell m} = \ii^\ell\sqrt{2\ell+1}\,\delta_{m,0}$, every passive 3D scatterer obeys
+\begin{equation}\label{eq:coherent_mono}
+\sigma_{\inel}(\hat{\mathbf{z}}, E) = \frac{\pi}{k^2}\,v_{\hat{\mathbf{z}}}^\dagger M(E) v_{\hat{\mathbf{z}}} \le \frac{\pi}{k^2}\left(\sum_{\ell=0}^\infty \sqrt{2\ell+1}\,\sqrt{M_{\ell 0,\ell 0}(E)}\right)^2,
+\end{equation}
+and its Maxwell--Boltzmann thermal rate obeys the super-exponentially convergent coherent ceiling
+\begin{equation}\label{eq:coherent_thermal}
+K_{\inel}(\hat{\mathbf{z}}, T) \le K_0^{\mathrm{unit}}(T)\left(\sum_{\ell=0}^\infty \sqrt{2\ell+1}\,\sqrt{I_\ell^{\max}(\beta)}\right)^2 < \infty,
+\end{equation}
+where $I_\ell^{\max}(\beta)$ is the per-$\ell$ causal ceiling of Theorem~\ref{thm:finite_range_thermal} or~\ref{thm:vdw_langevin}. Moreover, the scatterer-specific monochromatic Cauchy--Schwarz bound~\eqref{eq:coherent_mono} (evaluated at the scatterer's own diagonal moments $M_{\ell 0,\ell 0}$) is saturated to $100\%$ by a parity-breaking rank-$1$ quantum Huygens super-absorber $M = \hat{\mathbf{u}}\hat{\mathbf{u}}^\dagger$ acting on the $m=0$ subspace $\{Y_{00},Y_{10}\}$ with $\hat{\mathbf{u}} = (\frac{1}{2},\,\frac{\ii\sqrt{3}}{2})^{\mathsf{T}}$: its orientation-averaged absorption is $\Tr(M) = 1.0$, whereas along $+\hat{\mathbf{z}}$ it achieves $v_{\hat{\mathbf{z}}}^\dagger M v_{\hat{\mathbf{z}}} = 4.0$ (an exact $4\times$ directional super-absorption matching~\eqref{eq:coherent_mono} identically, while opposite incidence $-\hat{\mathbf{z}}$ gives $1.0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Three-line operator-L\"owner identity on $\mathcal{H}_N$ and Galerkin $N\to\infty$ passage).} Fix $E\in\Cplus$ and any finite cutoff $N\ge 0$. Because $r_\ell(E;R_0) < 1$ strictly for every $\ell\le N$, $\|\mathsf{R}_N\|_{\mathrm{op}} < 1$ strictly on $\mathcal{H}_N$, so $D_N := (I_N-\mathsf{R}_N)^{-1}\ge I_N$ and $(I_N-W_N)^{-1}$ are bounded operators on $\mathcal{H}_N$ (dropping subscripts $N$ below for readability). Writing $D-I = \mathsf{R}(I-\mathsf{R})^{-1}\ge 0$, $(I+\mathsf{R})(I-\mathsf{R})^{-1} = 2D-I$, and $\Rea G_{\mathrm{sym}} = (I-W^\dagger)^{-1}(I-W^\dagger W)(I-W)^{-1}$, multiplying $(2D-I)-\Rea G_{\mathrm{sym}}$ on the left by $(I-W^\dagger)$ and on the right by $(I-W)$ yields
+\[
+\Delta := (I-W^\dagger)(2D-I)(I-W) - (I-W^\dagger W) = 2(D-I) - W^\dagger(2D-I) - (2D-I)W + 2W^\dagger D W.
+\]
+Substituting $W = \mathsf{R}^{1/2} U \mathsf{R}^{1/2}$ and using pairwise commutativity of the diagonal operators $\mathsf{R}$, $\mathsf{R}^{1/2}$, and $D$ ($D-I = \mathsf{R}D = \mathsf{R}^{1/2}D\mathsf{R}^{1/2}$ and $W^\dagger DW = \mathsf{R}^{1/2}U^\dagger(D-I)U\mathsf{R}^{1/2}$), we factor $2\mathsf{R}^{1/2}$ on both sides:
+\[
+\Delta = 2\mathsf{R}^{1/2}\!\left[(I-U^\dagger)(D-I)(I-U) + \left(I - \frac{U+U^\dagger}{2}\right)\right]\mathsf{R}^{1/2} \ge 0,
+\]
+because $D-I\ge 0$ and $\Ima F_N\ge 0 \implies \|R_{\iin,N}\|_{\mathrm{op}}\le 1 \implies \|U\|_{\mathrm{op}}\le 1 \implies \frac{1}{2}(U+U^\dagger)\le I$. Multiplying left/right by $(I_N-W_N^\dagger)^{-1}$ and $(I_N-W_N)^{-1}$ proves~\eqref{eq:op_loewner_G} on every $\mathcal{H}_N$. To pass to $N\to\infty$, set $A_N := R_{\ext,N} R_{\iin,N} = \mathsf{R}_N U_N$, $\widetilde{F}_N := F_N + \tfrac{s}{4}I_N$, and $\widetilde{L}_N := L_N^{(s)} - \tfrac{s}{4}I_N$. Direct factorization $I_N - A_N = 2\ii c_0(\widetilde{L}_N+\ii c_0)^{-1}(F_N+L_N^{(s)})(\widetilde{F}_N+\ii c_0)^{-1}$ yields
+\[
+(I_N - A_N)^{-1} = \frac{1}{2\ii c_0}\Bigl[I_N + \bigl(\tfrac{s}{4}+\ii c_0 - L_N^{(s)}\bigr)\bigl(F_N + L_N^{(s)}\bigr)^{-1}\Bigr]\bigl(L_N^{(s)} - \tfrac{s}{4} + \ii c_0\bigr).
+\]
+Applying the exact finite-dimensional push-through identity $W_N(I_N - W_N)^{-1} = \mathsf{R}_N^{1/2}U_N(I_N-A_N)^{-1}\mathsf{R}_N^{1/2}$ (valid for all $0\le r_\ell < 1$, including $r_\ell = 0$, without inverting $\mathsf{R}_N$) and cancelling $(\widetilde{F}_N+\ii c_0)$ via $U_N = U_{\ext,N}(\widetilde{F}_N-\ii c_0)(\widetilde{F}_N+\ii c_0)^{-1}$ together with $\widetilde{F}_N - \ii c_0 = (F_N + L_N^{(s)}) - (\widetilde{L}_N + \ii c_0)$ yields the exact full-operator identity
+\[
+G_{\mathrm{sym},N}(E) = I_N + \frac{1}{\ii c_0}\,\mathsf{R}_N^{1/2}U_{\ext,N}\Bigl[I_N - (\widetilde{L}_N + \ii c_0)\bigl(F_N + L_N^{(s)}\bigr)^{-1}\Bigr](\widetilde{L}_N + \ii c_0)\,\mathsf{R}_N^{1/2}.
+\]
+Because $V_{\ext}(r)=-C_s/r^s$ is bounded on $[R_0,\infty)$, $-L_\ell^{(s)}(E;R_0) = \ell + O(1)$ with $\Ima L_\ell^{(s)}(E;R_0)>0$, so $-(F(E)+L^{(s)}(E;R_0))$ is a closed sectorial (G\r{a}rding-coercive) form on $H^{1/2}(\partial B_{R_0})$ with compact embedding $H^{1/2}(S^2)\hookrightarrow L^2(S^2)$ and strict injectivity. By the Fredholm--G\r{a}rding Galerkin convergence of Theorem~\ref{thm:finite_range_herglotz} Step~4, $(F_N+L_N^{(s)})^{-1}P_N \to (F+L^{(s)})^{-1}$ strongly from $H^{-1/2}(S^2)$ to $H^{1/2}(S^2)$. Since $(\widetilde{L}_N+\ii c_0)$ is uniformly bounded from $H^{1/2}(S^2)$ to $H^{-1/2}(S^2)$ and $\mathsf{R}_N^{1/2}, U_{\ext,N}$ are diagonal contractions, $G_{\mathrm{sym},N}(E)P_N \to G_{\mathrm{sym}}(E)$ strongly from $H^{1/2}(S^2)$ to $H^{-1/2}(S^2)$ (and in particular entrywise on every $Y_{\ell m}$), establishing~\eqref{eq:op_loewner_G} as $N\to\infty$. Moreover, on every diagonal element $(\ell,m)$, $\mathsf{R}_\ell^{1/2}U_{\ext,\ell}\mathsf{R}_\ell^{1/2} = \rho_{\ext,\ell} = (\widetilde{L}_\ell-\ii c_0)/(\widetilde{L}_\ell+\ii c_0)$ cancels the denominator identically, yielding
+\begin{align*}
+g_{\ell m}(E) &:= \langle Y_{\ell m}, G_{\mathrm{sym}}(E)Y_{\ell m}\rangle = \langle Y_{\ell m}, (I+A)(I-A)^{-1}Y_{\ell m}\rangle \\
+&= \frac{\widetilde{L}_\ell(E)}{\ii c_0} + \ii\frac{\widetilde{L}_\ell(E)^2 + c_0^2}{c_0}\,\langle Y_{\ell m}, (F(E)+L^{(s)}(E;R_0))^{-1}Y_{\ell m}\rangle.
+\end{align*}
+
+\textbf{Step 2 (Redheffer trace identity and non-spherical reverse-triangle sharpening).} On $r>R_0$, the lossless exterior scattering matrix $\Sigma_{\ext} = \bigl(\begin{smallmatrix}S_{\univ}&t_{\ext}\\t_{\ext}&R_{\ext}\end{smallmatrix}\bigr)$ is unitary diagonal with $t_{\ext}^\dagger t_{\ext} = I-\mathsf{R}^2 = T$ and $S_{\univ}^\dagger t_{\ext} + t_{\ext}^\dagger R_{\ext} = 0$. Composing $\Sigma_{\ext}$ with the arbitrary non-diagonal contraction $R_{\iin}$ via the Redheffer star product~\cite{Redheffer1962} gives $S = S_{\univ} + t_{\ext} R_{\iin}(I-A)^{-1}t_{\ext}$ with $A := R_{\ext}R_{\iin}$. By unitarity of $\Sigma_{\ext}$,
+\begin{align*}
+I - S^\dagger S &= t_{\ext}^\dagger(I-A^\dagger)^{-1}(I-R_{\iin}^\dagger R_{\iin})(I-A)^{-1}t_{\ext}, \\
+(S-S_{\univ})^\dagger(S-S_{\univ}) &= t_{\ext}^\dagger(I-A^\dagger)^{-1}R_{\iin}^\dagger(I-\mathsf{R}^2)R_{\iin}(I-A)^{-1}t_{\ext}.
+\end{align*}
+Adding the two lines uses $(I-R_{\iin}^\dagger R_{\iin}) + R_{\iin}^\dagger(I-\mathsf{R}^2)R_{\iin} = I - A^\dagger A$ to give
+\[
+(I - S^\dagger S) + (S - S_{\univ})^\dagger(S - S_{\univ}) = t_{\ext}^\dagger\,\Rea\!\bigl((I+A)(I-A)^{-1}\bigr)t_{\ext}.
+\]
+By the exact diagonal identity proved via $N\to\infty$ Galerkin passage in Step~1 (which holds equally on $E+\ii 0^+$ where $\Ima L_\ell^{(s)}(E+\ii 0^+;R_0)>0$, and requires neither inverting $\mathsf{R}$ nor an infinite-dimensional Neumann series on $L^2(S^2)$), $\langle Y_{\ell m},(I+A)(I-A)^{-1}Y_{\ell m}\rangle = g_{\ell m}(E)$ for every $(\ell,m)$ and all $0\le r_\ell < 1$. Taking real parts yields $a_{\ell m}(E) + \|(S(E)-S_{\univ}(E))Y_{\ell m}\|^2 = T_\ell^{(s)}(E;R_0)\Rea g_{\ell m}(E+\ii 0^+)$. Applying the reverse triangle inequality $\|(S-S_{\univ})Y_{\ell m}\|^2 \ge (\sqrt{1-a_{\ell m}} - r_\ell)^2$ proves~\eqref{eq:lagrange_nonlin} for every mode $(\ell,m)$ of any 3D non-spherical scatterer. Crucially, although off-diagonal entries of $G_{\mathrm{sym}}(E)$ are non-holomorphic (through $\mathsf{R}^{1/2}$ and $U_{\ext}$), Step~1's resolvent formula shows that every diagonal entry $g_{\ell m}(E)$ is holomorphic in $\Cplus$ and obeys $0 < \Rea g_{\ell m}(E) \le \frac{1+r_\ell(E;R_0)}{1-r_\ell(E;R_0)}$; exactly as in Theorem~\ref{thm:power_law_caratheodory} Step~2, the $O(\sqrt{\gamma})$ upper bound at $E=\ii\gamma$ ($\gamma\to\infty$) enforces $a_{\mathrm{lin}} = 0$ and uniform boundedness on compact subsets of $(0,\infty)$ guarantees zero singular measure on $(0,\infty)$, establishing~\eqref{eq:poisson_powerlaw} mode by mode. Summing over $|m|\le\ell$ and $\ell\ge 0$ establishes Part~2 for inelastic rates (and, combined with Theorem~\ref{thm:finite_range_herglotz} Step~7 for $\frac{1}{2}(1-\Rea s_{\ell m})$, establishes Part~2 for orientation-averaged finite-range total and elastic rates as well); in the finite-range case with non-reciprocal interiors ($S^{\mathsf{T}}\neq S$), applying Theorem~\ref{thm:finite_range_herglotz} to the transposed (magnetic-field-reversed) passive interior $H_{\iin}^{\mathsf{T}} = (\Rea H_{\iin})^{\mathsf{T}} + \ii(\Ima H_{\iin})^{\mathsf{T}}$ (which preserves passivity $\Ima H_{\iin}^{\mathsf{T}} = -W^{\mathsf{T}}\le 0$ and has $S$-matrix $\widetilde{S}_{\ell m,\ell'm'} = (-1)^{m+m'}S_{\ell'-m',\ell-m}$, so $(I-\widetilde{S}\widetilde{S}^\dagger)_{\ell m,\ell m} = (I-S^\dagger S)_{\ell,-m,\ell,-m}$) bounds $I-S^\dagger S$ identically to $I-SS^\dagger$.
+
+\textbf{Step 3 (Coherent fixed-direction ceiling and Minkowski bound).} For an incident plane wave $\ee^{\ii kz} = \sum_{\ell=0}^\infty \ii^\ell\sqrt{4\pi(2\ell+1)}j_\ell(kr)Y_{\ell 0}(\hat{\mathbf{r}})$, the incident amplitude vector has entries $(v_{\hat{\mathbf{z}}})_{\ell m} = \ii^\ell\sqrt{2\ell+1}\,\delta_{m,0}$. Since $M(E)\ge 0$, Cauchy--Schwarz gives $|M_{\ell 0,\ell'0}|\le\sqrt{M_{\ell 0,\ell 0}M_{\ell'0,\ell'0}}$, proving~\eqref{eq:coherent_mono}. Integrating against $\beta\ee^{-\beta E}\,\dd E$ and applying Minkowski's inequality in $L^2((0,\infty),\beta\ee^{-\beta E}\,\dd E)$ gives
+\begin{align*}
+\left(\int_0^\infty\beta\ee^{-\beta E}v_{\hat{\mathbf{z}}}^\dagger M(E)v_{\hat{\mathbf{z}}}\,\dd E\right)^{1/2}
+&\le \sum_{\ell=0}^\infty\sqrt{2\ell+1}\left(\int_0^\infty\beta\ee^{-\beta E}M_{\ell 0,\ell 0}(E)\,\dd E\right)^{1/2} \\
+&\le \sum_{\ell=0}^\infty\sqrt{2\ell+1}\sqrt{I_\ell^{\max}(\beta)},
+\end{align*}
+squaring to~\eqref{eq:coherent_thermal}. For $M=\hat{\mathbf{u}}\hat{\mathbf{u}}^\dagger$ with $\hat{\mathbf{u}}=(\frac{1}{2},\frac{\ii\sqrt{3}}{2})^{\mathsf{T}}$ on $\{Y_{00},Y_{10}\}$, $\Tr(M)=1$, $v_{\hat{\mathbf{z}}}^\dagger\hat{\mathbf{u}} = 1\cdot\frac{1}{2} + (-\ii\sqrt{3})(\frac{\ii\sqrt{3}}{2}) = 2$, so $v_{\hat{\mathbf{z}}}^\dagger M v_{\hat{\mathbf{z}}} = 4$, while $v_{-\hat{\mathbf{z}}}^\dagger\hat{\mathbf{u}} = \frac{1}{2}-\frac{3}{2} = -1$ gives $1$.
+\end{proof}
+
+\section{Numerical Realization, Tightness Audits, and Experimental Benchmarks}\label{sec:numerics}
+
+To quantify the universal envelopes of Theorems~\ref{thm:finite_range_herglotz}--\ref{thm:nonspherical} across all temperatures, verify sharpness against explicit passive physical scatterers, and test the ceilings against published laboratory measurements, we compute the multi-Lorentzian water-filling duals across six orders of magnitude in temperature, perform $2{,}500$ randomized passive stress tests alongside $10{,}000$ algebraic reverse-triangle checks and direct physical resonance syntheses, and benchmark $17$ experimental datasets spanning ultracold chemistry, ion--neutral collisions, and nuclear neutron capture.
+
+\subsection{Universal Finite-Range, Van der Waals, and Langevin Envelopes}\label{sec:num_curves}
+
+For finite-range scatterers (Theorem~\ref{thm:finite_range_thermal}), we evaluate the finite-$M$-pole weak-duality upper bound~\eqref{eq:multi_wf_dual} (which satisfies $\Psi_{\inel}^{(1),M}(\kth R)\ge\Psi_{\inel}^{(1)}(\kth R)$ for every pole set) over $25$ logarithmically spaced thermal size parameters $\kth R \in [10^{-3}, 10^2]$ using analytical $\ell=0$ unitarity ($I_0 = J_0 = 1$, where $J_\ell(\beta) := \int_0^\infty \beta\ee^{-\beta E}\,\frac{1}{2(2\ell+1)}\sum_{m=-\ell}^\ell(1-\Rea s_{\ell m}(E))\,\dd E$ denotes the normalized partial-wave total cross-section integral satisfying $K_{\tot}(T) = 4gK_0^{\mathrm{unit}}(T)\sum_\ell(2\ell+1)J_\ell(\beta)$), composite $48$-point Gauss--Legendre quadrature refined around both $E = (\ell+\frac{1}{2})\kB T$ and the centrifugal barrier $E_{\mathrm{bar}} = (\ell+\frac{1}{2})^2\hbar^2/(2\mu R^2)$ (Maxwell--Boltzmann normalization error $|\int\beta\ee^{-\beta E}\,\dd E - 1| < 10^{-10}$), and $5$--$14$-pole convex dual optimization (exact pole schedules and quadrature breakpoints in Appendix~\ref{app:wf_details}), summing all partial waves up to relative tail $<10^{-9}$ ($\ell_{\max}=438$ at $\kth R=100$) with overflow-free Stirling-exact penetrability asymptotics at large $\ell$. Figure~\ref{fig:finite_range} and Table~\ref{tab:finite_range} summarize the resulting universal curves. At $\kth R = 10^{-3}$, the distinguishable inelastic ceiling lies $1.53\%$ above the pure $s$-wave unitarity rate ($1.0153\,K_0^{\mathrm{unit}}$), while the $p$-wave ceiling reaches $53.91\,\hbar R/\mu$ ($107.82\,\hbar R/\mu$ for identical fermions), approaching the $T\to 0^+$ limit $54.781\,\hbar R/\mu$ ($109.562\,\hbar R/\mu$) of~\eqref{eq:pwave_fr_exact}. At high temperature, both ceilings descend monotonically toward their sharp semiclassical limits: $\Psi_{\inel}^{(1),M}$ drops from $1.769$ ($\kth R=10$) to $1.330$ ($\kth R=30$) and $1.140$ ($\kth R=100$, tending to $1.000$ as $\kth R\to\infty$), while the total cross-section ceiling drops from $1.522$ to $1.227$ and $1.097\times 4\pi R^2\langle v\rangle_T$ at $\kth R = 100$, strictly above the hard-sphere thermal rate $K_{\HS}/(\pi R^2\langle v\rangle_T)\to 2.000$.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Universal finite-range causal upper bounds (Theorem~\ref{thm:finite_range_thermal}).} Representative values across $\kth R \in [10^{-3}, 10^2]$ from explicit finite-$M$-pole water-filling upper bounds ($\Psi_{\inel}^{(1),M}\ge \Psi_{\inel}^{(1)}$; exact pole schedule and quadrature breakpoints in Appendix~\ref{app:wf_details}) with analytical $\ell=0$ unitarity and composite $48$-point Gauss--Legendre quadrature (normalization error $<10^{-10}$, partial-wave truncation $<10^{-9}$). Every upper-bound entry is rounded outward (upward) at the last displayed digit from double-precision numerical evaluations (supported by quadrature and partial-wave convergence checks rather than formal interval arithmetic); the exact $T\to 0^+$ $p$-wave limit is $54.781\,\hbar R/\mu$ ($\le 54.79$, distinguishable) and $109.562\,\hbar R/\mu$ ($\le 109.57$, identical fermions).}
+\label{tab:finite_range}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\kth R$ & $\ell_{\mathrm{conv}}$ & $\Psi_{\inel}^{(1),M} = \frac{K_{\inel}^{\max,M}}{\pi R^2\langle v\rangle_T}$ & $\frac{K_{\inel}^{\max,M}}{K_0^{\mathrm{unit}}}$ & $\frac{K_{\tot}^{\max,M}}{4\pi R^2\langle v\rangle_T}$ & $\frac{K_p^{\max,\mathrm{dist}}}{\hbar R/\mu}$ \\
+\midrule
+$0.001$ & $6$   & $1.0153\times 10^6$ & $1.0153$            & $1.0039\times 10^6$ & $53.91$ \\
+$0.01$  & $6$   & $1.1439\times 10^4$ & $1.1439$            & $1.0387\times 10^4$ & $51.00$ \\
+$0.1$   & $6$   & $212.12$            & $2.1212$            & $138.16$            & $39.17$ \\
+$0.5$   & $8$   & $19.25$             & $4.8113$            & $11.98$             & $18.64$ \\
+$1.0$   & $11$  & $8.361$             & $8.3606$            & $5.634$             & $10.28$ \\
+$3.0$   & $20$  & $3.227$             & $29.036$            & $2.469$             & $3.532$ \\
+$10.0$  & $52$  & $1.769$             & $176.84$            & $1.522$             & $1.064$ \\
+$30.0$  & $140$ & $1.330$             & $1196.8$            & $1.227$             & $0.355$ \\
+$100.0$ & $438$ & $1.140$             & $1.1393\times 10^4$ & $1.097$             & $0.107$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For attractive power-law exteriors $-C_6/r^6$ and $-C_4/r^4$ (Theorems~\ref{thm:power_law_caratheodory}--\ref{thm:vdw_langevin}), we compute the exterior shifted reflection $\rho_{\ext,\ell}(E;R_0)$ on a $300$-point real-energy grid and in $\Cplus$ via segmented renormalized high-order Runge--Kutta (\texttt{DOP853}, $\texttt{rtol}=10^{-9}$, $\texttt{atol}=10^{-11}$) inward integration from the asymptotic outgoing wave to $R_0 = 0.12\,\Rvdw$ ($s=6$, $\ell\le 33$) and $R_0 = 0.02\,R_4$ ($s=4$, $\ell\le 21$), interpolated via shape-preserving log--log PCHIP onto composite $48$-point Gauss--Legendre quadrature (normalization error $<10^{-10}$), and optimize $7$--$11$-pole Carath\'eodory water-filling duals across $13$ reduced temperatures $\tau = \kB T / E_s \in [10^{-4}, 10^2]$ (exact pole schedules and breakpoints in Appendix~\ref{app:wf_details}). Two independent numerical checks confirm the analytic structure of Theorems~\ref{thm:power_law_caratheodory} and~\ref{thm:vdw_langevin}:
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{Weyl limit-circle $R_0\to 0^+$ convergence:} Varying $R_0/\Rvdw \in [0.07, 0.30]$ ($s=6$) and $R_0/R_4 \in [0.012, 0.15]$ ($s=4$) verifies rapid convergence of $|\rho_{\ext,\ell}(E;R_0)|$ consistent with Theorem~\ref{thm:power_law_caratheodory}(4) (Figure~\ref{fig:langevin_conv}b): at our adopted matching radii $R_0 = 0.12\,\Rvdw$ ($s=6$) and $R_0 = 0.02\,R_4$ ($s=4$), $|\rho_{\ext,\ell}|$ agrees with our finest tested radii ($0.07\,\Rvdw$ and $0.012\,R_4$) to better than $10^{-5}$ for $\ell=0,1,2$ in both potentials (for the $s=4$ $p$-wave real-axis transmission $T_1^{(4)}(E=10^{-2}E_4)$, the finite-$R_0$ drift drops from $0.65\%$ at $R_0=0.08\,R_4$ to $0.049\%$ at $R_0=0.02\,R_4$).
+\item \emph{Exact Weber--Schafheitlin slopes:} Direct complex-energy ODE evaluation of $(1-r_\ell^{(s)}(\ii\gamma))/(\gamma/E_s)$ at small $\gamma$ matches~\eqref{eq:s6_consts}--\eqref{eq:s4_consts} across all tested $\ell = 1,\dots,5$ to within $0.84\%$ ($<1.3\times 10^{-4}$ for $s=6$, $\ell=2,3,4,5$) and within $0.66\%$ for $s=4$.
+\end{enumerate}
+
+Figures~\ref{fig:vdw_chem} and~\ref{fig:langevin_conv}a and Table~\ref{tab:powerlaw} display the resulting parameter-free universal curves $\Phi_6^{(g),M}(\tau)$ and $\Phi_4^{(g),M}(\tau)$ (finite-$M$-pole upper bounds satisfying $\Phi_s^{(g),M}\ge \Phi_s^{(g)}$). For van der Waals collisions of identical fermions (Figure~\ref{fig:vdw_chem}b), while the Idziaszek--Julienne ($y=1$) universal $p$-wave rate vanishes linearly as $\tau\to 0$, our causal ceiling plateaus cleanly below the temperature-independent $T\to 0^+$ asymptote $127.342\,\hbar\Rvdw/\mu$ ($121.35$ at $\tau = 10^{-4}$). At $\tau = 100$, the distinguishable ceiling drops to $1.163\times K_{\mathrm{Gorin}}$ ($s=6$) and $1.316\times K_{\mathrm{Lang}}$ ($s=4$), converging monotonically toward the prefactor-unity classical capture asymptotes of Theorem~\ref{thm:vdw_langevin}(3).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig3_langevin_and_convergence.pdf}
+\caption{\textbf{Ion--neutral Langevin ($-C_4/r^4$) universal ceilings and Weyl limit-circle convergence (Theorems~\ref{thm:power_law_caratheodory}--\ref{thm:vdw_langevin}).}
+\emph{(a)}~Parameter-free Langevin thermal ceilings for distinguishable collisions $\Phi_4^{\mathrm{dist},M}(\tau)$ (solid blue) and identical fermions $\Phi_4^{\mathrm{ferm},M}(\tau)$ (solid magenta), compared with $y=1$ universal capture (dashed green), the classical Langevin rate $2\pi\hbar R_4/\mu$ (dotted black), and the exact fermion $p$-wave $T\to 0^+$ asymptote $58.125\,\hbar R_4/\mu = 9.251\,K_{\mathrm{Lang}}$ (dashed purple).
+\emph{(b)}~Rapid $O((R_0/\Rvdw)^4)$ Weyl limit-circle convergence of $|\rho_{\ext,\ell}(E;R_0)|$ as $R_0\to 0^+$ for $s=6$, $\ell=0,1,2$, confirming matching-radius independence to $<10^{-5}$ by $R_0\le 0.16\,\Rvdw$ (and $<3\times 10^{-7}$ at our adopted $R_0 = 0.12\,\Rvdw$).}
+\label{fig:langevin_conv}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Parameter-free universal power-law ceilings for van der Waals ($-C_6/r^6$) and ion--neutral Langevin ($-C_4/r^4$) collisions (Theorem~\ref{thm:vdw_langevin}).} Dimensionless rates $\Phi_s = K/(\hbar R_s/\mu)$ from explicit finite-$M$-pole Carath\'eodory water-filling duals ($\Phi_s^{(g),M}\ge \Phi_s^{(g)}$; exact pole schedule and composite $48$-point Gauss--Legendre breakpoints in Appendix~\ref{app:wf_details}) across $\tau = \kB T / E_s \in [10^{-4}, 10^2]$, compared with Idziaszek--Julienne ($y=1$) universal rates and classical capture asymptotes ($K_{\mathrm{Gorin}} = 15.240\,\tau^{1/6}\hbar\Rvdw/\mu$ for $s=6$, $K_{\mathrm{Lang}} = 2\pi\hbar R_4/\mu$ for $s=4$). All upper-bound columns are rounded outward (upward) at the last displayed digit from double-precision numerical evaluations (supported by ODE, PCHIP, quadrature, and partial-wave convergence checks rather than formal interval arithmetic).}
+\label{tab:powerlaw}
+\small
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{Van der Waals ($s=6$, $\hbar\Rvdw/\mu$)} & \multicolumn{4}{c}{Langevin ($s=4$, $\hbar R_4/\mu$)} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-10}
+$\tau$ & $\Phi_6^{\mathrm{dist},M}$ & $\Phi_6^{\mathrm{IJ}}$ & $\Phi_6^{\mathrm{ferm},M}$ & $\Phi_6^{\mathrm{ferm,IJ}}$ & $\frac{\Phi_6^{\mathrm{dist},M}}{\Phi_{\mathrm{Gorin}}}$ & $\Phi_4^{\mathrm{dist},M}$ & $\Phi_4^{\mathrm{IJ}}$ & $\Phi_4^{\mathrm{ferm},M}$ & $\frac{\Phi_4^{\mathrm{dist},M}}{2\pi}$ \\
+\midrule
+$10^{-4}$ & $415.2$ & $11.76$ & $121.4$ & $0.0105$ & $126.5$ & $382.7$ & $12.28$ & $56.31$ & $60.90$ \\
+$10^{-3}$ & $169.7$ & $11.28$ & $115.1$ & $0.1051$ & $35.21$ & $139.7$ & $11.67$ & $55.01$ & $22.22$ \\
+$10^{-2}$ & $86.16$ & $10.27$ & $100.2$ & $1.039$  & $12.18$ & $61.14$ & $10.00$ & $51.32$ & $9.731$ \\
+$10^{-1}$ & $44.65$ & $10.69$ & $55.16$ & $7.736$  & $4.300$ & $32.77$ & $7.219$ & $42.49$ & $5.215$ \\
+$1$       & $30.79$ & $15.01$ & $30.28$ & $15.21$  & $2.021$ & $15.78$ & $6.382$ & $19.50$ & $2.511$ \\
+$10$      & $31.27$ & $22.23$ & $31.26$ & $22.23$  & $1.398$ & $10.31$ & $6.292$ & $9.811$ & $1.641$ \\
+$100$     & $38.19$ & $32.78$ & $38.19$ & $32.78$  & $1.163$ & $8.266$ & $6.284$ & $8.249$ & $1.316$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Randomized Passive Stress Tests, \texorpdfstring{$p$}{p}-Wave Saturation, and Quantum Huygens Synthesis}\label{sec:num_audit}
+
+To stress-test every inequality in Theorems~\ref{thm:finite_range_herglotz}--\ref{thm:nonspherical} independently of the analytical proofs, we execute three suites of direct numerical experiments:
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{Zero violations across $2{,}500$ randomized passive systems and $10{,}000$ algebraic checks:} We generate $1{,}500$ random finite-range passive scatterers ($500$ complex optical square wells with $\Rea V\in[-60,10]$ and $W\in[0,20]$, $500$ multi-pole coupled-channel Feshbach $Q$-space Hamiltonians, and $500$ random $3\times 3$ non-spherical operator-L\"owner matrices), $1{,}000$ random $-C_6/r^6$ and $-C_4/r^4$ Schur-contractive and $3\times 3$ non-spherical operator-L\"owner systems, plus $10{,}000$ independent random algebraic trials of the reverse-triangle Carath\'eodory inequality~\eqref{eq:lagrange_nonlin} (supplemented by $15{,}500$ additional independent algebraic verification trials). Every single pointwise identity, integral sum rule, and matrix L\"owner inequality passes with \textbf{zero violations} (maximum pointwise residual $\le 2.1\times 10^{-16}$ for finite range and $\le 1.5\times 10^{-9}$ for ODE-integrated power-law exteriors; maximum integral violation $\le -0.258$; maximum operator-L\"owner violation $\le -0.029$).
+\item \emph{Direct physical $p$-wave saturation synthesis:} Tuning an explicit passive Robin / Feshbach boundary condition to $E_r = \frac{3}{2}\kB T$ in the overdamped narrow-resonance regime directly synthesizes $51.00\,\hbar R/\mu$ ($93.10\%$ of the asymptotic $54.781$ ceiling) at $\tau = 10^{-6}$ for finite range, $54.82\,\hbar\Rvdw/\mu$ ($86.09\%$ of $63.671$) at $\tau = 10^{-5}$ for $-C_6/r^6$, and $26.36\,\hbar R_4/\mu$ ($90.71\%$ of $29.062$) at $\tau = 10^{-5}$ for $-C_4/r^4$, confirming asymptotic tightness of the $T^0$ law.
+\item \emph{Explicit 3D non-spherical Quantum Huygens super-absorber:} On the $m=0$ subspace $\{Y_{00}, Y_{10}\}$ at $k_0 R = 0.5$ ($E_0 = \frac{1}{4}\hbar^2/(2\mu R^2)$, where $L_0(E_0) = \frac{\ii}{2}$ and $L_1(E_0) = -\frac{4}{5}+\frac{\ii}{10}$), we specify the energy-independent passive rank-$1$-dissipation $2\times 2$ Robin DtN matrix $F_{\mathrm{opt}}(E) \equiv -\operatorname{diag}(\Rea L_0(E_0),\Rea L_1(E_0)) + \ii\,\mathbf{v}_{\mathrm{opt}}\mathbf{v}_{\mathrm{opt}}^\dagger$ with $\mathbf{v}_{\mathrm{opt}} := P(k_0 R)^{1/2}U_\phi(k_0 R)^\dagger\mathbf{v}_{+\hat{\mathbf{z}}}/\|\mathbf{v}_{+\hat{\mathbf{z}}}\|$ (explicitly $F_{\mathrm{opt}} = \bigl(\begin{smallmatrix}\ii/8 & \sqrt{3}(2-\ii)/40 \\ -\sqrt{3}(2+\ii)/40 & 4/5 + 3\ii/40\end{smallmatrix}\bigr)$, satisfying $\Ima F_{\mathrm{opt}} = \mathbf{v}_{\mathrm{opt}}\mathbf{v}_{\mathrm{opt}}^\dagger \ge 0$ everywhere in $\Cplus$ as a passive non-reciprocal boundary condition, approached within Theorem~\ref{thm:finite_range_herglotz}'s Hamiltonian class in the $\varepsilon\to 0^+$ thin-shell limit on $B_R\setminus\overline{B_{R-\varepsilon}}$ by a hard core at $r=R-\varepsilon$, mode-diagonal quarter-wave shell wells $\kappa_0(\varepsilon)=\frac{\pi}{2\varepsilon}$ and $\kappa_1(\varepsilon)=\frac{\pi}{2\varepsilon}+\frac{8}{5\pi R}$, and a rank-$1$ passive non-reciprocal shell absorption operator $W(\varepsilon)=\frac{2}{R\varepsilon}\mathbf{v}_{\mathrm{opt}}\mathbf{v}_{\mathrm{opt}}^\dagger \ge 0$), and evaluate $S(E)$ across all $E>0$ from Theorem~\ref{thm:finite_range_herglotz}(2). At $k_0 R = 0.5$, the absorption matrix $M(E_0) = I - S(E_0)^\dagger S(E_0)$ has eigenvalues $\{0,1\}$ (Figure~\ref{fig:huygens}), yielding monochromatic orientation-averaged absorption $\Tr(M) = 1.000$ and backward-incidence absorption $1.000$ along $-\hat{\mathbf{z}}$, while along $+\hat{\mathbf{z}}$ it reaches $4.000$---an exact $4.000\times$ directional super-absorption saturating the scatterer-specific coherent Cauchy--Schwarz ceiling~\eqref{eq:coherent_mono} to $100.00\%$. Integrating this explicit causal passive model over a Maxwell--Boltzmann thermal distribution at $\tau = 2\mu R^2\kB T/\hbar^2 = 0.25$ yields $I_{\mathrm{orient}} = I_{00}+I_{10} = 0.868$, $I_{-\hat{\mathbf{z}}} = 0.960$, and $I_{+\hat{\mathbf{z}}} = 2.330$ ($2.683\times$ the scatterer's own orientation average, strictly below its model-specific thermal Cauchy--Schwarz bound $\bigl(\sqrt{I_{00}} + \sqrt{3 I_{10}}\bigr)^2 = 3.1408$, where $I_{00}, I_{10}$ denote the thermal absorption moments on $Y_{00}, Y_{10}$, which itself lies strictly below the global all-scatterer thermal coherent ceiling~\eqref{eq:coherent_thermal}).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/fig4_huygens_superabsorber.pdf}
+\caption{\textbf{3D non-spherical Quantum Huygens super-absorber (Theorem~\ref{thm:nonspherical}).} Direct numerical evaluation of the explicit constant passive rank-$1$ parity-breaking Robin scatterer $F_{\mathrm{opt}}$ on $\{Y_{00}, Y_{10}\}$ ($k_0 R = 0.5$, eigenvalues of $I-S^\dagger S$ equal to $\{0,1\}$). Monochromatically, fixed $+\hat{\mathbf{z}}$ incidence achieves $4.000\times$ the orientation-averaged cross section, saturating the scatterer-specific coherent Cauchy--Schwarz ceiling (dashed crimson) to $100.0\%$. Thermally averaged at $\tau=0.25$, fixed $+\hat{\mathbf{z}}$ incidence sustains $2.683\times$ directional super-absorption over the scatterer's orientation average ($2.330$ vs.\ $0.868$), strictly below its model-specific thermal Cauchy--Schwarz bound $\bigl(\sqrt{I_{00}}+\sqrt{3 I_{10}}\bigr)^2 = 3.1408$ (dotted dark red).}
+\label{fig:huygens}
+\end{figure}
+
+\subsection{Real-World Experimental Benchmarks Across Three Physical Regimes}\label{sec:exp_benchmarks}
+
+Finally, we compare Theorems~\ref{thm:finite_range_thermal} and~\ref{thm:vdw_langevin} against $17$ published experimental benchmarks spanning fifteen decades in energy, from $250\,\mathrm{nK}$ ($2.2\times 10^{-11}\,\mathrm{eV}$) ultracold polar molecules to $30\,\mathrm{keV}$ stellar neutron capture (Table~\ref{tab:experiments}). Every comparison carries an explicit scope label distinguishing 3D thermal gases under the leading isotropic $-C_6/r^6$ tail approximation (\texttt{limit}; $6$ benchmarks, noting that real polar molecules also possess weaker anisotropic rotational couplings omitted in the pure isotropic $-C_6/r^6$ exterior) from illustrative benchmarks involving a non-3D geometry, non-thermal collision energy, or nuclear channel-radius convention (\texttt{scale}; $11$ benchmarks):
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Ultracold molecular and atom--molecule chemistry ($-C_6/r^6$, Theorem~\ref{thm:vdw_langevin}, parameter-free):} In 3D optical dipole traps (\texttt{limit}), reactive $^{40}\mathrm{K}^{87}\mathrm{Rb}$ ($p$-wave fermions and $s$-wave spin mixtures)~\cite{Ospelkaus2010}, $\mathrm{KRb}+\mathrm{K}$~\cite{Ospelkaus2010}, non-universal sticky $^{87}\mathrm{Rb}^{133}\mathrm{Cs}$ ($y=0.26$)~\cite{Gregory2019}, nonreactive ground-state $^{23}\mathrm{Na}^{87}\mathrm{Rb}$~\cite{Ye2018}, and $p$-wave $^{23}\mathrm{Na}^{40}\mathrm{K}$ ($2.0\times$ above the universal MQDT slope)~\cite{Bause2021} all lie cleanly inside the universal ceilings at $0.46\%$--$42.2\%$. As illustrative \texttt{scale} benchmarks outside our strictly 3D thermal theorem hypotheses, we also show the Feshbach-resonantly enhanced collisions of $^{23}\mathrm{Na}^{6}\mathrm{Li}+\mathrm{NaLi}$ at both fitted temperatures in Ref.~\cite{Park2023} and $^{23}\mathrm{Na}^{6}\mathrm{Li}+\mathrm{Na}$ (resonance \#6, $4.35\times$ above the authors' reported universal rate / $4.59\times$ above our finite-$T$ $s$-wave universal rate, sitting at $26.3\%$ of the 3D ceiling)~\cite{Park2023PRX}: both experiments operate in a 1D optical lattice (quasi-2D/3D crossover where axial zero-point energy exceeds $\kB T$ in Ref.~\cite{Park2023}). Because Ref.~\cite{Park2023} reports peak-to-background loss contrasts ($\approx 150\times$ at $1.8\,\mu\mathrm{K}$ and $\approx 230\times$ at $4.2\,\mu\mathrm{K}$) together with the non-resonant background slope $1.7(5)\times 10^{-12}\,\mathrm{cm}^3\,\mathrm{s}^{-1}\,\mu\mathrm{K}^{-1}$ rather than directly tabulated peak rates, the volumetric rates entered in Table~\ref{tab:experiments} are derived as $\text{contrast}\times 1.7(5)\times 10^{-12}\times T$ (carrying at least $\pm 29\%$ slope uncertainty): $4.6(14)\times 10^{-10}\,\mathrm{cm}^3\,\mathrm{s}^{-1}$ ($26.3\pm 7.7\%$ of the 3D ceiling, $214\times$ 3D IJ) at $1.8\,\mu\mathrm{K}$ and $1.64(48)\times 10^{-9}\,\mathrm{cm}^3\,\mathrm{s}^{-1}$ ($98\pm 29\%$ of the 3D ceiling, $328\times$ 3D IJ) at $4.2\,\mu\mathrm{K}$, with the $4.2\,\mu\mathrm{K}$ 1D-lattice point consistent with saturation of (and its upper $1\sigma$ error bar extending above) the 3D free-space envelope.
+\item \textbf{Ion--neutral polarization collisions ($-C_4/r^4$, Theorem~\ref{thm:vdw_langevin}, parameter-free):} In hybrid Paul-trap atom--ion experiments (\texttt{scale}, as collision energies of $\sim 50\,\mathrm{mK}$ are governed by RF micromotion rather than a Maxwell--Boltzmann distribution), total inelastic loss (quenching plus charge exchange) of excited $^{174}\mathrm{Yb}^+(^2D_{3/2})+{}^{87}\mathrm{Rb}$~\cite{Ratschbacher2012} is consistent within experimental uncertainty with the classical Langevin asymptote ($\epsilon = 1.0\pm 0.2$; with $\mathrm{Rb}^+$ charge exchange accounting for $\sim 12\%$ of events) at $\tau \sim 1.1\times 10^6$, matching Theorem~\ref{thm:vdw_langevin}(3)'s high-$\tau$ asymptote $K_{\mathrm{Lang}} = 2.10\times 10^{-9}\,\mathrm{cm}^3\,\mathrm{s}^{-1}$, while $^2F_{7/2}$ quenching sits at $1.80\%$ of $K_{\mathrm{Lang}}$.
+\item \textbf{Nuclear neutron capture (finite range $B_R$, Theorem~\ref{thm:finite_range_thermal}):} Adopting the standard $R$-matrix channel radius $R = 1.35\,A^{1/3} + 1.2\,\mathrm{fm}$ (\texttt{scale}), the spin-averaged unpolarized capture cross section is a convex average over initial spin projections (Appendix~\ref{app:edge_cases}) and obeys Theorem~\ref{thm:finite_range_thermal} directly via $\mathrm{MACS}_{\max}(\kB T) = \frac{2}{\sqrt{\pi}}\pi R^2\Psi_{\inel}^{(1),M}(\kth R)$. Even extreme thermal $s$-wave resonance absorbers such as $^{157}\mathrm{Gd}(n,\gamma)$ ($254{,}000\,\mathrm{b}$ at $v_0 = 2{,}200\,\mathrm{m/s}$, exceeding the geometric cross section $\pi R^2 = 2.26\,\mathrm{b}$ by a factor of $112{,}357$; Westcott thermal-average factors $g_W\approx 0.85$--$1.34$ for $^{157}\mathrm{Gd}$ and $^{113}\mathrm{Cd}$ and $g_W = 1.00$ for $^{10}\mathrm{B}$ keep the Maxwellian averages below $1\%$ of the ceiling)~\cite{Mughabghab2018,Brown2018} and stellar $30\,\mathrm{keV}$ Maxwellian-averaged cross sections from KADoNiS ($^{197}\mathrm{Au}$, $^{157}\mathrm{Gd}$, $^{113}\mathrm{Cd}$)~\cite{KADoNiS2006,Dillmann2014,Wisshak1995} lie cleanly at $0.01\%$--$1.50\%$ of the finite-range causal envelope.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Comparison of $17$ published experimental benchmarks against the universal causal ceilings.} Labels denote 3D thermal gases under the leading isotropic $-C_6/r^6$ tail approximation (\texttt{limit}, $6$ rows) versus illustrative benchmarks carrying a 1D-lattice quasi-2D/3D crossover, non-thermal Paul-trap micromotion, or nuclear channel-radius convention (\texttt{scale}, $11$ rows). Ultracold and ion--neutral rates are in $\mathrm{cm}^3\,\mathrm{s}^{-1}$ (using $\beta_{\mathrm{loss}} = K_{\inel}^{(g=2)}$ for identical particles and $K_{AB}=K_{\inel}^{(g=1)}$ for distinguishable pairs); nuclear benchmarks report thermal ($25.3\,\mathrm{meV}$) and stellar ($30\,\mathrm{keV}$) cross sections in barns ($\mathrm{b}$) against $\mathrm{MACS}_{\max} = \frac{2}{\sqrt{\pi}}\pi R^2\Psi_{\inel}^{(1),M}(\kth R)$ with $R = 1.35\,A^{1/3}+1.2\,\mathrm{fm}$. Ceilings at experimental temperatures falling between the discrete grid points of Tables~\ref{tab:finite_range} and~\ref{tab:powerlaw} are obtained by log--log interpolation of the discrete upper-bound grids (rounded outward to three displayed digits) rather than direct dual optimization at each species temperature. For the two $\mathrm{NaLi}+\mathrm{NaLi}$ entries ($^\dagger$), the ``Measured'' values are derived from the peak-to-background contrasts ($\approx 150\times$ at $1.8\,\mu\mathrm{K}$, $\approx 230\times$ at $4.2\,\mu\mathrm{K}$) and background slope $1.7(5)\times 10^{-12}\,\mathrm{cm}^3\,\mathrm{s}^{-1}\,\mu\mathrm{K}^{-1}$ reported in Ref.~\cite{Park2023} (carrying at least $\pm 29\%$ slope uncertainty) rather than directly tabulated rates. For the $25.3\,\mathrm{meV}$ thermal neutron entries ($^{157}\mathrm{Gd}$, $^{113}\mathrm{Cd}$, $^{10}\mathrm{B}$), the measured column reports monochromatic $v_0 = 2{,}200\,\mathrm{m/s}$ cross sections $\sigma_0$ (related to Maxwellian averages by Westcott factors $g_W \approx 0.85$--$1.34$, with $g_W = 1.00$ for $^{10}\mathrm{B}$). All $6$ \texttt{limit} measurements and $9$ of $11$ \texttt{scale} measurements lie cleanly below the universal envelopes, while the derived $4.2\,\mu\mathrm{K}$ 1D-lattice $\mathrm{NaLi}+\mathrm{NaLi}$ peak ($98\pm 29\%$) and $^{174}\mathrm{Yb}^+(^2D_{3/2})+{}^{87}\mathrm{Rb}$ ($100\pm 20\%$) (\texttt{scale}) are consistent with saturation of the 3D free-space envelopes within experimental uncertainty.}
+\label{tab:experiments}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+System (State / Process) & Source & Label & $T$ or $\kB T$ & Measured & Causal Ceiling & $\frac{\text{Meas.}}{\text{Ceil.}}$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Regime A: Van der Waals ($-C_6/r^6$, Theorem~\ref{thm:vdw_langevin}, parameter-free; rates in $\mathrm{cm}^3\,\mathrm{s}^{-1}$)}} \\
+$^{40}\mathrm{K}^{87}\mathrm{Rb}+{}^{40}\mathrm{K}^{87}\mathrm{Rb}$ ($p$-wave ferm.) & \cite{Ospelkaus2010} & \texttt{limit} & $0.25\,\mu\mathrm{K}$ & $3.3(7)\times 10^{-12}$ & $7.18\times 10^{-10}$ & $0.46\%$ \\
+$^{40}\mathrm{K}^{87}\mathrm{Rb}+{}^{40}\mathrm{K}^{87}\mathrm{Rb}$ ($s$-wave mix) & \cite{Ospelkaus2010} & \texttt{limit} & $0.25\,\mu\mathrm{K}$ & $1.9(4)\times 10^{-10}$ & $8.01\times 10^{-10}$ & $23.7\%$ \\
+$^{40}\mathrm{K}^{87}\mathrm{Rb}+{}^{40}\mathrm{K}$ ($s$-wave dist.) & \cite{Ospelkaus2010} & \texttt{limit} & $0.25\,\mu\mathrm{K}$ & $1.7(3)\times 10^{-10}$ & $1.88\times 10^{-9}$ & $9.05\%$ \\
+$^{87}\mathrm{Rb}^{133}\mathrm{Cs}$ ($y=0.26$ bos.) & \cite{Gregory2019} & \texttt{limit} & $1.5\,\mu\mathrm{K}$ & $4.8(6)\times 10^{-11}$ & $2.53\times 10^{-10}$ & $19.0\%$ \\
+$^{23}\mathrm{Na}^{87}\mathrm{Rb}$ ($v=0$ nonreact.\ bos.) & \cite{Ye2018} & \texttt{limit} & $0.97\,\mu\mathrm{K}$ & $3.4(2)\times 10^{-10}$ & $8.06\times 10^{-10}$ & $42.2\%$ \\
+$^{23}\mathrm{Na}^{40}\mathrm{K}$ ($p$-wave ferm., $2.0\times$ IJ) & \cite{Bause2021} & \texttt{limit} & $0.50\,\mu\mathrm{K}$ & $6.5(4)\times 10^{-11}$ & $2.63\times 10^{-9}$ & $2.48\%$ \\
+$^{23}\mathrm{Na}^{6}\mathrm{Li}+\mathrm{NaLi}^\dagger$ ($p$-wave Fesh., $214\times$ IJ) & \cite{Park2023} & \texttt{scale} & $1.8\,\mu\mathrm{K}$ & $4.6(14)\times 10^{-10}$ & $1.75\times 10^{-9}$ & $26\pm 8\%$ \\
+$^{23}\mathrm{Na}^{6}\mathrm{Li}+\mathrm{NaLi}^\dagger$ ($p$-wave Fesh., $328\times$ IJ) & \cite{Park2023} & \texttt{scale} & $4.2\,\mu\mathrm{K}$ & $1.64(48)\times 10^{-9}$ & $1.68\times 10^{-9}$ & $98\pm 29\%$ \\
+$^{23}\mathrm{Na}^{6}\mathrm{Li}+\mathrm{Na}$ (Fesh.\ \#6, $4.59\times$ IJ) & \cite{Park2023PRX} & \texttt{scale} & $1.5\,\mu\mathrm{K}$ & $7.4(5)\times 10^{-10}$ & $2.82\times 10^{-9}$ & $26.3\%$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Regime B: Ion--neutral polarization ($-C_4/r^4$, Theorem~\ref{thm:vdw_langevin}(3) $\tau\to\infty$ asymptote $K_{\mathrm{Lang}}$; rates in $\mathrm{cm}^3\,\mathrm{s}^{-1}$)}} \\
+$^{174}\mathrm{Yb}^+(^2D_{3/2})+{}^{87}\mathrm{Rb}$ (total loss, $1.0\times K_{\mathrm{Lang}}$) & \cite{Ratschbacher2012} & \texttt{scale} & $\sim 50\,\mathrm{mK}$ & $2.1(4)\times 10^{-9}$ & $2.10\times 10^{-9}$ & $100\%$ \\
+$^{174}\mathrm{Yb}^+(^2F_{7/2})+{}^{87}\mathrm{Rb}$ (quenching, $0.018\times K_{\mathrm{Lang}}$) & \cite{Ratschbacher2012} & \texttt{scale} & $\sim 50\,\mathrm{mK}$ & $3.8(8)\times 10^{-11}$ & $2.10\times 10^{-9}$ & $1.80\%$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Regime C: Finite-range nuclear neutron capture (Theorem~\ref{thm:finite_range_thermal}, $R = 1.35\,A^{1/3}+1.2\,\mathrm{fm}$; cross sections in $\mathrm{b}$)}} \\
+$^{157}\mathrm{Gd}(n,\gamma)$ ($1.12\times 10^5\,\pi R^2$) & \cite{Mughabghab2018,Brown2018} & \texttt{scale} & $25.3\,\mathrm{meV}$ & $2.54\times 10^5\,\mathrm{b}$ & $2.94\times 10^7\,\mathrm{b}$ & $0.87\%$ \\
+$^{113}\mathrm{Cd}(n,\gamma)$ ($1.10\times 10^4\,\pi R^2$) & \cite{Mughabghab2018,Brown2018} & \texttt{scale} & $25.3\,\mathrm{meV}$ & $2.06\times 10^4\,\mathrm{b}$ & $2.95\times 10^7\,\mathrm{b}$ & $0.07\%$ \\
+$^{10}\mathrm{B}(n,\alpha)$ ($7.23\times 10^3\,\pi R^2$) & \cite{Brown2018} & \texttt{scale} & $25.3\,\mathrm{meV}$ & $3.84\times 10^3\,\mathrm{b}$ & $3.21\times 10^7\,\mathrm{b}$ & $0.01\%$ \\
+$^{197}\mathrm{Au}(n,\gamma)$ (stellar $\mathrm{MACS}_{30}$) & \cite{KADoNiS2006,Dillmann2014} & \texttt{scale} & $30\,\mathrm{keV}$ & $0.612\,\mathrm{b}$ & $94.9\,\mathrm{b}$ & $0.65\%$ \\
+$^{157}\mathrm{Gd}(n,\gamma)$ (stellar $\mathrm{MACS}_{30}$) & \cite{KADoNiS2006,Wisshak1995} & \texttt{scale} & $30\,\mathrm{keV}$ & $1.369\,\mathrm{b}$ & $91.4\,\mathrm{b}$ & $1.50\%$ \\
+$^{113}\mathrm{Cd}(n,\gamma)$ (stellar $\mathrm{MACS}_{30}$) & \cite{KADoNiS2006,Dillmann2014} & \texttt{scale} & $30\,\mathrm{keV}$ & $0.667\,\mathrm{b}$ & $86.8\,\mathrm{b}$ & $0.77\%$ \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.35em}\noindent\begin{minipage}{\textwidth}\scriptsize
+\emph{Adopted long-range parameters (in atomic units $E_h a_0^s$ and Bohr radii $a_0$, from the cited primary references using CODATA~2018 constants):}
+Regime~A ($-C_6/r^6$): $\mathrm{KRb}+\mathrm{KRb}$ ($\mu=63.438\,\mathrm{u}$, $C_6=16{,}130$, $\Rvdw=123.57\,a_0$)~\cite{Ospelkaus2010};
+$\mathrm{KRb}+\mathrm{K}$ ($\mu=30.391\,\mathrm{u}$, $C_6=7{,}020$, $\Rvdw=83.50\,a_0$)~\cite{Ospelkaus2010};
+$\mathrm{RbCs}+\mathrm{RbCs}$ ($\mu=109.907\,\mathrm{u}$, $C_6=141{,}000$, $\Rvdw=243.77\,a_0$)~\cite{Gregory2019};
+$\mathrm{NaRb}+\mathrm{NaRb}$ ($v=0$: $\mu=54.950\,\mathrm{u}$, $C_6=1.525\times 10^6$, $\Rvdw=371.73\,a_0$)~\cite{Ye2018};
+$\mathrm{NaK}+\mathrm{NaK}$ ($\mu=31.477\,\mathrm{u}$, $\bar{a}=12.7\,\mathrm{nm}\Rightarrow \Rvdw=251.05\,a_0$, $C_6=5.54\times 10^5$)~\cite{Bause2021};
+$\mathrm{NaLi}+\mathrm{NaLi}$ ($\mu=14.502\,\mathrm{u}$, $C_6=5{,}879$, $\Rvdw=66.39\,a_0$)~\cite{Park2023};
+$\mathrm{NaLi}+\mathrm{Na}$ ($\mu=12.825\,\mathrm{u}$, $K_{\IJ}(0)=1.7\times 10^{-10}\,\mathrm{cm}^3\,\mathrm{s}^{-1}\Rightarrow \bar{a}=51.62\,a_0$, $\Rvdw=54.00\,a_0$, $C_6=2{,}910$)~\cite{Park2023PRX}.
+Regime~B ($-C_4/r^4$): $^{174}\mathrm{Yb}^++{}^{87}\mathrm{Rb}$ ($\mu=57.953\,\mathrm{u}$, $K_{\mathrm{Lang}}=2.1\times 10^{-9}\,\mathrm{cm}^3\,\mathrm{s}^{-1}\Rightarrow R_4=5{,}763.5\,a_0$, $C_4=157.2\,\mathrm{a.u.}$, corresponding to $\alpha_{\mathrm{Rb}}=2C_4=314.4\,\mathrm{a.u.}$)~\cite{Ratschbacher2012}.
+\end{minipage}
+\end{table}
+
+\section{Scope, Failure Boundaries, and Open Questions}\label{sec:scope}
+
+\subsection{Exact Scope Boundaries}\label{sec:scope_bounds}
+
+Every theorem in Sections~\ref{sec:finite_range}--\ref{sec:nonspherical} holds under explicitly verified physical hypotheses. Equally important are the regimes where these hypotheses fail and the ceilings do \emph{not} apply:
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Monochromatic vs.\ energy-averaged scattering.} Our causal ceilings govern Lorentzian, finite-bandwidth, and Maxwell--Boltzmann thermal averages, \emph{not} monochromatic single-energy cross sections. At a single fixed energy $E>0$, an arbitrarily narrow shape or Feshbach resonance in an arbitrarily high partial wave $\ell$ can saturate single-channel unitarity $(2\ell+1)4\pi/k^2$ without violating causality.
+\item \textbf{High-energy total vs.\ inelastic ceilings.} For finite-range scatterers of radius $R$, the sharp high-$\kth R$ ceiling on the inelastic cross section is $\pi R^2$, whereas the sharp causal ceiling on the \emph{total} cross section is $4\pi R^2$, not the classical diffraction/extinction-paradox value $2\pi R^2$ (approached across all open partial waves by the passive Herglotz boundary condition $f_0^*(E) = kR\tan(kR)$ for $\ell=0$ and the convergent positive-zero Mittag-Leffler Herglotz series $f_\ell^*(E)$ for $\ell\ge 1$).
+\item \textbf{Orientation-averaged gas rates vs.\ fixed incident beams.} For non-spherical scatterers, Theorem~\ref{thm:nonspherical} shows that the orientation-averaged inelastic cross section and thermal gas rate (and, for finite-range scatterers, the orientation-averaged total and elastic rates) obey the exact spherical ceiling with zero constant loss, whereas a collimated beam from a single fixed direction $\hat{\mathbf{k}}$ can surpass the scatterer's own orientation-averaged rate via coherent cross-$\ell$ interference (by up to $4\times$ monochromatically and $2.68\times$ thermally in our $\{Y_{00},Y_{10}\}$ Huygens model) and obeys instead the strictly larger coherent Cauchy--Schwarz ceiling~\eqref{eq:coherent_mono}--\eqref{eq:coherent_thermal}.
+\item \textbf{Exterior interaction class ($s > 2$ isotropic real tails).} Theorems~\ref{thm:finite_range_herglotz}--\ref{thm:vdw_langevin} apply to finite-range scatterers and isotropic attractive power-law exteriors $-C_s/r^s$ with $s>2$ (covering neutral van der Waals $s=6$, ion--neutral Langevin $s=4$, and Casimir--Polder $s=7$). They do \emph{not} directly cover long-range Coulomb scattering ($s=1$, where total elastic cross sections diverge quadratically, $\propto \theta_{\min}^{-2}$, while the momentum-transfer cross section diverges logarithmically, and Rutherford partial-wave sums do not converge), or inverse-square critical potentials ($s=2$, where above the Hardy threshold $2\mu C_2/\hbar^2 = \frac{1}{4}$ fall-to-the-center oscillation breaks semiboundedness and convergence of $\rho_{\ext}(E;R_0)$ as $R_0\to 0^+$), or anisotropic dipolar interactions ($V_{\ext}(\mathbf{r}) \propto (1-3\cos^2\theta)/r^3$, which couple different partial waves $\ell$ all the way to $r\to\infty$).
+\item \textbf{Non-relativistic two-body kinematics and passive interiors.} The derivation uses the non-relativistic Schr\"odinger equation with passive/unitary short-range dynamics ($\Ima H_{\mathrm{in}} \le 0$); active/gain media ($\Ima V > 0$), time-dependent external driving (Floquet/microwave shielding), relativistic kinematics, and genuine three-body recombination ($3\to 2$ collisions in ultracold gases) lie outside the present two-body static-Hamiltonian framework.
+\end{enumerate}
+
+\subsection{Open Questions}\label{sec:open_questions}
+
+Our results naturally frame four sharp open problems for future mathematical and experimental work:
+
+\begin{openquestion}[Exact Stieltjes-cone optimum across all temperatures]\label{oq:stieltjes}
+For finite-range scatterers and attractive $-C_s/r^s$ tails ($s>2$), our single-Lorentzian water-filling dual is already asymptotically sharp to ratio $1.000$ in the $T\to 0$ $s$-wave, $T\to 0$ $p$-wave, and $T\to\infty$ semiclassical regimes, while multi-Lorentzian optimization over our discrete candidate pole sets yields tiny additional tightening at intermediate temperatures ($<10^{-12}$ relative change in the finite-range table and up to $\approx 0.4\%$ in the power-law tables). Does optimization over continuous positive Herglotz/Carath\'eodory measures or semidefinite moment relaxations admit a closed-form extremizer at every intermediate temperature $\tau\in(0,\infty)$, and what is the exact supremum of $K_{\inel}^{\mathrm{vdW}}(T)/K_{\inel}^{\IJ}(T)$ achieved by physical coupled-channel Hamiltonians near $\tau\sim 10^{-2}$--$1$?
+\end{openquestion}
+
+\begin{openquestion}[Anisotropic dipole--dipole ($-C_3/r^3$) and electric-field-dressed polar molecules]\label{oq:dipolar}
+In polar molecules polarized by a static electric field, the long-range dipole--dipole interaction $V_{\mathrm{dd}}(\mathbf{r}) = d^2(1-3\cos^2\theta)/(4\pi\varepsilon_0 r^3)$ mixes angular momenta $\Delta\ell = 0,\pm 2$ at all distances $r>0$. Can an operator-valued multichannel limit-circle Carath\'eodory construction yield an exact universal reaction ceiling parameterized solely by the dipole length $a_d = \mu d^2/(4\pi\varepsilon_0\hbar^2)$ and temperature $T$?
+\end{openquestion}
+
+\begin{openquestion}[Exact three-body causal recombination ceilings]\label{oq:three_body}
+Ultracold atomic gases are often limited experimentally by three-body recombination $L_3(T)$ rather than two-body loss. Does the hyperspherical adiabatic Dirichlet-to-Neumann operator in the hyperradius $\rho$ satisfy an analogous Herglotz/Carath\'eodory bound capping thermally averaged three-body recombination across all hyperangular channels and Efimov resonances?
+\end{openquestion}
+
+\begin{openquestion}[Approaching the $p$-wave $T^0$ van der Waals ceiling experimentally]\label{oq:pwave_exp}
+Theorem~\ref{thm:vdw_langevin} proves that identical spin-polarized fermions interacting via $-C_6/r^6$ obey the temperature-independent ceiling $\lim_{T\to 0^+}\sup K_{p\text{-wave}}(T) = 127.342\,\hbar\Rvdw/\mu$. Among 3D leading-tail \texttt{limit} experiments, measured rates currently sit at $0.46\%$--$42.2\%$ of the universal ceilings, whereas in a 1D optical lattice (\texttt{scale}), the derived resonant $\mathrm{NaLi}+\mathrm{NaLi}$ peak loss rate~\cite{Park2023} already reaches $26\pm 8\%$ of our 3D ceiling at $1.8\,\mu\mathrm{K}$ and $98\pm 29\%$ (consistent with saturation within uncertainty) at $4.2\,\mu\mathrm{K}$. Can engineered narrow-to-broad $p$-wave Feshbach resonances in strictly three-dimensional free-space gases of $^{40}\mathrm{K}$, $^{6}\mathrm{Li}$, or fermionic bialkali molecules~\cite{Regal2003,Gaebler2007} be tuned to approach the exact Wigner-limit $E_r = \frac{3}{2}\kB T$ saturation regime?
+\end{openquestion}
+
+
+\appendix
+\section{External Mathematical Tools and Edge-Case Audit}\label{app:edge_cases}
+
+For completeness and self-contained verification, we summarize the exact boundary and edge-case behavior of Theorems~\ref{thm:finite_range_herglotz}--\ref{thm:nonspherical}:
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Zero-energy resonances ($a=\infty$) and threshold bound states ($E=0$).} A zero-energy resonance or threshold bound state contributes a nonnegative point mass $r_0\delta(t)$ (or integrable singular weight) to the Herglotz measure $\mu$ on $(-\infty,0]$. Because the Poisson integral is restricted to $(0,\infty)$, every negative-energy bound state and threshold singularity drops cleanly with the favorable sign.
+\item \textbf{Hard-core or singular interiors.} If $V = +\infty$ on a closed core $B_{R_{\mathrm{core}}}\subset B_R$, the interior Dirichlet problem on $B_R\setminus B_{R_{\mathrm{core}}}$ still obeys $\Ima F(E)\ge 0$ identically; in particular, the Robin / surface-$\delta$-shell limit saturating Theorem~\ref{thm:finite_range_thermal}(4) arises rigorously as $R_{\mathrm{core}}\to R^-$.
+\item \textbf{Critical exponent $s=2$.} For $s=2$ with $\alpha_2 := 2\mu C_2/\hbar^2$, the radial solutions $r^{1/2\pm\sqrt{(\ell+1/2)^2-\alpha_2}}$ near $r=0$ remain in Weyl's limit-circle case for $\ell=0$ at all $\alpha_2>0$, while for $\ell\ge 1$ the problem is limit-point for $0<\alpha_2\le \ell(\ell+1)-\frac{3}{4}$. Above the Hardy threshold $\alpha_2 > \frac{1}{4}$, however, the operator ceases to be semibounded below and the oscillatory fall-to-the-center solutions lack any scale-free $R_0\to 0^+$ limit for $\rho_{\ext}(E;R_0)$, and the WKB error-control integral diverges at $s=2$; hence our limit-circle method requires $s>2$.
+\item \textbf{Integer Bessel order $\nu = (2\ell+1)/(s-2) \in \mathbb{Z}$.} For $s=6$ ($\nu = (2\ell+1)/4$) and $s=4$ ($\nu = \ell+\frac{1}{2}$), $\nu\notin\mathbb{Z}$ for every $\ell\ge 0$. Even when $\nu = n \in \mathbb{Z}_{\ge 1}$ (e.g., $s=5, \ell=1$ with $\nu=1$, or isotropic $s=3$ with $\nu = 2\ell+1$), both $\alpha_\ell^{(s,\beta)}$ in~\eqref{eq:alpha_general} and the leading threshold coefficient $c_\ell^{(s,\beta)}$ in~\eqref{eq:c_general} hold identically without modification: the logarithmic $\ln(z/2)$ term in the Hankel function $H_n^{(1)}(z) = J_n(z) + \ii Y_n(z)$ enters purely into $\Rea K_\ell^{\univ}(k)\to 0$ and therefore appears only in subleading corrections to $T_\ell^{(s)}(k)$ as $k\to 0^+$.
+\item \textbf{Non-reciprocal interiors ($S^{\mathsf{T}}\neq S$).} In Theorem~\ref{thm:nonspherical}, if time-reversal symmetry is broken (e.g., by an external magnetic field inside $B_R$), applying Theorems~\ref{thm:finite_range_herglotz} and~\ref{thm:power_law_caratheodory} to the transposed (magnetic-field-reversed) passive interior $H_{\iin}^{\mathsf{T}} = (\Rea H_{\iin})^{\mathsf{T}} + \ii(\Ima H_{\iin})^{\mathsf{T}}$ (which preserves $\Ima H_{\iin}^{\mathsf{T}} \le 0$ and satisfies $\widetilde{S}_{\ell m,\ell'm'} = (-1)^{m+m'}S_{\ell'-m',\ell-m}$, hence $(I-\widetilde{S}\widetilde{S}^\dagger)_{\ell m,\ell m} = (I-S^\dagger S)_{\ell,-m,\ell,-m}$) bounds $I-S^\dagger S$ identically to $I-SS^\dagger$.
+\item \textbf{Spin-averaged nuclear channels.} For an unpolarized spin-$1/2$ projectile on a spin-$I$ target (covering arbitrary partial waves $\ell\ge 0$ as well as spin-orbit, tensor, and spin-flip couplings), averaging over the $N_s = 2(2I+1)$ orthogonal initial spin projections $\alpha = |m_s, m_I\rangle$ gives $\sigma_{\mathrm{capt}} = N_s^{-1}\sum_{\alpha=1}^{N_s}\sigma_{\mathrm{capt}}^{(\alpha)}$. For each fixed entrance spin state $\alpha$, all other $N_s-1$ open spin-flip channels carry strictly outgoing waves at $r=R$ ($\Ima L_{\ell'}(E)>0$), contributing with the same passive sign as interior absorption in Green's identity; hence $\sigma_{\mathrm{capt}}^{(\alpha)}$ is bounded above by the single-entrance-channel loss ceiling of Theorems~\ref{thm:finite_range_thermal} and~\ref{thm:nonspherical}, so Theorems~\ref{thm:finite_range_thermal}--\ref{thm:nonspherical} apply to unpolarized capture with zero spin-factor relaxation.
+\end{enumerate}
+
+\section{Water-Filling Duals, Pole Schedules, and Quadrature Specification}\label{app:wf_details}
+
+\paragraph{Inelastic / reactive water-filling dual ($I_\ell(\beta)$).}
+In both Theorem~\ref{thm:finite_range_thermal} (finite range) and Theorem~\ref{thm:vdw_langevin} (power-law $-C_s/r^s$), each partial wave $\ell$ solves a one-dimensional strictly concave maximization over $s_\ell(E) = \sqrt{1-a_\ell(E)} \in [0,1]$ (averaged over $|m|\le\ell$ in the non-spherical case) subject to $M$ linear causal constraints from complex-energy test points $(E_j,\gamma_j)\in\Cplus$ ($j=1,\dots,M$). For any nonnegative multipliers $\lambda_1,\dots,\lambda_M \ge 0$, defining the combined constraint kernel
+\[
+\Phi_\ell(E;\boldsymbol{\lambda}) := \sum_{j=1}^M \lambda_j \frac{\gamma_j/\pi}{(E-E_j)^2+\gamma_j^2}\,\kappa_\ell(E),
+\]
+where $\kappa_\ell(E) := \frac{1}{2P_\ell(k(E)R)}$ ($k(E) := \sqrt{2\mu E}/\hbar$, finite range, with $\widetilde{B}_j := (\Ima L_\ell(E_j+\ii\gamma_j))^{-1}$) or $\kappa_\ell(E) := \frac{2r_\ell(E)}{T_\ell^{(s)}(E)}$ (power-law, where subtracting the positive off-resonance floor $\frac{1-r_\ell}{1+r_\ell}$ from $B_j := \frac{1+r_\ell(E_j+\ii\gamma_j)}{1-r_\ell(E_j+\ii\gamma_j)}$ gives $\widetilde{B}_j := B_j - \frac{1}{\pi}\int_0^\infty \frac{\gamma_j}{(E-E_j)^2+\gamma_j^2}\frac{1-r_\ell(E)}{1+r_\ell(E)}\,\dd E$), every feasible $s_\ell(E)\in[0,1]$ satisfies the analytical weak-duality upper bound
+\begin{equation}\label{eq:multi_wf_dual}
+\begin{gathered}
+I_\ell(\beta) \le \sum_{j=1}^M \lambda_j \widetilde{B}_j + \int_0^\infty\Bigl[\beta\ee^{-\beta E}\bigl(1-s_\ell^*(E)^2\bigr) - \Phi_\ell(E;\boldsymbol{\lambda})\bigl(1-s_\ell^*(E)\bigr)\Bigr]\dd E, \\
+s_\ell^*(E) = \min\!\left(1,\,\frac{\Phi_\ell(E;\boldsymbol{\lambda})}{2\beta\ee^{-\beta E}}\right).
+\end{gathered}
+\end{equation}
+
+\paragraph{Finite-range total cross-section water-filling dual ($J_\ell(\beta)$).}
+For the finite-range total thermal rate $K_{\tot}(T) = 4gK_0^{\mathrm{unit}}(T)\sum_\ell(2\ell+1)J_\ell(\beta)$ in Table~\ref{tab:finite_range} and Figure~\ref{fig:finite_range}a, where
+\[
+J_\ell(\beta) := \int_0^\infty \beta\ee^{-\beta E}\,\frac{1}{2(2\ell+1)}\sum_{m=-\ell}^\ell\bigl(1-\Rea s_{\ell m}(E)\bigr)\,\dd E \in [0,1]
+\]
+(with analytical $\ell=0$ ceiling $J_0^{\max}(\beta) = 1$, attained by $f_0^*(E) = kR\tan(kR)$), the non-decreasing concave envelope of the chord bound~\eqref{eq:chord_tot} on $x\in[0,1]$ is $\Phi_{\tot}(x;E) := \bigl(\sqrt{1-x}\,|\sin\delta_\ell^{\HS}|+\sqrt{x}\,|\cos\delta_\ell^{\HS}|\bigr)^2$ for $0\le x\le \cos^2\delta_\ell^{\HS}$ and $\Phi_{\tot}(x;E) := 1$ for $\cos^2\delta_\ell^{\HS}\le x\le 1$, where $\delta_\ell^{\HS} := \delta_\ell^{\HS}(k(E)R)$. By Theorem~\ref{thm:finite_range_herglotz}(3), $x_{\ell m}(E) = P_\ell(k(E)R)\Ima h_{\ell m}(E+\ii 0^+)\in[0,1]$ satisfies $\frac{1}{\pi}\int_0^\infty \frac{\gamma_j}{(E-E_j)^2+\gamma_j^2}\frac{x_{\ell m}(E)}{P_\ell(k(E)R)}\,\dd E \le \widetilde{B}_j = (\Ima L_\ell(E_j+\ii\gamma_j))^{-1}$. Setting $M_\ell(E;\boldsymbol{\lambda}) := \sum_{j=1}^M \lambda_j \frac{\gamma_j/\pi}{(E-E_j)^2+\gamma_j^2}\frac{1}{P_\ell(k(E)R)} = 2\Phi_\ell(E;\boldsymbol{\lambda}) \ge 0$ and substituting $x = \sin^2\theta$ ($\theta\in[0,\frac{\pi}{2}-\alpha]$ with $\alpha := \arcsin|\sin\delta_\ell^{\HS}|$) turns the pointwise Lagrangian $\beta\ee^{-\beta E}\Phi_{\tot}(x;E) - M_\ell(E;\boldsymbol{\lambda})x$ into a trigonometric linear form whose unconstrained maximum always lies in $[0,\cos^2\delta_\ell^{\HS}]$, giving the closed-form pointwise maximizer
+\begin{equation}\label{eq:tot_wf_maximizer}
+x_\ell^*(E) = \frac{1}{2}\!\left(1 - \frac{M_\ell(E;\boldsymbol{\lambda}) - \beta\ee^{-\beta E}\cos\bigl(2\delta_\ell^{\HS}(k(E)R)\bigr)}{D_\ell(E;\boldsymbol{\lambda})}\right) \in \bigl[0,\,\cos^2\delta_\ell^{\HS}(k(E)R)\bigr],
+\end{equation}
+where $D_\ell(E;\boldsymbol{\lambda}) := \sqrt{(\beta\ee^{-\beta E})^2 + M_\ell(E;\boldsymbol{\lambda})^2 - 2\beta\ee^{-\beta E}M_\ell(E;\boldsymbol{\lambda})\cos\bigl(2\delta_\ell^{\HS}(k(E)R)\bigr)}$, and the analytical weak-duality upper bound
+\begin{equation}\label{eq:tot_wf_dual}
+J_\ell(\beta) \le \sum_{j=1}^M \lambda_j \widetilde{B}_j + \int_0^\infty \frac{\beta\ee^{-\beta E} - M_\ell(E;\boldsymbol{\lambda}) + D_\ell(E;\boldsymbol{\lambda})}{2}\,\dd E.
+\end{equation}
+For numerical stability when $M_\ell(E;\boldsymbol{\lambda}) > \beta\ee^{-\beta E}$, the integrand $\frac{1}{2}\bigl(\beta\ee^{-\beta E} - M_\ell(E;\boldsymbol{\lambda}) + D_\ell(E;\boldsymbol{\lambda})\bigr)$ is evaluated in the algebraically identical cancellation-free form $\frac{2\beta\ee^{-\beta E}M_\ell(E;\boldsymbol{\lambda})\sin^2\delta_\ell^{\HS}(k(E)R)}{D_\ell(E;\boldsymbol{\lambda}) + M_\ell(E;\boldsymbol{\lambda}) - \beta\ee^{-\beta E}}$. Because weak duality in~\eqref{eq:multi_wf_dual} and~\eqref{eq:tot_wf_dual} holds analytically for \emph{any} nonnegative $\boldsymbol{\lambda}\ge 0$ and any finite candidate pole set $\{(E_j,\gamma_j)\}_{j=1}^M$, optimizing $\boldsymbol{\lambda}\ge 0$ via \texttt{L-BFGS-B} (initialized from the best single pole) can only tighten the analytical upper bound; the integrals, ODE evaluations, PCHIP interpolations, and partial-wave truncations are performed in double-precision floating-point arithmetic controlled by tolerance and convergence checks (composite $48$-point Gauss--Legendre quadrature with Maxwell--Boltzmann normalization error $<10^{-10}$) rather than formal interval-arithmetic certification.
+
+\paragraph{Explicit candidate pole schedules and quadrature breakpoints (Tables~\ref{tab:finite_range} and~\ref{tab:powerlaw}).}
+To make Tables~\ref{tab:finite_range} and~\ref{tab:powerlaw} self-contained and reproducible directly from the manuscript, we record the exact candidate pole sets $\{(E_j,\gamma_j)\}$ and dimensionless thermal breakpoints $u = \beta E$:
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Finite range (Table~\ref{tab:finite_range}, units $\hbar^2/(2\mu R^2)$, $E_{\mathrm{th}} = (\kth R)^2$, $E_{\mathrm{bar}} = (\ell+\frac{1}{2})^2$, $E_{\mathrm{scale}} = \min\bigl(\max(0.5,\allowbreak \ell+\frac{1}{2})E_{\mathrm{th}},\,\allowbreak\max(2E_{\mathrm{th}},\allowbreak 1.5 E_{\mathrm{bar}})\bigr)$):} Base $5$ poles $(0,0.25 E_{\mathrm{th}})$, $(0,E_{\mathrm{th}})$, $(0.5 E_{\mathrm{scale}},0.5 E_{\mathrm{scale}})$, $(E_{\mathrm{scale}},0.7 E_{\mathrm{scale}})$, $(1.5 E_{\mathrm{scale}},1.5 E_{\mathrm{scale}})$; for $\ell\ge 2$, $6$ additional centrifugal barrier-edge poles $(0.5 E_{\mathrm{bar}},\allowbreak 0.35 E_{\mathrm{bar}})$, $(0.7 E_{\mathrm{bar}},\allowbreak 0.15 E_{\mathrm{bar}})$, $(0.85 E_{\mathrm{bar}},\allowbreak 0.08 E_{\mathrm{bar}})$, $(0.92 E_{\mathrm{bar}},\allowbreak 0.05 E_{\mathrm{bar}})$, $(0.96 E_{\mathrm{bar}},\allowbreak 0.03 E_{\mathrm{bar}})$, $(E_{\mathrm{bar}},\allowbreak 0.06 E_{\mathrm{bar}})$; for $\ell\ge 1$ and $\kth R<1$, $2$ additional low-$\gamma$ poles $(1.5 E_{\mathrm{th}},\allowbreak 0.02 E_{\mathrm{th}})$, $(1.5 E_{\mathrm{th}},\allowbreak 0.002 E_{\mathrm{th}})$; plus $1$ Nelder--Mead-refined single pole. Composite $48$-point Gauss--Legendre breakpoints on $u = \beta E \in [0,u_{\max}]$ ($u_{\max} = \max(60,\,3(\ell+35))$): $0$, $10^{-6}$, $10^{-3}$, $0.05$, $0.5$, $2$, $6$, $18$, $u_{\max}$, augmented for $\ell\ge 1$ by $u_{\mathrm{pk}} + \{-1.5,\allowbreak -0.5,\allowbreak -w_{\mathrm{loc}},\allowbreak 0,\allowbreak +w_{\mathrm{loc}},\allowbreak +0.5,\allowbreak +1.5,\allowbreak +5\}$ ($u_{\mathrm{pk}}=\ell+\frac{1}{2}$, $w_{\mathrm{loc}} = \min(0.2,\allowbreak\max(10^{-3},\allowbreak 0.5\sqrt{\kth R}))$) and barrier breakpoints $\{0.7,\allowbreak 0.88,\allowbreak 0.95,\allowbreak 1.0,\allowbreak 1.05,\allowbreak 1.15,\allowbreak 1.4\}\,u_{\mathrm{bar}}$ ($u_{\mathrm{bar}} = E_{\mathrm{bar}}/E_{\mathrm{th}}$).
+\item \emph{Power-law tails (Table~\ref{tab:powerlaw}, units $E_s$, $E_{\mathrm{scale}} = \max(0.5,\ell+\frac{1}{2})\tau$, $E_{\mathrm{bar}} = E_b^{(s)}(\ell)$, $E_{\mathrm{ref}} = \max(E_{\mathrm{scale}},\min(E_{\mathrm{bar}},15\tau))$):}
+The dimensionless radial ODE $-u''+\bigl(\frac{\ell(\ell+1)}{r^2}-\frac{\alpha_s}{r^s}-E\bigr)u=0$ is solved with $\alpha_6 = 16$ ($R_0 = 0.12\,\Rvdw$, $\ell\le 33$) and $\alpha_4 = 1$ ($R_0 = 0.02\,R_4$, $\ell\le 21$) by inward segmented \texttt{DOP853} integration ($\texttt{rtol}=10^{-9}$, $\texttt{atol}=10^{-11}$) from an adaptive outer radius $r_{\max} = \max\bigl\{5R_0,\,\min\bigl(r_{\mathrm{cap}},\,\max(r_{\min},\,r_{\mathrm{tail}},\,1.3\,r_{\mathrm{cent}})\bigr)\bigr\}$, where $E_{\mathrm{abs}} = \max(10^{-8},|E|)$, $k_{\mathrm{abs}} = |\sqrt{E}|$, $r_{\mathrm{tail}} = (\alpha_s/(10^{-6}E_{\mathrm{abs}}))^{1/s}$, $r_{\mathrm{cent}} = (\ell+2)/\max(k_{\mathrm{abs}},0.1)$ for $k_{\mathrm{abs}}>10^{-2}$ (else $0$), $(r_{\min},r_{\mathrm{cap}}) = (12,220)$ for $s=6$ and $(25,700)$ for $s=4$ (for high-energy real-axis grid points $E > \max(60,\,20 E_{\mathrm{bar}})$, $r_{\max} = \max(3.5,\,(\alpha_s/(10^{-5}E))^{1/s})$). At $r_{\max}$, the wave is initialized to the exact free outgoing spherical Hankel logarithmic derivative $u(r_{\max})=1$, $u'(r_{\max}) = (-\ell + z\mathcal{R}_\ell(z))/r_{\max}$ ($z = r_{\max}\sqrt{E}$, $\Ima\sqrt{E}\ge 0$, with upward continued-fraction recurrence $\mathcal{R}_0(z) = \ii$, $\mathcal{R}_m(z) = ((2m-1)/z - \mathcal{R}_{m-1}(z))^{-1}$), and $[r_{\max},R_0]$ is split into $n_{\mathrm{seg}} = \max(6,\lfloor 3\ln(r_{\max}/R_0)\rfloor)$ geometric segments with renormalization by $\max(|u|,|u'|r_b,10^{-300})$ after each segment $[r_a,r_b]$. On the real axis, $T_\ell^{(s)}(E;R_0)$ is precomputed on $300$ geometrically spaced energies across $[E_{\min},E_{\max}] = [10^{-8},\,3000]\,E_s$ (at $E+10^{-15}\ii$, setting $T_\ell=0$ directly for deep sub-barrier points $E<10^{-5}E_{\mathrm{bar}}$ with $\ell\ge 5$) and interpolated onto quadrature nodes via shape-preserving \texttt{PchipInterpolator} on $(\ln E,\ln T_\ell)$ over all nodes with $T_\ell>10^{-30}$ (using exact Wigner scaling $T_\ell\propto E^{\ell+1/2}$ below the lowest resolved node and constant continuation above $3000\,E_s$, with $r_\ell = \sqrt{\max(0,1-T_\ell)}$).
+Candidate poles: base $7$ poles $(0,0.5\tau)$, $(0,2\tau)$, $(0,8\tau)$, $(0,25\tau)$, $(0.5 E_{\mathrm{ref}},0.5 E_{\mathrm{ref}})$, $(1.2 E_{\mathrm{ref}},E_{\mathrm{ref}})$, $(2 E_{\mathrm{ref}},2 E_{\mathrm{ref}})$; for $\ell\ge 2$, $3$ barrier-edge poles $(0.7 E_{\mathrm{bar}},0.15 E_{\mathrm{bar}})$, $(0.9 E_{\mathrm{bar}},0.08 E_{\mathrm{bar}})$, $(0.95 E_{\mathrm{bar}},0.04 E_{\mathrm{bar}})$; for $\ell\ge 1$ and $\tau<10^{-2}$, $1$ additional pole $(0,\min(0.2,80\tau))$ (filtering to $\gamma\in[10^{-8},5000]$ and $r_\ell(E_j+\ii\gamma;R_0)<1-10^{-13}$). Composite $48$-point Gauss--Legendre breakpoints on $u = E/\tau \in [0,u_{\max}]$ ($u_{\max}=\max(45,\,2.5(\ell+20))$): $0$, $10^{-6}$, $10^{-4}$, $10^{-2}$, $0.1$, $0.5$, $2$, $6$, $16$, $u_{\max}$, augmented for $\ell\ge 1$ by $u_{\mathrm{pk}}+\{-1,-0.3,0,+0.3,+1,+3\}$ and $\{0.7,0.9,1.0,1.1,1.4\}\,E_{\mathrm{bar}}/\tau$. Both the thermal integral and the off-resonance floor integral in $\widetilde{B}_j = B_j - \frac{1}{\pi}\int_0^\infty\frac{\gamma_j}{(E-E_j)^2+\gamma_j^2}\frac{1-r_\ell(E)}{1+r_\ell(E)}\,\dd E$ are truncated at $E_{\mathrm{cut}} = u_{\max}\tau$: because the dropped floor tail $-\int_{u_{\max}\tau}^\infty \frac{\gamma_j/\pi}{(E-E_j)^2+\gamma_j^2}\frac{1-r_\ell}{1+r_\ell}\,\dd E \le 0$ is strictly nonpositive, truncating the floor integral is strictly conservative (only increasing $\widetilde{B}_j$), while the dropped Maxwell--Boltzmann thermal tail is $\le \ee^{-u_{\max}} \le \ee^{-45} \approx 2.9\times 10^{-20}$.
+\end{itemize}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Wigner1955}
+E.~P. Wigner, ``Lower limit for the energy derivative of the scattering phase shift,'' \emph{Phys. Rev.} \textbf{98}, 145--147 (1955). \href{https://doi.org/10.1103/PhysRev.98.145}{doi:10.1103/PhysRev.98.145}
+\bibitem{WignerEisenbud1947}
+E.~P. Wigner and L.~Eisenbud, ``Higher angular momenta and long range interaction in resonance reactions,'' \emph{Phys. Rev.} \textbf{72}, 29--41 (1947). \href{https://doi.org/10.1103/PhysRev.72.29}{doi:10.1103/PhysRev.72.29}
+\bibitem{LaneThomas1958}
+A.~M. Lane and R.~G. Thomas, ``$R$-matrix theory of nuclear reactions,'' \emph{Rev. Mod. Phys.} \textbf{30}, 257--353 (1958). \href{https://doi.org/10.1103/RevModPhys.30.257}{doi:10.1103/RevModPhys.30.257}
+\bibitem{PhillipsCohen1997}
+D.~R. Phillips and T.~D. Cohen, ``How short is too short? Constraining zero-range interactions in nucleon--nucleon scattering,'' \emph{Phys. Lett. B} \textbf{390}, 7--12 (1997). \href{https://doi.org/10.1016/S0370-2693(96)01411-6}{doi:10.1016/S0370-2693(96)01411-6}
+\bibitem{HammerLee2009}
+H.-W. Hammer and D.~Lee, ``Causality and universality in low-energy quantum scattering,'' \emph{Phys. Lett. B} \textbf{681}, 500--503 (2009). \href{https://doi.org/10.1016/j.physletb.2009.10.033}{doi:10.1016/j.physletb.2009.10.033}
+\bibitem{HammerLee2010}
+H.-W. Hammer and D.~Lee, ``Causality and the effective range expansion,'' \emph{Ann. Phys.} \textbf{325}, 2212--2233 (2010). \href{https://doi.org/10.1016/j.aop.2010.06.006}{doi:10.1016/j.aop.2010.06.006}
+\bibitem{Elhatisari2013}
+S.~Elhatisari, S.~K\"onig, D.~Lee, and H.-W. Hammer, ``Causality, universality, and effective field theory for van der Waals interactions,'' \emph{Phys. Rev. A} \textbf{87}, 052705 (2013). \href{https://doi.org/10.1103/PhysRevA.87.052705}{doi:10.1103/PhysRevA.87.052705}
+\bibitem{AmreinPearson1979}
+W.~O. Amrein and D.~B. Pearson, ``A time-dependent approach to the total scattering cross section,'' \emph{J. Phys. A: Math. Gen.} \textbf{12}, 1469--1492 (1979). \href{https://doi.org/10.1088/0305-4470/12/9/014}{doi:10.1088/0305-4470/12/9/014}
+\bibitem{Yafaev2010}
+D.~R. Yafaev, \emph{Mathematical Scattering Theory: Analytic Theory}, Mathematical Surveys and Monographs, Vol.~158 (American Mathematical Society, Providence, 2010).
+\bibitem{FeshbachPorterWeisskopf1954}
+H.~Feshbach, C.~E. Porter, and V.~F. Weisskopf, ``Model for nuclear reactions with neutrons,'' \emph{Phys. Rev.} \textbf{96}, 448--464 (1954). \href{https://doi.org/10.1103/PhysRev.96.448}{doi:10.1103/PhysRev.96.448}
+\bibitem{Gustafsson2007}
+M.~Gustafsson, C.~Sohl, and G.~Kristensson, ``Physical limitations on antennas of arbitrary shape,'' \emph{Proc. R. Soc. A} \textbf{463}, 2589--2607 (2007). \href{https://doi.org/10.1098/rspa.2007.1893}{doi:10.1098/rspa.2007.1893}
+\bibitem{Sohl2007}
+C.~Sohl, M.~Gustafsson, and G.~Kristensson, ``Physical limitations on broadband scattering by heterogeneous obstacles,'' \emph{J. Phys. A: Math. Theor.} \textbf{40}, 11165--11182 (2007). \href{https://doi.org/10.1088/1751-8113/40/36/015}{doi:10.1088/1751-8113/40/36/015}
+\bibitem{Bernland2011}
+A.~Bernland, A.~Luger, and M.~Gustafsson, ``Sum rules and constraints on passive systems,'' \emph{J. Phys. A: Math. Theor.} \textbf{44}, 145205 (2011). \href{https://doi.org/10.1088/1751-8113/44/14/145205}{doi:10.1088/1751-8113/44/14/145205}
+\bibitem{KuangMiller2020}
+Z.~Kuang and O.~D. Miller, ``Computational bounds to light--matter interactions via local conservation laws,'' \emph{Phys. Rev. Lett.} \textbf{125}, 263607 (2020). \href{https://doi.org/10.1103/PhysRevLett.125.263607}{doi:10.1103/PhysRevLett.125.263607}
+\bibitem{Molesky2020}
+S.~Molesky, P.~Chao, and A.~W. Rodriguez, ``Global $T$ operator bounds on electromagnetic scattering: Upper bounds on far-field cross sections,'' \emph{Phys. Rev. Research} \textbf{2}, 033172 (2020). \href{https://doi.org/10.1103/PhysRevResearch.2.033172}{doi:10.1103/PhysRevResearch.2.033172}
+\bibitem{Nussenzveig1972}
+H.~M. Nussenzveig, \emph{Causality and Dispersion Relations} (Academic Press, New York, 1972).
+\bibitem{VogtWannier1954}
+E.~Vogt and G.~H. Wannier, ``Scattering of ions by polarization forces,'' \emph{Phys. Rev.} \textbf{95}, 1190--1198 (1954). \href{https://doi.org/10.1103/PhysRev.95.1190}{doi:10.1103/PhysRev.95.1190}
+\bibitem{Gao1998}
+B.~Gao, ``Solutions of the Schr\"odinger equation for an attractive $1/r^6$ potential,'' \emph{Phys. Rev. A} \textbf{58}, 1728--1734 (1998). \href{https://doi.org/10.1103/PhysRevA.58.1728}{doi:10.1103/PhysRevA.58.1728}
+\bibitem{Gao2008}
+B.~Gao, ``General form of the quantum-defect theory for $-1/r^\alpha$ type of potentials with $\alpha>2$,'' \emph{Phys. Rev. A} \textbf{78}, 012702 (2008). \href{https://doi.org/10.1103/PhysRevA.78.012702}{doi:10.1103/PhysRevA.78.012702}
+\bibitem{Gao2010}
+B.~Gao, ``Universal model for exoergic bimolecular reactions and inelastic processes,'' \emph{Phys. Rev. Lett.} \textbf{105}, 263203 (2010). \href{https://doi.org/10.1103/PhysRevLett.105.263203}{doi:10.1103/PhysRevLett.105.263203}
+\bibitem{IdziaszekJulienne2010}
+Z.~Idziaszek and P.~S. Julienne, ``Universal rate constants for reactive collisions of ultracold molecules,'' \emph{Phys. Rev. Lett.} \textbf{104}, 113202 (2010). \href{https://doi.org/10.1103/PhysRevLett.104.113202}{doi:10.1103/PhysRevLett.104.113202}
+\bibitem{JulienneHannaIdziaszek2011}
+P.~S. Julienne, T.~M. Hanna, and Z.~Idziaszek, ``Universal ultracold collision rates for polar molecules of two alkali-metal atoms,'' \emph{Phys. Chem. Chem. Phys.} \textbf{13}, 19114--19124 (2011). \href{https://doi.org/10.1039/C1CP21270B}{doi:10.1039/C1CP21270B}
+\bibitem{Jachymski2013}
+K.~Jachymski, M.~Krych, P.~S. Julienne, and Z.~Idziaszek, ``Quantum theory of reactive collisions for $1/r^n$ potentials,'' \emph{Phys. Rev. Lett.} \textbf{110}, 213202 (2013). \href{https://doi.org/10.1103/PhysRevLett.110.213202}{doi:10.1103/PhysRevLett.110.213202}
+\bibitem{Jachymski2014}
+K.~Jachymski, M.~Krych, P.~S. Julienne, and Z.~Idziaszek, ``Quantum-defect model of a reactive collision at finite temperature,'' \emph{Phys. Rev. A} \textbf{90}, 042705 (2014). \href{https://doi.org/10.1103/PhysRevA.90.042705}{doi:10.1103/PhysRevA.90.042705}
+\bibitem{FryeJulienneHutson2015}
+M.~D. Frye, P.~S. Julienne, and J.~M. Hutson, ``Cold atomic and molecular collisions: approaching the universal loss regime,'' \emph{New J. Phys.} \textbf{17}, 045019 (2015). \href{https://doi.org/10.1088/1367-2630/17/4/045019}{doi:10.1088/1367-2630/17/4/045019}
+\bibitem{Bohn2017}
+J.~L. Bohn, A.~M. Rey, and J.~Ye, ``Cold molecules: Progress in quantum engineering of chemistry and quantum matter,'' \emph{Science} \textbf{357}, 1002--1010 (2017). \href{https://doi.org/10.1126/science.aam6299}{doi:10.1126/science.aam6299}
+\bibitem{Ospelkaus2010}
+S.~Ospelkaus, K.-K. Ni, D.~Wang, M.~H.~G. de~Miranda, B.~Neyenhuis, G.~Qu\'em\'ener, P.~S. Julienne, J.~L. Bohn, D.~S. Jin, and J.~Ye, ``Quantum-state controlled chemical reactions of ultracold potassium--rubidium molecules,'' \emph{Science} \textbf{327}, 853--857 (2010). \href{https://doi.org/10.1126/science.1184121}{doi:10.1126/science.1184121}
+\bibitem{Hu2019}
+M.-G. Hu, Y.~Liu, D.~D. Grimes, Y.-W. Lin, A.~H. Gheorghe, R.~Vexiau, N.~Bouloufa-Maafa, O.~Dulieu, T.~Rosenband, and K.-K. Ni, ``Direct observation of bimolecular reactions of ultracold KRb molecules,'' \emph{Science} \textbf{366}, 1111--1115 (2019). \href{https://doi.org/10.1126/science.aay9531}{doi:10.1126/science.aay9531}
+\bibitem{Ye2018}
+X.~Ye, M.~Guo, M.~L. Gonz\'alez-Mart\'inez, G.~Qu\'em\'ener, and D.~Wang, ``Collisions of ultracold $^{23}\mathrm{Na}^{87}\mathrm{Rb}$ molecules with controlled chemical reactivities,'' \emph{Sci. Adv.} \textbf{4}, eaaq0083 (2018). \href{https://doi.org/10.1126/sciadv.aaq0083}{doi:10.1126/sciadv.aaq0083}
+\bibitem{Gregory2019}
+P.~D. Gregory, M.~D. Frye, J.~A. Blackmore, E.~M. Bridge, R.~Sawant, J.~M. Hutson, and S.~L. Cornish, ``Sticky collisions of ultracold RbCs molecules,'' \emph{Nat. Commun.} \textbf{10}, 3104 (2019). \href{https://doi.org/10.1038/s41467-019-11033-y}{doi:10.1038/s41467-019-11033-y}
+\bibitem{Bause2021}
+R.~Bause, A.~Schindewolf, R.~Tao, M.~Duda, X.-Y. Chen, G.~Qu\'em\'ener, T.~Karman, A.~Christianen, I.~Bloch, and X.-Y. Luo, ``Collisions of ultracold molecules in bright and dark optical dipole traps,'' \emph{Phys. Rev. Research} \textbf{3}, 033013 (2021). \href{https://doi.org/10.1103/PhysRevResearch.3.033013}{doi:10.1103/PhysRevResearch.3.033013}
+\bibitem{Croft2017}
+J.~F.~E. Croft, C.~Makrides, M.~Li, A.~Petrov, B.~K. Kendrick, N.~Balakrishnan, and S.~Kotochigova, ``Universality and chaoticity in ultracold $\mathrm{K}+\mathrm{KRb}$ chemical reactions,'' \emph{Nat. Commun.} \textbf{8}, 15897 (2017). \href{https://doi.org/10.1038/ncomms15897}{doi:10.1038/ncomms15897}
+\bibitem{Christianen2019}
+A.~Christianen, M.~W. Zwierlein, G.~C. Groenenboom, and T.~Karman, ``Photoinduced two-body loss of ultracold molecules,'' \emph{Phys. Rev. Lett.} \textbf{123}, 123402 (2019). \href{https://doi.org/10.1103/PhysRevLett.123.123402}{doi:10.1103/PhysRevLett.123.123402}
+\bibitem{Park2023}
+J.~J. Park, Y.-K. Lu, A.~O. Jamison, T.~V. Tscherbul, and W.~Ketterle, ``A Feshbach resonance in collisions between triplet ground-state molecules,'' \emph{Nature} \textbf{614}, 54--58 (2023). \href{https://doi.org/10.1038/s41586-022-05635-8}{doi:10.1038/s41586-022-05635-8}
+\bibitem{Son2022}
+H.~Son, J.~J. Park, Y.-K. Lu, A.~O. Jamison, T.~Karman, and W.~Ketterle, ``Control of reactive collisions by quantum interference,'' \emph{Science} \textbf{375}, 1006--1010 (2022). \href{https://doi.org/10.1126/science.abl7257}{doi:10.1126/science.abl7257}
+\bibitem{Park2023PRX}
+J.~J. Park, H.~Son, Y.-K. Lu, T.~Karman, M.~Gronowski, M.~Tomza, A.~O. Jamison, and W.~Ketterle, ``Spectrum of Feshbach resonances in $\mathrm{NaLi}+\mathrm{Na}$ collisions,'' \emph{Phys. Rev. X} \textbf{13}, 031018 (2023). \href{https://doi.org/10.1103/PhysRevX.13.031018}{doi:10.1103/PhysRevX.13.031018}
+\bibitem{Waseem2017}
+M.~Waseem, T.~Saito, J.~Yoshida, and T.~Mukaiyama, ``Two-body relaxation in a Fermi gas at a $p$-wave Feshbach resonance,'' \emph{Phys. Rev. A} \textbf{96}, 062704 (2017). \href{https://doi.org/10.1103/PhysRevA.96.062704}{doi:10.1103/PhysRevA.96.062704}
+\bibitem{GesztesyTsekanovskii2000}
+F.~Gesztesy and E.~Tsekanovskii, ``On matrix-valued Herglotz functions,'' \emph{Math. Nachr.} \textbf{218}, 61--138 (2000).
+\bibitem{Weyl1910}
+H.~Weyl, ``\"Uber gew\"ohnliche Differentialgleichungen mit Singularit\"aten und die zugeh\"origen Entwicklungen willk\"urlicher Funktionen,'' \emph{Math. Ann.} \textbf{68}, 220--269 (1910). \href{https://doi.org/10.1007/BF01474161}{doi:10.1007/BF01474161}
+\bibitem{Watson1944}
+G.~N. Watson, \emph{A Treatise on the Theory of Bessel Functions}, 2nd ed. (Cambridge University Press, Cambridge, 1944).
+\bibitem{GribakinFlambaum1993}
+G.~F. Gribakin and V.~V. Flambaum, ``Calculation of the scattering length in atomic collisions using the semiclassical approximation,'' \emph{Phys. Rev. A} \textbf{48}, 546--553 (1993). \href{https://doi.org/10.1103/PhysRevA.48.546}{doi:10.1103/PhysRevA.48.546}
+\bibitem{Olver1954}
+F.~W.~J. Olver, ``The asymptotic expansion of Bessel functions of large order,'' \emph{Phil. Trans. R. Soc. A} \textbf{247}, 328--368 (1954). \href{https://doi.org/10.1098/rsta.1954.0021}{doi:10.1098/rsta.1954.0021}
+\bibitem{Redheffer1962}
+R.~Redheffer, ``On the relation of transmission-line theory to scattering and transfer,'' \emph{J. Math. Phys. (MIT)} \textbf{41}, 1--41 (1962). \href{https://doi.org/10.1002/sapm19624111}{doi:10.1002/sapm19624111}
+\bibitem{Ratschbacher2012}
+L.~Ratschbacher, C.~Zipkes, C.~Sias, and M.~K\"ohl, ``Controlling chemical reactions of a single particle,'' \emph{Nat. Phys.} \textbf{8}, 649--652 (2012). \href{https://doi.org/10.1038/nphys2373}{doi:10.1038/nphys2373}
+\bibitem{Mughabghab2018}
+S.~F. Mughabghab, \emph{Atlas of Neutron Resonances: Resonance Properties and Thermal Cross Sections $Z = 1$--$60$ and $Z = 61$--$102$}, 6th ed. (Elsevier, Amsterdam, 2018).
+\bibitem{Brown2018}
+D.~A. Brown \emph{et~al.}, ``ENDF/B-VIII.0: The 8th major release of the nuclear reaction data library with CIELO-project cross sections, new standards and thermal scattering data,'' \emph{Nucl. Data Sheets} \textbf{148}, 1--142 (2018). \href{https://doi.org/10.1016/j.nds.2018.02.001}{doi:10.1016/j.nds.2018.02.001}
+\bibitem{KADoNiS2006}
+I.~Dillmann, M.~Heil, F.~K\"appeler, R.~Plag, T.~Rauscher, and F.-K. Thielemann, ``KADoNiS---The Karlsruhe Astrophysical Database of Nucleosynthesis in Stars,'' \emph{AIP Conf. Proc.} \textbf{819}, 123--127 (2006). \href{https://doi.org/10.1063/1.2187846}{doi:10.1063/1.2187846}
+\bibitem{Dillmann2014}
+I.~Dillmann, R.~Plag, F.~K\"appeler, and T.~Rauscher, ``The Karlsruhe Astrophysical Database of Nucleosynthesis in Stars (KADoNiS)---Status and future perspectives,'' \emph{Nucl. Data Sheets} \textbf{120}, 171--174 (2014). \href{https://doi.org/10.1016/j.nds.2014.07.038}{doi:10.1016/j.nds.2014.07.038}
+\bibitem{Wisshak1995}
+K.~Wisshak, F.~Voss, F.~K\"appeler, K.~Guber, L.~Kazakov, N.~Kornilov, M.~Uhl, and G.~Reffo, ``Stellar neutron capture cross sections of the Gd isotopes,'' \emph{Phys. Rev. C} \textbf{52}, 2762--2779 (1995). \href{https://doi.org/10.1103/PhysRevC.52.2762}{doi:10.1103/PhysRevC.52.2762}
+\bibitem{Regal2003}
+C.~A. Regal, C.~Ticknor, J.~L. Bohn, and D.~S. Jin, ``Tuning $p$-wave interactions in an ultracold Fermi gas of atoms,'' \emph{Phys. Rev. Lett.} \textbf{90}, 053201 (2003). \href{https://doi.org/10.1103/PhysRevLett.90.053201}{doi:10.1103/PhysRevLett.90.053201}
+\bibitem{Gaebler2007}
+J.~P. Gaebler, J.~T. Stewart, J.~L. Bohn, and D.~S. Jin, ``$p$-wave Feshbach molecules,'' \emph{Phys. Rev. Lett.} \textbf{98}, 200403 (2007). \href{https://doi.org/10.1103/PhysRevLett.98.200403}{doi:10.1103/PhysRevLett.98.200403}
+
+\end{thebibliography}
+
+\end{document}
