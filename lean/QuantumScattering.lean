@@ -1,4 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import QuantumScattering.Defs
@@ -20,5 +20,7 @@ public import QuantumScattering.SharpPWaveAndLowT
 public import QuantumScattering.PassiveDtNPoisson
 public import QuantumScattering.Cited.ExternalTheorems
 public import QuantumScattering.Paper.Statements
+public import QuantumScattering.PowerMain
+public import QuantumScattering.CoupledExample
 
 @[expose] public section

@@ -1,1 +1,22 @@
 Copyright (C) Dave Goel 2026--now.
+
+Material previously distributed under the Apache License 2.0 retains that
+license, including the earlier portions of files modified here. The complete
+inventory is the tree of revision 213e23bd4f07dc39ef5c72cd0a0473fbade085d7.
+
+https://github.com/david44hello/paper_quantum_scattering_causal_limits/tree/213e23bd4f07dc39ef5c72cd0a0473fbade085d7
+
+The retained Lean sources are the 37 files in lean/CauchyMoments, the
+original modules in lean/QuantumScattering from that revision, and the
+earlier portions of the root modules. The CauchyMoments files retain the
+attribution and change notices for the theoassiotis/PubLean-sine-beta-tail-triviality sources.
+Their license
+copy is preserved verbatim at third_party/sine_beta_tail/LICENSE. The earlier
+versions of the guides, scripts, metadata and configuration keep the same
+permissions. New proof modules, the new comparison, and additions to the
+guides and wiring are covered by LICENSE. The earlier license text is in
+third_party/Apache-2.0.txt.
+
+The earlier lean/QuantumScattering/HerglotzPoisson.lean adapts Dave Goel's
+WaveAmp/Core/HerglotzPoisson.lean under Apache-2.0, adding localization on
+the positive real axis for upper-half-plane Herglotz functions.

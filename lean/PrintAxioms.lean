@@ -1,4 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 import QuantumScattering
@@ -23,3 +23,5 @@ import QuantumScattering
 #print axioms QuantumScattering.thm_3_2_thermal_gorin_langevin
 #check @QuantumScattering.thm_4_1_operator_loewner_galerkin_and_huygens
 #print axioms QuantumScattering.thm_4_1_operator_loewner_galerkin_and_huygens
+#check @QuantumScattering.thm_3_1_power_law
+#print axioms QuantumScattering.thm_3_1_power_law

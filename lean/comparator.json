@@ -3,7 +3,7 @@
   "solution_module": "RegistrySolution",
   "definition_names": [],
   "theorem_names": [
-    "QuantumScattering.thm_2_2_pwave_T0_ceiling"
+    "QuantumScattering.thm_3_1_power_law"
   ],
   "permitted_axioms": [
     "propext",

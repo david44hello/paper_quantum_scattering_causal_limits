@@ -1,4 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import Mathlib.LinearAlgebra.Matrix.PosDef
@@ -34,14 +34,14 @@ public import QuantumScattering.ThermalLimits
 public import QuantumScattering.SharpLimits
 public import QuantumScattering.SharpPWaveAndLowT
 public import QuantumScattering.PassiveDtNPoisson
+public import QuantumScattering.PowerMain
 
 /-!
-# Compared Statements for Universal Causal Limits on 3D Quantum Scattering
+# Statements for universal causal limits on three-dimensional scattering
 
-Collects the 10 compared headline theorems covering Theorems 2.1 (2 statements), 2.2 (3 statements),
-3.1 (2 statements), 3.2 (2 statements), and 4.1 (1 statement), proved directly from Mathlib and
-Lean's three standard foundations (`propext`, `Classical.choice`, `Quot.sound`). Every definition
-used in these statements lives in `QuantumScattering/Defs.lean`.
+The first ten library statements are retained from the earlier Apache-2.0 version.
+The comparison concerns the final theorem, thm_3_1_power_law. Its two background
+hypotheses and all its definitions are displayed in RegistryChallenge.lean.
 -/
 
 @[expose] public section
@@ -810,4 +810,45 @@ theorem thm_4_1_operator_loewner_galerkin_and_huygens :
   exact ⟨hH.1, hH.2.1, hH.2.2.1, hH.2.2.2.1, hH.2.2.2.2.1, robinOptF_isPassive,
     hE.1, hE.2.1, hE.2.2.1, hE.2.2.2, huygens_realized_by_exact_riccatiH1_H2_half⟩
 
+section PowerLawStatement
+
+variable {V Y : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+  [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] [CompleteSpace Y]
+variable {Q : Type*} [NormedAddCommGroup Q] [InnerProductSpace ℂ Q] [CompleteSpace Q]
+variable {s α R : ℝ}
+
+/-- Theorem 3.1 for s > 2, positive strength and radius and any natural angular
+index. Assume the half-line Jost theorem and the bounded Fatou theorem. The input
+is a RelativeCore on complex Hilbert spaces with a bounded trace. The kinetic
+and mass forms control the squared energy norm, the closed channel is maximal
+dissipative and the total relative bound is below one on the form domain,
+including after any inner wall is imposed. The coupling may be defined only
+on a dense core, with its Schur form extended by continuity. Operator contraction in
+the upper half-plane allows mixing. A unit boundary vector with a trace lift
+has the scalar law if invariant. A reducing projection gives invariance and
+the full Poisson bound. At positive energies the matching identity holds for
+supplied reflections of modulus at most one. Physical limits exist almost
+everywhere. The drift above exponent six is a scaled difference limit. -/
+theorem thm_3_1_power_law (hj : HalfLineJost) (hf : UpperFatou)
+    (hs : 2 < s) (hα : 0 < α) (hR : 0 < R) (ℓ : ℕ)
+    (A : RelativeCore V Q) (t : V →L[ℂ] Y) :
+    Nonempty (OutgoingData s α ℓ) ∧
+    ∀ D : OutgoingData s α ℓ, ∃ (P : PassiveForm V) (J : PowerJost s α ℓ),
+      P.K = (fun z => (R : ℂ) • (A.T + A.U - A.C z)) ∧ P.M = (R : ℂ) • A.M ∧
+      (∀ (z : ℂ) (u : V) (v : Y),
+        (∀ w : V, ⟪w, (A.T + A.U - A.C z) u - z • A.M u⟫_ℂ = (R : ℂ) ^ 2 * ⟪t w, v⟫_ℂ) →
+          P.Graph ((R : ℂ) • t) z ((R : ℂ) • t u) (-(R : ℂ) • (t u + (R : ℂ) • v))) ∧
+      J.u = D.u ∧ J.v = D.v ∧ J.Decays ∧ J.Normalized ∧
+      ScatteringLaw P ((R : ℂ) • t) J R := by
+  refine ⟨outgoing_exists hj hs α ℓ, fun D => ?_⟩
+  let J := D.solution hs hα
+  have hd : J.Decays := fun z hz => ⟨(D.decay z hz).1, (D.decay z hz).2.1⟩
+  have hn : J.Normalized := fun E hE => D.radiation E hE rfl
+  refine ⟨(A.core.radialScale hR).effective, J, ?_, rfl, ?_, rfl, rfl, hd, hn,
+    scattering_law _ _ hs hα hR J hd hn hf⟩
+  · funext z
+    exact (smul_sub (R : ℂ) (A.T + A.U) (A.C z)).symm
+  · exact A.core.radial_graph_of_green t hR
+
+end PowerLawStatement
 end QuantumScattering

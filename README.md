@@ -12,22 +12,23 @@ For an arbitrary three-dimensional quantum scatterer or reactive collision compl
 
 ## Lean 4 Verification
 
-Lean source link (when available): https://github.com/david44hello/paper_quantum_scattering_causal_limits/tree/main/lean
+Lean 4 source: https://github.com/david44hello/paper_quantum_scattering_causal_limits/tree/main/lean (checked with `lake comparator` and `nanoda 0.4.32`). This is a partial Lean formalization: 1 compared statement (`QuantumScattering.thm_3_1_power_law` in `lean/RegistryChallenge.lean`) covers Theorem 3.1(1)–(4) of v2 in the weak energy-space model, proved given explicit typed inputs passed as theorem inputs (`HalfLineJost` and `UpperFatou`) that are not formalized in Lean, with physical boundary limits almost everywhere (spatial Sobolev realization, literal pointwise limits at every individual positive energy, and the off-diagonal Theorem 4.1 extension remain outside the Lean comparison). Ten additional rows in `lean/CLAIM_MAP.tsv` across Theorems 2.1, 2.2, 3.2, and 4.1 are partial library results, some assuming steps of the paper. No declared axioms beyond Lean's standard foundations are used. See [`lean/README.md`](lean/README.md) and [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md) for the exact scope, hypotheses, and reproduction instructions.
 
 ## Contents
 
 - `paper/quantum_scattering_causal_limits_v2.pdf`: the paper (v2, 34 pages).
 - `paper/quantum_scattering_causal_limits_v2.tex`: its LaTeX source.
 - `paper/figures/fig1_finite_range_universal.pdf, paper/figures/fig2_vdw_ultracold_chemistry.pdf, paper/figures/fig3_langevin_and_convergence.pdf, paper/figures/fig4_huygens_superabsorber.pdf`: the figures.
-- `lean/`: the Lean 4 formalization.
+- `lean/`: the Lean 4 formalization (see [`lean/README.md`](lean/README.md)).
+- `LICENSE`, `LICENSE-APACHE`, `NOTICE`, `third_party/`: licensing terms and notices.
 - `SHA256SUMS`: checksums of the files.
 
 Earlier versions remain available at their tags.
 
 ## License
-
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
+- Earlier public files (`lean/`, prior to `v2`): Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0 (preserved; see `LICENSE-APACHE`).
+- New or modified files from `v2` on (`lean/AUDIT.md`, `lean/CLAIM_MAP.tsv`, `lean/FROZEN_STATEMENTS_SHA256SUMS`, `lean/PrintAxioms.lean`, and 49 other files added or updated in `lean/` in `v2`) and revised repository documentation: Copyright (C) Dave Goel 2026–now. All rights reserved.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
@@ -35,6 +36,7 @@ Earlier versions remain available at their tags.
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_quantum_scattering_causal_limits/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_quantum_scattering_causal_limits/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-25 20:10:22 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981597** (`2026-12-25 20:43:43 UTC`)
+- **`v2-lean`** — [`timestamps/v2-lean/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_quantum_scattering_causal_limits/blob/main/timestamps/v2-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2-lean/SHA256SUMS.txt`](https://github.com/david44hello/paper_quantum_scattering_causal_limits/blob/main/timestamps/v2-lean/SHA256SUMS.txt) (114 files: lean/) | RFC 3161 (DigiCert): `2026-12-27 20:28:00 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 20:28 UTC`)
 - **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_quantum_scattering_causal_limits/blob/main/timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](https://github.com/david44hello/paper_quantum_scattering_causal_limits/blob/main/timestamps/v2/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 09:10:23 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981820** (`2026-12-27 09:37:34 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
